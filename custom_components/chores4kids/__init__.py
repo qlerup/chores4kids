@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.core import Context, HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import Unauthorized
 from homeassistant.const import Platform
 from homeassistant.helpers.dispatcher import async_dispatcher_send
@@ -14,7 +14,7 @@ from homeassistant.util import dt as dt_util
 
 import logging
 
-from .const import DOMAIN, SIGNAL_CHILDREN_UPDATED, SIGNAL_DATA_UPDATED
+from .const import CONF_PARENT_USERS, DOMAIN, SIGNAL_CHILDREN_UPDATED, SIGNAL_DATA_UPDATED
 from .storage import KidsChoresStore
 
 _LOGGER = logging.getLogger(__name__)
@@ -41,11 +41,28 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
+    async def _require_parent(context: Context) -> None:
+        """Allow admins, designated parents, and existing system automations."""
+        user_id = context.user_id
+        if user_id is None:
+            return  # Automation/script-originated calls (no HTTP user) are trusted.
+        user = await hass.auth.async_get_user(user_id)
+        if user is None or not user.is_active or not (
+            user.is_admin or user.id in entry.options.get(CONF_PARENT_USERS, ())
+        ):
+            raise Unauthorized(context=context)
+
+    def _parent_only(func):
+        async def _wrapped(call: ServiceCall):
+            await _require_parent(call.context)
+            return await func(call)
+        return _wrapped
+
     async def svc_force_rollover(call: ServiceCall):
         await store.daily_rollover()
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
-    hass.services.async_register(DOMAIN, "force_rollover", svc_force_rollover)
+    hass.services.async_register(DOMAIN, "force_rollover", _parent_only(svc_force_rollover))
 
     async def svc_activity_history(call: ServiceCall):
         return store.get_activity_history(call.data.get("start"), call.data.get("end"))
@@ -418,6 +435,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 or event.data.get("actionName")
                 or ""
             )
+            if not action.startswith(("C4K_APPROVE", "C4K_REASSIGN")):
+                return
+            await _require_parent(event.context)
             action_data = event.data.get("action_data") or {}
             if isinstance(action_data, str):
                 try:
@@ -554,6 +574,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
     async def svc_set_task_status(call: ServiceCall):
+        if call.data["status"] not in ("in_progress", "awaiting_approval"):
+            await _require_parent(call.context)
         task = store._resolve_assigned_task(call.data["task_id"], call.data.get("child_id"))
         changed = await store.set_task_status(
             task.id,
@@ -648,6 +670,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             child_ids=call.data.get("child_ids"),
             requires_delivery=cv.boolean(call.data.get("requires_delivery", False)),
             actions=call.data.get("actions"),
+            action_user_id=call.context.user_id,
         )
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
@@ -662,6 +685,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             child_ids=call.data.get("child_ids"),
             requires_delivery=cv.boolean(call.data["requires_delivery"]) if "requires_delivery" in call.data else None,
             actions=call.data.get("actions"),
+            action_user_id=call.context.user_id,
         )
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
@@ -683,36 +707,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await store.clear_shop_history(call.data.get("child_id"))
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
-    async def _require_admin(call: ServiceCall) -> None:
-        """Reject service calls from non-admin (non-parent) users."""
-        user_id = call.context.user_id
-        if user_id is None:
-            return  # Automation/script-originated calls (no HTTP user) are trusted.
-        user = await hass.auth.async_get_user(user_id)
-        if user is None or not user.is_admin:
-            raise Unauthorized(context=call.context)
-
-    def _admin_only(func):
-        async def _wrapped(call: ServiceCall):
-            await _require_admin(call)
-            return await func(call)
-        return _wrapped
-
-    hass.services.async_register(DOMAIN, "add_child", _admin_only(svc_add_child))
-    hass.services.async_register(DOMAIN, "rename_child", _admin_only(svc_rename_child))
-    hass.services.async_register(DOMAIN, "remove_child", _admin_only(svc_remove_child))
-    hass.services.async_register(DOMAIN, "add_task", _admin_only(svc_add_task))
-    hass.services.async_register(DOMAIN, "assign_task", _admin_only(svc_assign_task))
+    hass.services.async_register(DOMAIN, "add_child", _parent_only(svc_add_child))
+    hass.services.async_register(DOMAIN, "rename_child", _parent_only(svc_rename_child))
+    hass.services.async_register(DOMAIN, "remove_child", _parent_only(svc_remove_child))
+    hass.services.async_register(DOMAIN, "add_task", _parent_only(svc_add_task))
+    hass.services.async_register(DOMAIN, "assign_task", _parent_only(svc_assign_task))
     hass.services.async_register(DOMAIN, "set_task_status", svc_set_task_status)
-    hass.services.async_register(DOMAIN, "approve_task", _admin_only(svc_approve_task))
+    hass.services.async_register(DOMAIN, "approve_task", _parent_only(svc_approve_task))
     hass.services.async_register(DOMAIN, "complete_bonus_task", svc_complete_bonus_task)
-    hass.services.async_register(DOMAIN, "approve_bonus_task", _admin_only(svc_approve_bonus_task))
-    hass.services.async_register(DOMAIN, "delete_task", _admin_only(svc_delete_task))
-    hass.services.async_register(DOMAIN, "update_task", _admin_only(svc_update_task))
-    hass.services.async_register(DOMAIN, "reset_points", _admin_only(svc_reset_points))
-    hass.services.async_register(DOMAIN, "add_points", _admin_only(svc_add_points))
-    hass.services.async_register(DOMAIN, "set_task_repeat", _admin_only(svc_set_task_repeat))
-    hass.services.async_register(DOMAIN, "set_task_icon", _admin_only(svc_set_task_icon))
+    hass.services.async_register(DOMAIN, "approve_bonus_task", _parent_only(svc_approve_bonus_task))
+    hass.services.async_register(DOMAIN, "delete_task", _parent_only(svc_delete_task))
+    hass.services.async_register(DOMAIN, "update_task", _parent_only(svc_update_task))
+    hass.services.async_register(DOMAIN, "reset_points", _parent_only(svc_reset_points))
+    hass.services.async_register(DOMAIN, "add_points", _parent_only(svc_add_points))
+    hass.services.async_register(DOMAIN, "set_task_repeat", _parent_only(svc_set_task_repeat))
+    hass.services.async_register(DOMAIN, "set_task_icon", _parent_only(svc_set_task_icon))
     # Categories
     async def svc_add_category(call: ServiceCall):
         await store.add_category(call.data["name"], call.data.get("color", ""))
@@ -734,20 +743,20 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await store.reorder_categories(call.data.get("order") or [])
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
-    hass.services.async_register(DOMAIN, "add_category", _admin_only(svc_add_category))
-    hass.services.async_register(DOMAIN, "rename_category", _admin_only(svc_rename_category))
-    hass.services.async_register(DOMAIN, "delete_category", _admin_only(svc_delete_category))
-    hass.services.async_register(DOMAIN, "set_category_color", _admin_only(svc_set_category_color))
-    hass.services.async_register(DOMAIN, "reorder_categories", _admin_only(svc_reorder_categories))
+    hass.services.async_register(DOMAIN, "add_category", _parent_only(svc_add_category))
+    hass.services.async_register(DOMAIN, "rename_category", _parent_only(svc_rename_category))
+    hass.services.async_register(DOMAIN, "delete_category", _parent_only(svc_delete_category))
+    hass.services.async_register(DOMAIN, "set_category_color", _parent_only(svc_set_category_color))
+    hass.services.async_register(DOMAIN, "reorder_categories", _parent_only(svc_reorder_categories))
     # Shop
-    hass.services.async_register(DOMAIN, "add_shop_item", _admin_only(svc_add_shop_item))
-    hass.services.async_register(DOMAIN, "update_shop_item", _admin_only(svc_update_shop_item))
-    hass.services.async_register(DOMAIN, "delete_shop_item", _admin_only(svc_delete_shop_item))
+    hass.services.async_register(DOMAIN, "add_shop_item", _parent_only(svc_add_shop_item))
+    hass.services.async_register(DOMAIN, "update_shop_item", _parent_only(svc_update_shop_item))
+    hass.services.async_register(DOMAIN, "delete_shop_item", _parent_only(svc_delete_shop_item))
     hass.services.async_register(DOMAIN, "buy_shop_item", svc_buy_shop_item)
-    hass.services.async_register(DOMAIN, "mark_purchase_delivered", _admin_only(svc_mark_purchase_delivered))
-    hass.services.async_register(DOMAIN, "clear_shop_history", _admin_only(svc_clear_shop_history))
+    hass.services.async_register(DOMAIN, "mark_purchase_delivered", _parent_only(svc_mark_purchase_delivered))
+    hass.services.async_register(DOMAIN, "clear_shop_history", _parent_only(svc_clear_shop_history))
     # Backwards/alias
-    hass.services.async_register(DOMAIN, "reset_shop_history", _admin_only(svc_clear_shop_history))
+    hass.services.async_register(DOMAIN, "reset_shop_history", _parent_only(svc_clear_shop_history))
 
     async def svc_upload_task_icon(call: ServiceCall):
         from .task_icons import save_task_icon
@@ -762,7 +771,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await store.async_save()
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
-    hass.services.async_register(DOMAIN, "upload_task_icon", _admin_only(svc_upload_task_icon))
+    hass.services.async_register(DOMAIN, "upload_task_icon", _parent_only(svc_upload_task_icon))
 
     # Upload images for shop items into /config/www/chores4kids
     async def svc_upload_shop_image(call: ServiceCall):
@@ -772,6 +781,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         filename = call.data.get('filename') or 'upload.bin'
         # sanitize filename
         filename = re.sub(r'[^a-zA-Z0-9._-]+', '_', filename)
+        if filename.startswith('.') or os.path.splitext(filename)[1].lower() not in {
+            '.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.bmp', '.ico',
+            '.mp3', '.wav', '.ogg', '.oga', '.opus', '.m4a', '.aac', '.flac', '.webm', '.mp4',
+        }:
+            raise ValueError('unsupported_media_type')
         data = call.data.get('data') or ''
         if ',' in data:
             data = data.split(',',1)[1]
@@ -786,7 +800,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await hass.async_add_executor_job(_write)
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
-    hass.services.async_register(DOMAIN, 'upload_shop_image', _admin_only(svc_upload_shop_image))
+    hass.services.async_register(DOMAIN, 'upload_shop_image', _parent_only(svc_upload_shop_image))
 
     async def svc_delete_uploaded_file(call: ServiceCall):
         """Delete a previously uploaded file from /config/www/chores4kids.
@@ -820,7 +834,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             raise ValueError('delete_failed') from ex
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
-    hass.services.async_register(DOMAIN, 'delete_uploaded_file', _admin_only(svc_delete_uploaded_file))
+    hass.services.async_register(DOMAIN, 'delete_uploaded_file', _parent_only(svc_delete_uploaded_file))
 
     async def svc_delete_completion_sound(call: ServiceCall):
         """Delete completion sound files from /config/www/chores4kids.
@@ -863,7 +877,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             raise
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
-    hass.services.async_register(DOMAIN, 'delete_completion_sound', _admin_only(svc_delete_completion_sound))
+    hass.services.async_register(DOMAIN, 'delete_completion_sound', _parent_only(svc_delete_completion_sound))
 
     async def svc_debug_mark_overdue(call: ServiceCall):
         """DEBUG: Manually mark a task as overdue for testing."""
@@ -878,7 +892,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             await store.async_save()
             async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
-    hass.services.async_register(DOMAIN, 'debug_mark_overdue', svc_debug_mark_overdue)
+    hass.services.async_register(DOMAIN, 'debug_mark_overdue', _parent_only(svc_debug_mark_overdue))
 
     # Global UI colors (shared across devices/users)
     async def svc_set_ui_colors(call: ServiceCall):
@@ -923,7 +937,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
-    hass.services.async_register(DOMAIN, "set_ui_colors", svc_set_ui_colors)
+    hass.services.async_register(DOMAIN, "set_ui_colors", _parent_only(svc_set_ui_colors))
 
     async def svc_purge_orphans(call: ServiceCall):
         """Fjern forældreløse entiteter/devices fra tidligere versioner."""
@@ -977,7 +991,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             if not has_entities:
                 dev_registry.async_remove_device(device.id)
 
-    hass.services.async_register(DOMAIN, "purge_orphans", svc_purge_orphans)
+    hass.services.async_register(DOMAIN, "purge_orphans", _parent_only(svc_purge_orphans))
 
     async def _deadline_tick(now):
         if store.settle_due_penalties(now):

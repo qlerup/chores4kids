@@ -6,5 +6,19 @@
         "description": "Klik op Verzenden om de integratie in te stellen."
       }
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ouders",
+        "description": "Kies wie Chores4Kids mag beheren. Beheerders hebben al toegang.",
+        "data": {
+          "parent_users": "Ouders"
+        }
+      }
+    },
+    "error": {
+      "invalid_parent": "Kies een actief gebruikersaccount."
+    }
   }
 }

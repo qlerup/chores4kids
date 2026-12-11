@@ -6,5 +6,19 @@
         "description": "Entegrasyonu kurmak için Gönder düğmesine basın."
       }
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ebeveynler",
+        "description": "Chores4Kids uygulamasını kimlerin yönetebileceğini seçin. Yöneticiler zaten erişebilir.",
+        "data": {
+          "parent_users": "Ebeveynler"
+        }
+      }
+    },
+    "error": {
+      "invalid_parent": "Etkin bir kullanıcı hesabı seçin."
+    }
   }
 }

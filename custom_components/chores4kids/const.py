@@ -1,4 +1,5 @@
 DOMAIN = "chores4kids"
+CONF_PARENT_USERS = "parent_users"
 PLATFORMS = ["sensor"]
 STORAGE_KEY = DOMAIN
 STORAGE_VERSION = 1

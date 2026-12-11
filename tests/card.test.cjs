@@ -128,3 +128,14 @@ test('parent section choices are local and selecting every section restores the 
   assert.equal(Object.hasOwn(review._config, 'admin_sections'), false);
   assert.equal(review._config.language, 'da');
 });
+
+test('parent dashboard follows the signed-in user and saved role on each update', () => {
+  const instance = Object.create(Card.prototype);
+  instance.setConfig({mode:'admin'});
+  instance._renderAdmin = () => 'management';
+  const user = {id:'parent', is_admin:false};
+  for (const [ids, admin, allowed] of [[[],false,false], [['parent'],false,true], [[],false,false], [[],true,true]]) {
+    instance.hass = {language:'en',user:{...user,is_admin:admin},states:{'sensor.chores4kids_ui':{attributes:{parent_users:ids}}}};
+    assert.equal(instance.render()==='management', allowed);
+  }
+});

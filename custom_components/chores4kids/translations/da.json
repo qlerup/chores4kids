@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opret Chores4Kids",
+        "description": "Tryk Indsend for at oprette integrationen."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Forældre",
+        "description": "Vælg de brugere, der må administrere Chores4Kids. Administratorer har allerede adgang.",
+        "data": {
+          "parent_users": "Forældre"
+        }
+      }
+    },
+    "error": {
+      "invalid_parent": "Vælg en aktiv brugerkonto."
+    }
+  }
+}

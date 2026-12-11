@@ -35,7 +35,7 @@ with sync_playwright() as p:
       const c=document.createElement('chores4kids-card'); c.setConfig({mode:'kid',child:'Test'});
       const tasks=[{id:'task',icon:'mdi:broom',title:'A very long task title that must wrap safely on a small phone',points:5,status:'awaiting_approval',
         bonus_enabled:true,bonus_title:'A follow-up task with a very long description on mobile',bonus_points:2}];
-      c.hass={states:{'sensor.child':{entity_id:'sensor.child',state:'5',attributes:{child_id:'child',slug:'test',name:'Test',tasks}}},language:'en',callService:async()=>{}};
+      c.hass={user:{id:'admin',is_admin:true},states:{'sensor.child':{entity_id:'sensor.child',state:'5',attributes:{child_id:'child',slug:'test',name:'Test',tasks}}},language:'en',callService:async()=>{}};
       document.body.replaceChildren(c);
     }''')
     bonus=page.locator('chores4kids-card .bonus-subtask');bonus.wait_for()
@@ -64,6 +64,21 @@ with sync_playwright() as p:
         card._openCustomIconModal();
         return card._availableIcons.includes('mdi:toothbrush');
     }""")
+    page.evaluate("""() => {
+        const c = document.querySelector('chores4kids-card');
+        c._customIconModalOpen = false;
+        c.hass = {...c.hass, user:{id:'parent', is_admin:false}, states:{...c.hass.states,
+            'sensor.chores4kids_ui':{attributes:{parent_users:['parent']}}}};
+    }""")
+    page.get_by_text('Shared settings', exact=True).evaluate('s => s.click()')
+    page.locator('chores4kids-card-editor #c4k-unit-name').wait_for()
+    assert page.locator('chores4kids-card-editor #card-language').count() == 0
+    page.evaluate("""() => {
+        const c = document.querySelector('chores4kids-card');
+        c.hass = {...c.hass, states:{}};
+    }""")
+    page.get_by_text('This card requires parent access.').wait_for()
+    assert page.locator('chores4kids-card-editor').count() == 0
     assert not external, external
     browser.close()
 server.shutdown()

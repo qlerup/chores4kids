@@ -128,7 +128,7 @@ const C4K_I18N = {
 			'lbl.deadline': 'Deadline: {date}',
 			'lbl.early_bonus_by': '+{points} bonus points if done on {date} or before',
 			// Editor UI
-			'editor.mode':'Mode', 'editor.mode_admin':'Parents', 'editor.mode_kid':'Kid', 'editor.mode_overview':'Recent tasks',
+			'parent.settings':'Shared settings', 'parent.access_required':'This card requires parent access.', 'editor.mode':'Mode', 'editor.mode_admin':'Parents', 'editor.mode_kid':'Kid', 'editor.mode_overview':'Recent tasks',
 			'editor.child_label':'Child', 'editor.child_placeholder':'Child name', 'editor.child_select_prompt':'— Select child —', 'editor.child_hint':'No children found yet — type the name manually.',
 			'editor.developer_mode':'Developer Mode',
 			'editor.developer_mode_help':'Shows debug controls like manual overdue marking',
@@ -777,7 +777,7 @@ const C4K_I18N = {
 			'lbl.early_bonus_by': '+{points} bonus point hvis klaret {date} eller før'
 			,
 			// Editor UI
-			'editor.mode':'Tilstand','editor.mode_admin':'Forældre','editor.mode_kid':'Barn','editor.mode_overview':'Seneste opgaver',
+			'parent.settings':'Fælles indstillinger', 'parent.access_required':'Dette kort kræver forældreadgang.', 'editor.mode':'Tilstand','editor.mode_admin':'Forældre','editor.mode_kid':'Barn','editor.mode_overview':'Seneste opgaver',
 			'editor.child_label':'Barn','editor.child_placeholder':'Navn på barn','editor.child_select_prompt':'— Vælg barn —','editor.child_hint':'Ingen børn fundet endnu – skriv navnet manuelt.',
 			'editor.developer_mode':'Developer Mode',
 			'editor.developer_mode_help':'Viser debug-kontroller som manuel forfaldsmarkering',
@@ -2631,6 +2631,7 @@ class Chores4KidsDevCard extends LitElement {
 
 	// ===== RENDER =====
 	render(){
+		if (this._mode==='admin' && !this._canManage()) return html`<ha-card><div class="card-content">${this._t('parent.access_required')}</div></ha-card>`;
 		return this._mode==='admin' ? this._renderAdmin() : (this._mode==='kid' ? this._renderChild() : this._renderOverviewOnly());
 	}
 
@@ -2824,6 +2825,12 @@ class Chores4KidsDevCard extends LitElement {
 		return html`
 			<ha-card header="${this._t('card.admin_title')}">
 				<div class="card-content">
+					<details @toggle=${e=>{
+						if (this._settingsOpen!==e.target.open) { this._settingsOpen=e.target.open; this.requestUpdate(); }
+					}}>
+						<summary>${this._t('parent.settings')}</summary>
+						${this._settingsOpen ? html`<chores4kids-card-editor .hass=${this.hass} .sharedOnly=${true}></chores4kids-card-editor>` : ''}
+					</details>
 					${visible('children') ? html`
 					<div class="row">
 						<input placeholder="${this._t('input.new_child_name')}" .value=${this._name||''} @input=${(e)=>this._name=e.target.value} />
@@ -3276,6 +3283,11 @@ class Chores4KidsDevCard extends LitElement {
 		${this._renderCustomIconModal()}
 	`;
 }	// ------- OVERVIEW-ONLY VIEW -------
+	_canManage(){
+		const user=this.hass?.user;
+		return !!user && (user.is_admin || (c4kSettings(this.hass).parent_users || []).includes(user.id));
+	}
+
 	_renderOverviewOnly(){
 		const pointsEnabled = this._pointsEnabled();
 		const all=(this._store.allTasks||[]).filter(t=>!!t.assigned_to && !['approved','awaiting_approval','taken'].includes(this._effectiveStatus(t)));
@@ -3293,7 +3305,7 @@ class Chores4KidsDevCard extends LitElement {
 							<td data-label="${this._t('th.status')}">${this._renderStatusBadge(t)}</td>
 							<td data-label="${this._t('th.assign')}">${t.assigned_to_name || this._t('status.unassigned')}</td>
 							<td data-label="${this._t('th.actions')}">
-								${t.status==="assigned" ? html`
+								${!this._canManage() ? "" : t.status==="assigned" ? html`
 									${this._canManualReassign(t) ? html`<button class="btn-ghost" @click=${()=>this._manualReassign(t)}>${this._t('btn.back')}</button>`:''}
 									<button class="btn-danger" @click=${()=>this._deleteTask(t.id)}>${this._t('btn.delete')}</button>
 								` : t.status==="in_progress" ? html`
@@ -3312,11 +3324,11 @@ class Chores4KidsDevCard extends LitElement {
 								<thead><tr><th>${this._t('ph.title')}</th>${pointsEnabled ? html`<th>${this._t('ph.points')}</th>`:''}<th>${this._t('th.categories')}</th><th>${this._t('th.status')}</th><th>${this._t('th.completed')}</th><th>${this._t('th.assign')}</th><th>${this._t('th.actions')}</th></tr></thead>
 								<tbody>${top.map(row)}</tbody>
 							</table></div>
-							<div class="row" style="justify-content:flex-end;">${all.length>3? html`<button class="btn-primary" @click=${()=>this._tasksModalOpen=true}>${this._t('overview.show_all',{pending})}</button>`:''}</div>
+							<div class="row" style="justify-content:flex-end;">${all.length>3 && this._canManage()? html`<button class="btn-primary" @click=${()=>this._tasksModalOpen=true}>${this._t('overview.show_all',{pending})}</button>`:''}</div>
 						`;
 					})()}
 				</div>
-				${this._renderAllTasksModal()}
+				${this._canManage() ? this._renderAllTasksModal() : ''}
 			</ha-card>`;
 	}
 
@@ -4760,7 +4772,7 @@ class Chores4KidsDevCard extends LitElement {
 try{ customElements.define('chores4kids-card', Chores4KidsDevCard); }catch(e){ /* ignore */ }
 // Simple GUI editor
 class Chores4KidsDevCardEditor extends LitElement{
-	static get properties(){ return { hass: {}, _config: {} }; }
+	static get properties(){ return { hass: {}, _config: {}, sharedOnly: {type: Boolean} }; }
 	setConfig(config){
 		this._config = { mode:'admin', ...config };
 		this.requestUpdate();
@@ -4875,7 +4887,7 @@ class Chores4KidsDevCardEditor extends LitElement{
 		}catch{ /* ignore */ }
 	}
 	_t(key, vars){ return c4kLocalize(key, c4kCardLocale(this._config?.language, this.hass), vars, c4kSettings(this.hass).points_label); }
-	_emit(){ this.dispatchEvent(new CustomEvent('config-changed',{ detail:{ config: this._config }, bubbles:true, composed:true })); }
+	_emit(){ if (this.sharedOnly) return; this.dispatchEvent(new CustomEvent('config-changed',{ detail:{ config: this._config }, bubbles:true, composed:true })); }
 	async _uploadTaskIcon(event) {
 		const input = event.target;
 		const file = input.files?.[0];
@@ -5103,7 +5115,7 @@ class Chores4KidsDevCardEditor extends LitElement{
 		}catch{ /* ignore */ }
 	}
 		render(){
-		const cfg=this._config||{};
+		const cfg=this.sharedOnly ? {...c4kSettings(this.hass),...this._config,mode:'admin'} : this._config||{};
 		const kids=this._getChildren();
 		const notifyOptions = this._getNotifyServiceOptions();
 		const globalNotify = this._getGlobalNotifyServices();
@@ -5116,7 +5128,7 @@ class Chores4KidsDevCardEditor extends LitElement{
 		return html`
 		<div class="card-config">
 			<div class="section-box">
-				<div class="form-field">
+				${this.sharedOnly ? '' : html`<div class="form-field">
 					<label>${this._t('editor.developer_mode')}</label>
 					<label style="display:flex;align-items:center;gap:8px;">
 						<span>${this._t('ui.toggle_off_on')}</span>
@@ -5138,8 +5150,9 @@ class Chores4KidsDevCardEditor extends LitElement{
 						<option value="overview">${this._t('editor.mode_overview')}</option>
 					</select>
 				</div>
+				`}
 				${(cfg.mode||'admin')==='admin' ? html`
-					<fieldset class="admin-sections">
+					${this.sharedOnly ? '' : html`<fieldset class="admin-sections">
 						<legend>${this._t('editor.sections')}</legend>
 						${Object.entries(C4K_ADMIN_SECTIONS).map(([key, label]) => html`
 							<label><input type="checkbox" value=${key}
@@ -5147,7 +5160,7 @@ class Chores4KidsDevCardEditor extends LitElement{
 								@change=${e => this._setAdminSection(key, e.target.checked)}>
 								${this._t(label)}</label>
 						`)}
-					</fieldset>
+					</fieldset>`}
 					<div class="form-field">
 						<label for="c4k-task-icon">${this._t('icon.library')} · ${this._t('shop.upload')}</label>
 						<input id="c4k-task-icon" type="file" accept=".svg,.png,.jpg,.jpeg,.webp" @change=${this._uploadTaskIcon}>
@@ -5263,7 +5276,7 @@ class Chores4KidsDevCardEditor extends LitElement{
 						<small style="opacity:.8; margin-top:4px; display:block;">${this._t('editor.enable_points_help')}</small>
 					</div>
 					${this._renderShopRules()}
-					<div class="form-field">
+					<div class="form-field" ?hidden=${this.sharedOnly}>
 						<label>${this._t('section.scoreboard')}</label>
 						<label style="display:flex;align-items:center;gap:8px;">
 							<span>${this._t('ui.toggle_off_on')}</span>

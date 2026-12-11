@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Chores4Kids",
+        "description": "Submit to set up the integration."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Parents",
+        "description": "Choose who can manage Chores4Kids. Home Assistant administrators already have access.",
+        "data": {
+          "parent_users": "Parents"
+        }
+      }
+    },
+    "error": {
+      "invalid_parent": "Choose an active user account."
+    }
+  }
+}

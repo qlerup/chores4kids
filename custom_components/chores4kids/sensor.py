@@ -8,7 +8,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import device_registry as dr
 
-from .const import DOMAIN, SIGNAL_CHILDREN_UPDATED, SIGNAL_DATA_UPDATED
+from .const import CONF_PARENT_USERS, DOMAIN, SIGNAL_CHILDREN_UPDATED, SIGNAL_DATA_UPDATED
 from .storage import KidsChoresStore
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback):
@@ -64,7 +64,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
         # Ensure UI settings sensor exists
         nonlocal ui_sensor
         if ui_sensor is None:
-            ui_sensor = Chores4KidsUiSensor(store)
+            ui_sensor = Chores4KidsUiSensor(store, entry)
             async_add_entities([ui_sensor])
         # Remove sensors for deleted children (runtime removal + registry/device cleanup)
         current_ids = {c.id for c in store.children}
@@ -106,7 +106,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
         if ui_sensor is not None:
             ui_sensor.async_schedule_update_ha_state(True)
 
+    async def _options_updated(hass, updated_entry):
+        if ui_sensor is not None:
+            ui_sensor.async_write_ha_state()
+
     _sync_entities()
+    entry.async_on_unload(entry.add_update_listener(_options_updated))
 
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_CHILDREN_UPDATED, _handle_children_updated))
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DATA_UPDATED, _handle_data_updated))
@@ -291,7 +296,8 @@ class Chores4KidsUiSensor(SensorEntity):
     _attr_name = "Chores4Kids UI"
     _attr_unique_id = "chores4kids_ui"
 
-    def __init__(self, store: KidsChoresStore):
+    def __init__(self, store: KidsChoresStore, entry: ConfigEntry):
+        self._entry = entry
         self._store = store
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, "ui")},
@@ -312,6 +318,7 @@ class Chores4KidsUiSensor(SensorEntity):
         colors = getattr(self._store, "ui_colors", {}) or {}
         # expose explicit keys for stable frontend lookup
         return {
+            "parent_users": self._entry.options.get(CONF_PARENT_USERS, []),
             "task_icons": dict(self._store.task_icons),
             "points_label": self._store.points_label,
             "chore_columns": self._store.chore_columns,

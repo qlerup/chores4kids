@@ -2003,19 +2003,19 @@ class KidsChoresStore:
             self._get_child(cid)
         return list(dict.fromkeys(child_ids))
 
-    async def add_shop_item(self, title: str, price: int, icon: Optional[str] = None, image: Optional[str] = None, active: bool = True, actions: Optional[List[Dict[str, Any]]] = None, requires_delivery: bool = False, child_ids: Optional[list[str]] = None):
+    async def add_shop_item(self, title: str, price: int, icon: Optional[str] = None, image: Optional[str] = None, active: bool = True, actions: Optional[List[Dict[str, Any]]] = None, requires_delivery: bool = False, child_ids: Optional[list[str]] = None, action_user_id: Optional[str] = None):
         sid = str(uuid4())
         it = ShopItem(id=sid, title=str(title).strip(), price=int(price), icon=(icon or "").strip(), image=(image or "").strip(), active=bool(active), requires_delivery=requires_delivery,
                       child_ids=self._shop_child_ids(child_ids if child_ids is not None else []))
         try:
-            it.actions = self._normalize_actions(actions or [])
+            it.actions = self._normalize_actions(actions or [], action_user_id)
         except Exception:
             it.actions = []
         self.items.append(it)
         await self.async_save()
         return it
 
-    async def update_shop_item(self, item_id: str, title: Optional[str] = None, price: Optional[int] = None, icon: Optional[str] = None, image: Optional[str] = None, active: Optional[bool] = None, actions: Optional[List[Dict[str, Any]]] = None, requires_delivery: Optional[bool] = None, child_ids: Optional[list[str]] = None):
+    async def update_shop_item(self, item_id: str, title: Optional[str] = None, price: Optional[int] = None, icon: Optional[str] = None, image: Optional[str] = None, active: Optional[bool] = None, actions: Optional[List[Dict[str, Any]]] = None, requires_delivery: Optional[bool] = None, child_ids: Optional[list[str]] = None, action_user_id: Optional[str] = None):
         it = self._get_item(item_id)
         if child_ids is not None:
             it.child_ids = self._shop_child_ids(child_ids)
@@ -2033,7 +2033,7 @@ class KidsChoresStore:
             it.active = bool(active)
         if actions is not None:
             try:
-                it.actions = self._normalize_actions(actions)
+                it.actions = self._normalize_actions(actions, action_user_id)
             except Exception:
                 it.actions = []
         await self.async_save()
@@ -2052,7 +2052,7 @@ class KidsChoresStore:
 
         # Best-effort cleanup of orphaned images stored under /local/chores4kids/
         try:
-            if img and img.startswith("/local/"):
+            if re.fullmatch(r"/local/chores4kids/[a-zA-Z0-9_-][a-zA-Z0-9._-]*", img):
                 # only delete if not used by another item or in purchases history
                 used_by_item = any((getattr(x, "image", "") or "").strip() == img for x in self.items)
                 used_by_purchase = any((getattr(p, "image", "") or "").strip() == img for p in self.purchases)
@@ -2248,7 +2248,7 @@ class KidsChoresStore:
         raise ValueError("item_not_found")
 
     # ---- Shop action engine ----
-    def _normalize_actions(self, actions: Optional[List[Dict[str, Any]]]):
+    def _normalize_actions(self, actions: Optional[List[Dict[str, Any]]], user_id=None):
         """Normalize incoming action steps into a compact, safe representation.
 
         Supported formats in input:
@@ -2276,6 +2276,7 @@ class KidsChoresStore:
                     data = step.get("data") or {}
                     out.append({
                         "type": "service",
+                        "user_id": user_id,
                         "domain": step.get("domain") or dom,
                         "service": op,
                         "entity_id": ent,
@@ -2300,7 +2301,15 @@ class KidsChoresStore:
                     if ent:
                         data.setdefault("entity_id", ent)
                     if domain and service:
-                        await self.hass.services.async_call(domain, service, data, blocking=False)
+                        from homeassistant.core import Context
+                        user_id = step.get("user_id")
+                        if user_id:
+                            user = await self.hass.auth.async_get_user(user_id)
+                            if user is None or not user.is_active:
+                                continue
+                        await self.hass.services.async_call(
+                            domain, service, data, blocking=False, context=Context(user_id=user_id)
+                        )
             except Exception:
                 # Keep processing remaining steps
                 continue
