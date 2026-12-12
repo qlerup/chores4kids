@@ -97,6 +97,27 @@ class AutomationTests(unittest.IsolatedAsyncioTestCase):
         await self.store.buy_shop_item("child", "movie")
         self.assertEqual(len(self.store.purchases), 1)
 
+    async def test_monthly_calendar(self):
+        from datetime import date
+        due = self.store._next_monthly_due_iso
+        self.assertEqual(due(date(2026, 12, 31)), "2027-01-01")
+        self.assertEqual(due(date(2028, 2, 1), monthly_day=31), "2028-02-29")
+        self.assertEqual(due(date(2027, 2, 28), monthly_day=31), "2027-02-28")
+        self.assertEqual(due(date(2027, 2, 28), False, 31), "2027-03-31")
+
+    async def test_monthly_edit_and_assignment(self):
+        from unittest.mock import patch
+        self.store.tasks = []
+        task = await self.store.add_task("Check supplies", 2, schedule_mode="monthly")
+        self.assertEqual(task.monthly_day, 1)
+        await self.store.set_task_repeat(task.id, repeat_child_ids=["child"], monthly_day=31)
+        with self.assertRaises(ValueError):
+            await self.store.set_task_repeat(task.id, monthly_day=32)
+        for day, expected in [(27, 0), (28, 1), (28, 1)]:
+            with patch.object(dt, "now", return_value=datetime(2027, 2, day, tzinfo=timezone.utc)):
+                await self.store.daily_rollover()
+            self.assertEqual(sum(t.assigned_to == "child" for t in self.store.tasks), expected)
+
     async def test_optional_due_time_propagates_to_recurring_tasks(self):
         self.store.tasks = []
         template = await self.store.add_task("Pack kit", 0, schedule_mode="repeat",

@@ -261,6 +261,7 @@ class Chores4KidsAllTasksSensor(SensorEntity):
             "created": getattr(t, "created", None),
             "icon": getattr(t, "icon", None),
             "repeat_days": t.repeat_days,
+            "monthly_day": t.monthly_day,
             "schedule_mode": getattr(t, "schedule_mode", ""),
             "repeat_child_id": getattr(t, "repeat_child_id", None),
             "repeat_child_ids": getattr(t, "repeat_child_ids", []),

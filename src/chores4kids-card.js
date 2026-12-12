@@ -76,7 +76,7 @@ const C4K_I18N = {
 			'warn.repeat_overrides_due': 'Repeat is enabled, so the deadline is based on the selected weekdays instead of this date.',
 			'warn.schedule_overrides_due': 'A schedule is enabled, so the deadline is based on the schedule instead of this date.',
 			'schedule.weekly': 'Weekly task',
-			'schedule.monthly': 'Monthly task',
+			'schedule.monthly': 'Monthly task', 'schedule.monthly_day': 'Day of the month',
 			'ph.categories': 'Categories',
 		'select.assign_child': 'Assign child',
 			'select.categories': 'Select categories',
@@ -242,7 +242,7 @@ const C4K_I18N = {
 		'warn.repeat_overrides_due': 'Herhaling is ingeschakeld, dus de deadline is gebaseerd op de geselecteerde weekdagen in plaats van deze datum.',
 		'warn.schedule_overrides_due': 'Er is een schema ingeschakeld, dus de deadline is gebaseerd op het schema in plaats van deze datum.',
 		'schedule.weekly': 'Wekelijkse taak',
-		'schedule.monthly': 'Maandelijkse taak',
+		'schedule.monthly': 'Maandelijkse taak', 'schedule.monthly_day': 'Dag van de maand',
 		'ph.categories': 'Categorieën',
 		'select.assign_child': 'Kind toewijzen',
 		'select.categories': 'Selecteer categorieën',
@@ -494,7 +494,7 @@ const C4K_I18N = {
 		'warn.repeat_overrides_due': 'Tekrar etkin olduğu için son tarih seçilen günlere göre belirlenir.',
 		'warn.schedule_overrides_due': 'Zamanlama etkin olduğu için son tarih plana göre belirlenir.',
 		'schedule.weekly': 'Haftalık görev',
-		'schedule.monthly': 'Aylık görev',
+		'schedule.monthly': 'Aylık görev', 'schedule.monthly_day': 'Ayın günü',
 		'ph.categories': 'Kategoriler',
 		'select.assign_child': 'Çocuk seç',
 		'select.categories': 'Kategorileri seç',
@@ -734,7 +734,7 @@ const C4K_I18N = {
 			'warn.repeat_overrides_due': 'Gentagelse er slået til, så deadline beregnes ud fra de valgte ugedage i stedet for denne dato.',
 			'warn.schedule_overrides_due': 'En plan er slået til, så deadline er baseret på planen i stedet for denne dato.',
 			'schedule.weekly': 'Ugentlig opgave',
-			'schedule.monthly': 'Månedlig opgave',
+			'schedule.monthly': 'Månedlig opgave', 'schedule.monthly_day': 'Dag i måneden',
 			'ph.categories': 'Kategorier',
 		'select.assign_child': 'Tildel barn',
 			'select.categories': 'Vælg kategorier',
@@ -2008,6 +2008,7 @@ class Chores4KidsDevCard extends LitElement {
 		this._repeatAssign = new Set();
 		this._repeatEnabled = false;
 		this._weeklyEnabled = false;
+		this._monthlyDay = 1;
 		this._monthlyEnabled = false;
 		this._editingTask = null;
 		this._taskIcon = '';
@@ -2376,11 +2377,15 @@ class Chores4KidsDevCard extends LitElement {
 			return hasSchedule && hasTargets;
 		}catch{ return false; }
 	}
+	_isMonthlyDay(today, day){
+		const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+		return today.getDate() === Math.min(day || 1, lastDay);
+	}
 	_isScheduledToday(task){
 		try{
 			const mode = String(task?.schedule_mode||'').toLowerCase();
 			const today = new Date();
-			if (mode === 'monthly') return today.getDate() === 1;
+			if (mode === 'monthly') return this._isMonthlyDay(today, task.monthly_day);
 			if (mode === 'weekly'){
 				const jsDay = today.getDay(); // 0=Sun
 				const weekdayMap = [6, 0, 1, 2, 3, 4, 5];
@@ -3050,6 +3055,12 @@ class Chores4KidsDevCard extends LitElement {
 																	<span style="white-space:nowrap;">${this._t('schedule.monthly')}</span>
 																</label>
 							</div>
+															${this._monthlyEnabled ? html`
+															<label>${this._t('schedule.monthly_day')}
+															    <select @change=${e=>{ this._monthlyDay = Number(e.target.value); this.requestUpdate(); }}>
+															        ${Array.from({length:31}, (_, i)=>i+1).map(day=>html`<option value=${day} .selected=${day === this._monthlyDay}>${day}</option>`)}
+															    </select>
+															</label>` : ''}
 															${(this._repeatEnabled || this._weeklyEnabled || this._monthlyEnabled) ? html`
 								<div class="repeat-line">
 									${this._repeatEnabled ? html`<div class="repeat-days">
@@ -4187,7 +4198,7 @@ class Chores4KidsDevCard extends LitElement {
 		const todayBackend = weekdayMap[jsDay];
 		const assignToday = (
 			scheduleMode==='weekly' ? (todayBackend===0) :
-			scheduleMode==='monthly' ? (now.getDate()===1) :
+			scheduleMode==='monthly' ? this._isMonthlyDay(now, this._monthlyDay) :
 			repeatOn ? (_days.includes(todayBackend) || _days.includes(['mon','tue','wed','thu','fri','sat','sun'][todayBackend])) :
 			false
 		);
@@ -4200,7 +4211,8 @@ class Chores4KidsDevCard extends LitElement {
 			points: pointsEnabled ? Number(this._taskPoints) : 0,
 			description:this._taskDesc||'',
 			due: dueVal,
-			schedule_mode: scheduleMode || undefined,
+			monthly_day: scheduleMode === 'monthly' ? this._monthlyDay : undefined,
+			schedule_mode: scheduleMode,
 			time_bonus_enabled: (pointsEnabled ? !!this._taskTimeBonusEnabled : false),
 			time_bonus_before: (pointsEnabled && this._taskTimeBonusEnabled) ? String(this._taskTimeBonusBefore||'').trim() : '',
 			time_bonus_points: (pointsEnabled && this._taskTimeBonusEnabled) ? Number(this._taskTimeBonusPoints||0) : 0,
@@ -4262,7 +4274,7 @@ class Chores4KidsDevCard extends LitElement {
 		this._repeatAssign=new Set();
 		this._repeatEnabled=false;
 		this._weeklyEnabled=false;
-		this._monthlyEnabled=false;
+		this._monthlyEnabled=false; this._monthlyDay=1;
 		this._taskCategories=new Set();
 		this._markOverdue=true;
 		this._persistUntilDone=false;
@@ -4366,6 +4378,7 @@ class Chores4KidsDevCard extends LitElement {
 							skip_approval: !!task.skip_approval,
 							persist_until_completed: !!task.persist_until_completed,
 							categories: Array.isArray(task.categories) ? task.categories : [],
+							monthly_day: mode==='monthly' ? (task.monthly_day || 1) : undefined,
 							schedule_mode: (mode==='weekly' || mode==='monthly' || mode==='repeat') ? mode : undefined,
 							repeat_days: (mode==='repeat' || !mode) ? (Array.isArray(task.repeat_days) ? task.repeat_days : []) : [],
 							repeat_child_id: task.repeat_child_id || undefined,
@@ -4493,7 +4506,7 @@ class Chores4KidsDevCard extends LitElement {
 			}
 		}catch{}
 	}
-	_editTask(t){ this._editingTask=t; this._taskDueTime=t.due_time || ''; this._taskTitle=t.title; this._taskPoints=String(t.points); this._penaltyEnabled=Number(t.penalty_points)>0; this._penaltyAmount=t.penalty_points||1; this._penaltyTime=t.penalty_time||''; this._taskDesc=t.description||''; this._taskIcon=t.icon||''; this._taskDue = (()=>{ const d=this._parseDueToDate(t?.due); return d? this._formatDateISO(d) : ''; })(); this._taskEarlyBonusDays = (t?.early_bonus_days!=null && Number(t.early_bonus_days)>0)? String(t.early_bonus_days) : ''; this._taskEarlyBonusPoints = (t?.early_bonus_points!=null && Number(t.early_bonus_points)>0)? String(t.early_bonus_points) : ''; this._taskEarlyBonusEnabled = (()=>{ const v=t?.early_bonus_enabled; if (v===true) return true; if (v===false) return false; return (Number(t?.early_bonus_days||0)>0 && Number(t?.early_bonus_points||0)>0); })(); this._taskBonusTitle = String(t?.bonus_title||''); this._taskBonusPoints = (t?.bonus_points!=null && Number(t.bonus_points)>0)? String(t.bonus_points) : ''; this._taskBonusEnabled = !!(String(t?.bonus_title||'').trim() || Number(t?.bonus_points||0)>0); const mode = String(t?.schedule_mode||'').toLowerCase(); this._weeklyEnabled = (mode==='weekly'); this._monthlyEnabled = (mode==='monthly'); const map=["mon","tue","wed","thu","fri","sat","sun"]; const fromAttr=Array.isArray(t.repeat_days)? t.repeat_days.map(d=> typeof d==='number'? map[d] : String(d).slice(0,3)) : []; this._repeatDays=new Set(fromAttr); const kids = Array.isArray(t.repeat_child_ids)? t.repeat_child_ids : (t.repeat_child_id? [t.repeat_child_id]:[]); this._repeatAssign=new Set(kids); this._repeatEnabled = (!this._weeklyEnabled && !this._monthlyEnabled) && !!(fromAttr.length || kids.length || mode==='repeat'); this._persistUntilDone = !!t.persist_until_completed; this._markOverdue = t.mark_overdue !== false; this._multiplePerDay = !!t.multiple_per_day; this._quickComplete = !!t.quick_complete; this._skipApproval = !!t.skip_approval; this._fastestWins = !!t.fastest_wins; const cats = Array.isArray(t.categories)? t.categories : []; this._taskCategories = new Set(cats); if (this._weeklyEnabled || this._monthlyEnabled){ this._persistUntilDone = false; this._markOverdue = true; } this._taskTimeBonusEnabled = !!(t?.time_bonus_enabled || (String(t?.time_bonus_before||'').trim() && Number(t?.time_bonus_points||0) > 0)); this._taskTimeBonusBefore = String(t?.time_bonus_before || ''); this._taskTimeBonusPoints = (t?.time_bonus_points != null && Number(t.time_bonus_points) > 0) ? String(t.time_bonus_points) : '';}
+	_editTask(t){ this._editingTask=t; this._taskDueTime=t.due_time || ''; this._taskTitle=t.title; this._taskPoints=String(t.points); this._penaltyEnabled=Number(t.penalty_points)>0; this._penaltyAmount=t.penalty_points||1; this._penaltyTime=t.penalty_time||''; this._taskDesc=t.description||''; this._taskIcon=t.icon||''; this._taskDue = (()=>{ const d=this._parseDueToDate(t?.due); return d? this._formatDateISO(d) : ''; })(); this._taskEarlyBonusDays = (t?.early_bonus_days!=null && Number(t.early_bonus_days)>0)? String(t.early_bonus_days) : ''; this._taskEarlyBonusPoints = (t?.early_bonus_points!=null && Number(t.early_bonus_points)>0)? String(t.early_bonus_points) : ''; this._taskEarlyBonusEnabled = (()=>{ const v=t?.early_bonus_enabled; if (v===true) return true; if (v===false) return false; return (Number(t?.early_bonus_days||0)>0 && Number(t?.early_bonus_points||0)>0); })(); this._taskBonusTitle = String(t?.bonus_title||''); this._taskBonusPoints = (t?.bonus_points!=null && Number(t.bonus_points)>0)? String(t.bonus_points) : ''; this._taskBonusEnabled = !!(String(t?.bonus_title||'').trim() || Number(t?.bonus_points||0)>0); const mode = String(t?.schedule_mode||'').toLowerCase(); this._weeklyEnabled = (mode==='weekly'); this._monthlyEnabled = (mode==='monthly'); this._monthlyDay = t.monthly_day || 1; const map=["mon","tue","wed","thu","fri","sat","sun"]; const fromAttr=Array.isArray(t.repeat_days)? t.repeat_days.map(d=> typeof d==='number'? map[d] : String(d).slice(0,3)) : []; this._repeatDays=new Set(fromAttr); const kids = Array.isArray(t.repeat_child_ids)? t.repeat_child_ids : (t.repeat_child_id? [t.repeat_child_id]:[]); this._repeatAssign=new Set(kids); this._repeatEnabled = (!this._weeklyEnabled && !this._monthlyEnabled) && !!(fromAttr.length || kids.length || mode==='repeat'); this._persistUntilDone = !!t.persist_until_completed; this._markOverdue = t.mark_overdue !== false; this._multiplePerDay = !!t.multiple_per_day; this._quickComplete = !!t.quick_complete; this._skipApproval = !!t.skip_approval; this._fastestWins = !!t.fastest_wins; const cats = Array.isArray(t.categories)? t.categories : []; this._taskCategories = new Set(cats); if (this._weeklyEnabled || this._monthlyEnabled){ this._persistUntilDone = false; this._markOverdue = true; } this._taskTimeBonusEnabled = !!(t?.time_bonus_enabled || (String(t?.time_bonus_before||'').trim() && Number(t?.time_bonus_points||0) > 0)); this._taskTimeBonusBefore = String(t?.time_bonus_before || ''); this._taskTimeBonusPoints = (t?.time_bonus_points != null && Number(t.time_bonus_points) > 0) ? String(t.time_bonus_points) : '';}
 	async _saveEditedTask(){
 		if(!this._editingTask) return;
 		// validate like create
@@ -4513,7 +4526,8 @@ class Chores4KidsDevCard extends LitElement {
 				repeat_days: _days,
 				repeat_child_id: _ids[0]||undefined,
 				repeat_child_ids: _ids,
-				schedule_mode: scheduleMode || undefined,
+				monthly_day: scheduleMode === 'monthly' ? this._monthlyDay : undefined,
+				schedule_mode: scheduleMode,
 			});
 			await this.hass.callService('chores4kids','update_task',{
 				task_id: this._editingTask.id,
@@ -4552,7 +4566,7 @@ class Chores4KidsDevCard extends LitElement {
 				const todayBackend = weekdayMap[jsDay];
 				const assignToday = (
 					scheduleMode==='weekly' ? (todayBackend===0) :
-					scheduleMode==='monthly' ? (now.getDate()===1) :
+					scheduleMode==='monthly' ? this._isMonthlyDay(now, this._monthlyDay) :
 					repeatOn ? (_days.includes(todayBackend) || _days.includes(['mon','tue','wed','thu','fri','sat','sun'][todayBackend])) :
 					false
 				);
@@ -4597,7 +4611,7 @@ class Chores4KidsDevCard extends LitElement {
 			this._repeatDays=new Set(); this._repeatAssign=new Set();
 			this._repeatEnabled=false;
 			this._weeklyEnabled=false;
-			this._monthlyEnabled=false;
+			this._monthlyEnabled=false; this._monthlyDay=1;
 			this._taskCategories=new Set();
 			this._markOverdue=true;
 			this._multiplePerDay = false;

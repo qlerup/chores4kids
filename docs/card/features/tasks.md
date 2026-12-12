@@ -48,6 +48,16 @@ Use **Repeat task** to choose weekdays and select children for automatic assignm
 
 Home Assistant checks the schedule at startup and at local midnight. Awaiting approvals survive the daily cleanup. Use **Carry unfinished task to next day** and **Mark unfinished task as overdue** to control how unfinished work appears.
 
+### Choose a day of the month
+
+In **Create task**, enable **Monthly task** and choose **Day of the month**. Under **Auto-assign (repeat)**, select the children and save the task. To change the day later, edit the task template and select **Update task**.
+
+The default is the 1st, including for existing monthly tasks. Choose the 31st for a month-end chore. It falls on April 30 and on February 28 (February 29 in a leap year), then returns to the 31st in longer months.
+
+[![Monthly task set to the 31st with Emma selected for automatic assignment](../../images/choose-monthly-day.png)](../../images/choose-monthly-day.gif)
+
+[Play walkthrough](../../images/choose-monthly-day.gif) | [Full-size GIF](../../images/choose-monthly-day.gif)
+
 ## Bonuses and shared tasks
 
 - Add a bonus task with its own title and points. Complete the main task first, then the bonus. Parents can review the bonus along with the main completion.

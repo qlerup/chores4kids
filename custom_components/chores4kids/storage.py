@@ -4,6 +4,7 @@ from typing import Any, Dict, List, Optional
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
+from calendar import monthrange
 from datetime import date, timedelta, datetime, timezone
 from uuid import uuid4
 import os
@@ -63,8 +64,9 @@ class Task:
     # Task scheduling mode for templates (unassigned tasks):
     # - "" or "repeat": use repeat_days
     # - "weekly": every Monday (repeat_days is forced to [0] for due calculations)
-    # - "monthly": every 1st of the month
+    # - "monthly": on monthly_day (clamped to month end)
     schedule_mode: str = ""
+    monthly_day: int = 1
     # If set, this task is an instance spawned from the unassigned repeat template task with this id.
     repeat_template_id: Optional[str] = None
     # Backwards compat: previous versions supported only a single child
@@ -593,6 +595,7 @@ class KidsChoresStore:
         penalty_time: Optional[str] = None,
         penalty_template_id: Optional[str] = None,
         due_time: str = "",
+        monthly_day: int = 1,
     ) -> Task:
         tid = str(uuid4())
         # normalize repeat days to list[int]
@@ -702,6 +705,7 @@ class KidsChoresStore:
         if mode not in ("", "repeat", "weekly", "monthly"):
             mode = ""
         t.schedule_mode = mode
+        t.monthly_day = self._validate_monthly_day(monthly_day)
 
         # optional schedule/repeat config
         if t.schedule_mode == "weekly":
@@ -816,27 +820,23 @@ class KidsChoresStore:
         except Exception:
             return None
 
-    def _next_monthly_due_iso(self, base_date, include_today: bool = True) -> Optional[str]:
-        try:
+    @staticmethod
+    def _validate_monthly_day(day: int) -> int:
+        if type(day) is not int or not 1 <= day <= 31:
+            raise ValueError("monthly_day must be an integer from 1 to 31")
+        return day
 
-            if not isinstance(base_date, date):
-                return None
-
-            # base_date is a date (local). We return ISO date string for next 1st.
-            if include_today and base_date.day == 1:
-                return base_date.isoformat()
-
-            year = int(base_date.year)
-            month = int(base_date.month)
-            # Jump to first of next month
-            if month == 12:
-                year += 1
-                month = 1
-            else:
-                month += 1
-            return date(year, month, 1).isoformat()
-        except Exception:
+    def _next_monthly_due_iso(self, base_date, include_today=True, monthly_day=1):
+        if not isinstance(base_date, date):
             return None
+        def occurrence(year, month):
+            return date(year, month, min(monthly_day, monthrange(year, month)[1]))
+
+        target = occurrence(base_date.year, base_date.month)
+        if target < base_date or (target == base_date and not include_today):
+            first = base_date.replace(day=1) + timedelta(days=32)
+            target = occurrence(first.year, first.month)
+        return target.isoformat()
 
     async def _maybe_spawn_repeat_bonus_instances(self, template: Task):
         """For repeat templates with early-bonus enabled, ensure each target child has one upcoming instance.
@@ -865,7 +865,7 @@ class KidsChoresStore:
 
         today = dt_util.now().date()  # local
         if mode == "monthly":
-            due_iso = self._next_monthly_due_iso(today, include_today=True)
+            due_iso = self._next_monthly_due_iso(today, monthly_day=template.monthly_day)
         else:
             # repeat + weekly both use repeat-days based next occurrence
             rdays = list(getattr(template, "repeat_days", []) or [])
@@ -960,6 +960,7 @@ class KidsChoresStore:
                 bonus_points=getattr(t, "bonus_points", 0),
                 fastest_wins=bool(getattr(t, "fastest_wins", False)),
                 fastest_wins_template_id=(t.id if bool(getattr(t, "fastest_wins", False)) else None),
+                monthly_day=t.monthly_day,
                 schedule_mode=getattr(t, "schedule_mode", None),
                 due_time=t.due_time,
                 penalty_template_id=t.id, penalty_points=t.penalty_points, penalty_time=t.penalty_time,
@@ -1335,7 +1336,7 @@ class KidsChoresStore:
                     if x.id == tpl_id and (not x.assigned_to):
                         template = x
                         break
-                if template and getattr(template, "repeat_days", None) and self._repeat_bonus_active(template):
+                if template and (template.repeat_days or template.schedule_mode == "monthly") and self._repeat_bonus_active(template):
                     from datetime import datetime as _dt, timezone as _tz
                     # Advance based on the instance deadline (t.due), not "today", so multi-weekday
                     # schedules chain correctly.
@@ -1352,7 +1353,10 @@ class KidsChoresStore:
                                     base = due_d
                     except Exception:
                         base = dt_util.now().date()
-                    next_due = self._next_repeat_due_iso(base, list(template.repeat_days), include_today=False)
+                    if template.schedule_mode == "monthly":
+                        next_due = self._next_monthly_due_iso(base, include_today=False, monthly_day=template.monthly_day)
+                    else:
+                        next_due = self._next_repeat_due_iso(base, list(template.repeat_days), include_today=False)
                     if next_due and not self._active_repeat_instance_exists(template.id, t.assigned_to):
                         inst = Task(
                             id=str(uuid4()),
@@ -1396,8 +1400,12 @@ class KidsChoresStore:
         repeat_child_id: Optional[str] = None,
         repeat_child_ids: Optional[list[str]] = None,
         schedule_mode: Optional[str] = None,
+        monthly_day: Optional[int] = None,
     ):
         t = self._get_task(task_id)
+
+        if monthly_day is not None:
+            t.monthly_day = self._validate_monthly_day(monthly_day)
 
         # Normalize schedule mode
         if schedule_mode is not None:
@@ -1755,6 +1763,7 @@ class KidsChoresStore:
                 "description": t.description,
                 "repeat_days": list(getattr(t, "repeat_days", []) or []),
                 "schedule_mode": mode,
+                "monthly_day": t.monthly_day,
                 "icon": t.icon,
                 "due": getattr(t, "due", None),
                 "time_bonus_enabled": getattr(t, "time_bonus_enabled", False),
@@ -1885,7 +1894,7 @@ class KidsChoresStore:
                 # Ignore any fixed date in tpl['due']; deadline is derived from schedule.
                 tpl_id = str(tpl.get("id") or "")
                 if mode == "monthly":
-                    due_iso = self._next_monthly_due_iso(today, include_today=True)
+                    due_iso = self._next_monthly_due_iso(today, monthly_day=tpl["monthly_day"])
                 else:
                     due_iso = self._next_repeat_due_iso(today, list(rdays), include_today=True)
                 if tpl_id and due_iso:
@@ -1931,7 +1940,7 @@ class KidsChoresStore:
             elif mode == "weekly":
                 should_spawn = weekday == 0
             elif mode == "monthly":
-                should_spawn = int(today.day) == 1
+                should_spawn = self._next_monthly_due_iso(today, monthly_day=tpl["monthly_day"]) == today.isoformat()
 
             if should_spawn:
                 tpl_id = str(tpl.get("id") or "")

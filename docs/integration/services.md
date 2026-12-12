@@ -23,6 +23,21 @@ data:
   multiple_per_day: true
 ```
 
+## Schedule a monthly chore
+
+Set `monthly_day` to a whole number from 1 to 31. It defaults to 1. In a shorter month, the task runs on the last day. To edit the schedule, use `chores4kids.set_task_repeat` with the template ID and the children who should receive it.
+
+```yaml
+action: chores4kids.add_task
+data:
+  title: Sort the recycling
+  points: 3
+  schedule_mode: monthly
+  monthly_day: 31
+  repeat_child_ids:
+    - "<child ID>"
+```
+
 ## Read activity history
 
 Use `chores4kids.get_activity_history` to read completions within inclusive local dates. Omit both dates for the last seven days. The response contains `start`, `end` and `entries`. Each entry includes the task and child IDs, their display names, completion timestamp in milliseconds, local day, status, awarded points and any bonus task title.

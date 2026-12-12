@@ -78,9 +78,18 @@ add_task:
       required: false
       description: "List of category ids to attach to the task"
 
+    monthly_day:
+      required: false
+      description: "Day of the month (1–31). Shorter months use their last day."
+      selector:
+        number:
+          min: 1
+          max: 31
+          step: 1
+          mode: box
     schedule_mode:
       required: false
-      description: "Scheduling mode for templates: repeat (use repeat_days), weekly (every Monday), monthly (1st of month)"
+      description: "Scheduling mode for templates: repeat (use repeat_days), weekly (every Monday), monthly (use monthly_day, default 1)"
       example: "weekly"
 
     mark_overdue:
@@ -213,6 +222,15 @@ set_task_repeat:
     repeat_child_id:
       required: false
       description: "Child id to auto-assign on repeated days"
+    monthly_day:
+      required: false
+      description: "Day of the month (1–31). Shorter months use their last day."
+      selector:
+        number:
+          min: 1
+          max: 31
+          step: 1
+          mode: box
     schedule_mode:
       required: false
       description: "Scheduling mode for templates: repeat, weekly, monthly. Weekly/monthly override repeat_days."

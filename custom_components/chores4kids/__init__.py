@@ -563,6 +563,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             categories=call.data.get("categories"),
             fastest_wins=call.data.get("fastest_wins"),
             schedule_mode=call.data.get("schedule_mode"),
+            monthly_day=call.data.get("monthly_day", 1),
             penalty_points=call.data.get("penalty_points"),
             penalty_time=call.data.get("penalty_time"),
             mark_overdue=call.data.get("mark_overdue"),
@@ -652,6 +653,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             call.data.get("repeat_child_id"),
             call.data.get("repeat_child_ids"),
             call.data.get("schedule_mode"),
+            monthly_day=call.data.get("monthly_day"),
         )
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 

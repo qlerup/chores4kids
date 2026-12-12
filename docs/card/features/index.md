@@ -6,6 +6,22 @@ Choose a task below, or use **Find a feature or page** in the navigation. Each a
 
 <div class="grid cards" markdown>
 
+-   **[Give another user parent access](../../getting-started/quick-start.md#give-another-user-parent-access)**
+
+    Choose which Home Assistant users can manage family chores and rewards.
+
+    [![Selecting Alex as a parent](../../images/choose-parent-users.png)](../../images/choose-parent-users.gif)
+
+    [Play walkthrough](../../images/choose-parent-users.gif) | [Full-size GIF](../../images/choose-parent-users.gif)
+
+-   **[Choose a day of the month](tasks.md#choose-a-day-of-the-month)**
+
+    Assign a chore on the same calendar day each month, or choose the 31st for the last day of every month.
+
+    [![A monthly chore scheduled for Emma on the 31st](../../images/choose-monthly-day.png)](../../images/choose-monthly-day.gif)
+
+    [Play walkthrough](../../images/choose-monthly-day.gif) | [Full-size GIF](../../images/choose-monthly-day.gif)
+
 -   **[Split a parent dashboard into widgets](parent-widgets.md)**
 
     Put assigned chores and approvals together, and manage rewards on a separate card.
