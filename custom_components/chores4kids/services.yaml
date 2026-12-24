@@ -305,6 +305,18 @@ set_category_color:
       description: "Hex color like #ff0000 (or empty to clear)"
       example: "#4ecdc4"
 
+reorder_child_tasks:
+  name: Reorder a child's tasks
+  description: Set the display order of a child's assigned tasks. Repeating tasks keep their place on later days.
+  fields:
+    child_id:
+      required: true
+      description: "Child id"
+    order:
+      required: true
+      description: "List of the child's assigned task ids in the desired order. Tasks left out keep their place."
+      example: "['task_id_1', 'task_id_2']"
+
 reorder_categories:
   name: Reorder categories
   description: Set the display order of categories (synced across users/devices).

@@ -108,6 +108,7 @@ const C4K_I18N = {
 		'assign.disabled_auto': 'Disabled: auto-assign (repeat) is active',
 		'assign.auto_to': 'Auto-assigned to {names}',
 			'btn.add_points': 'Add points', 'btn.reset_points': 'Reset points',
+			'task.reorder': 'Drag to change the order',
 			'sort.configure': 'Sorting', 'sort.title': 'Choose order', 'sort.categories_order': 'Categories order', 'sort.none': 'No category', 'sort.save': 'Save', 'sort.reset': 'Reset',
 		'points.title': 'Add points to {name}', 'points.quick':'Quick add', 'points.remove':'Quick remove', 'points.custom':'Custom amount',
 		'err.title_required':'Title is required','err.points_required':'Points are required','err.points_number':'Points must be a number','err.points_positive':'Points must be 0 or more',
@@ -303,6 +304,7 @@ const C4K_I18N = {
 		'assign.auto_to': 'Automatisch toegewezen aan {names}',
 		'btn.add_points': 'Punten toevoegen',
 		'btn.reset_points': 'Punten resetten',
+		'task.reorder': 'Sleep om de volgorde te wijzigen',
 		'sort.configure': 'Sortering',
 		'sort.title': 'Kies volgorde',
 		'sort.categories_order': 'Categorieën volgorde',
@@ -555,6 +557,7 @@ const C4K_I18N = {
 		'assign.auto_to': 'Otomatik olarak atananlar: {names}',
 		'btn.add_points': 'Puan ekle',
 		'btn.reset_points': 'Puanları sıfırla',
+		'task.reorder': 'Sırayı değiştirmek için sürükleyin',
 		'sort.configure': 'Sıralama',
 		'sort.title': 'Sıralamayı seç',
 		'sort.categories_order': 'Kategori sırası',
@@ -763,6 +766,7 @@ const C4K_I18N = {
 		'assign.disabled_auto': 'Deaktiveret: auto-tildeling (gentagelse) er aktiv',
 		'assign.auto_to': 'Auto-tildelt til {names}',
 		'btn.add_points': 'Tilføj point', 'btn.reset_points': 'Nulstil point',
+			'task.reorder': 'Træk for at ændre rækkefølgen',
 			'sort.configure': 'Sortering', 'sort.title': 'Vælg rækkefølge', 'sort.categories_order': 'Rækkefølge for kategorier', 'sort.none': 'Ingen kategori', 'sort.save': 'Gem', 'sort.reset': 'Nulstil',
 		'points.title': 'Tilføj point til {name}', 'points.quick':'Hurtig tilføj', 'points.remove':'Hurtig fratræk', 'points.custom':'Valgfrit antal',
 		'err.title_required':'Titel er påkrævet','err.points_required':'Point skal udfyldes','err.points_number':'Point skal være et tal','err.points_positive':'Point skal være 0 eller mere',
@@ -880,6 +884,7 @@ const C4K_I18N = {
 			'status.assigned':'Tilldelad','status.in_progress':'Pågår','status.awaiting_approval':'Väntar på godkännande','status.approved':'Godkänd','status.rejected':'Avvisad','status.unassigned':'Ej tilldelad','status.taken':'Tagen',
 			'shop.title':'Shop','shop.open':'Öppna shop','shop.item':'Vara','shop.price':'Pris','shop.icon':'Ikon','shop.image':'Bild','shop.upload':'Ladda upp bild','shop.add_item':'Lägg till vara','shop.history':'Köphistorik','shop.child':'Barn','shop.when':'Tidpunkt','shop.date':'Datum','shop.time':'Tid','shop.active':'Aktiv','shop.buy':'Köp','shop.bought':'Köpt','shop.clear_history':'Rensa historik','confirm.clear_history':'Rensa all köphistorik?',
 			'shop.advanced':'Avancerade åtgärder','shop.entity':'Enhet','shop.operation':'Åtgärd','shop.add_action':'Lägg till åtgärd','shop.add_delay':'Lägg till fördröjning','shop.steps':'Steg','shop.seconds':'Sekunder','shop.minutes':'Minuter','shop.hours':'Timmar','shop.delay':'Fördröjning',
+			'task.reorder': 'Dra för att ändra ordningen',
 			'sort.configure':'Sortering','sort.title':'Välj ordning','sort.categories_order':'Ordning för kategorier','sort.none':'Ingen kategori','sort.save':'Spara','sort.reset':'Återställ',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Barn hittades inte. Kontrollera namnet i kortets konfiguration.','msg.no_tasks':'Inga uppgifter just nu.', 'btn.done':'Klar','btn.start_task':'Starta uppgift','btn.complete_task':'Uppgift klar','btn.task_done':'Uppgift klar','btn.complete_bonus':'Slutför bonus','lbl.awaiting':'Väntar på godkännande','lbl.bonus':'Bonusuppgift','lbl.bonus_locked':'Slutför huvuduppgiften först','lbl.taken_by':'Uppgiften är tagen av {name}','lbl.points':'poäng',
 			'section.daily_tasks':'Idag',
@@ -983,6 +988,7 @@ const C4K_I18N = {
 			'status.assigned':'Tildelt','status.in_progress':'Pågår','status.awaiting_approval':'Avventer godkjenning','status.approved':'Godkjent','status.rejected':'Avvist','status.unassigned':'Ikke tildelt','status.taken':'Tatt',
 			'shop.title':'Butikk','shop.open':'Åpne butikk','shop.item':'Vare','shop.price':'Pris','shop.icon':'Ikon','shop.image':'Bilde','shop.upload':'Last opp bilde','shop.add_item':'Legg til vare','shop.history':'Kjøpshistorikk','shop.child':'Barn','shop.when':'Tidspunkt','shop.date':'Dato','shop.time':'Tidspunkt','shop.active':'Aktiv','shop.buy':'Kjøp','shop.bought':'Kjøpt','shop.clear_history':'Rydd historikk','confirm.clear_history':'Rydd hele kjøpshistorikken?',
 			'shop.advanced':'Avanserte handlinger','shop.entity':'Enhet','shop.operation':'Handling','shop.add_action':'Legg til handling','shop.add_delay':'Legg til forsinkelse','shop.steps':'Steg','shop.seconds':'Sekunder','shop.minutes':'Minutter','shop.hours':'Timer','shop.delay':'Forsinkelse',
+			'task.reorder': 'Dra for å endre rekkefølgen',
 			'sort.configure':'Sortering','sort.title':'Velg rekkefølge','sort.categories_order':'Rekkefølge for kategorier','sort.none':'Ingen kategori','sort.save':'Lagre','sort.reset':'Nullstill',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Barn ikke funnet. Sjekk navnet i kortkonfigurasjonen.','msg.no_tasks':'Ingen oppgaver nå.', 'btn.done':'Ferdig','btn.start_task':'Start oppgave','btn.complete_task':'Oppgave klar','btn.task_done':'Oppgave ferdig','btn.complete_bonus':'Fullfør bonus','lbl.awaiting':'Venter på godkjenning','lbl.bonus':'Bonusoppgave','lbl.bonus_locked':'Fullfør hovedoppgaven først','lbl.taken_by':'Oppgave tatt av {name}','lbl.points':'poeng',
 			'section.daily_tasks':'I dag',
@@ -1086,6 +1092,7 @@ const C4K_I18N = {
 			'status.assigned':'Zugewiesen','status.in_progress':'In Arbeit','status.awaiting_approval':'Wartet auf Genehmigung','status.approved':'Genehmigt','status.rejected':'Abgelehnt','status.unassigned':'Nicht zugewiesen','status.taken':'Vergeben',
 			'shop.title':'Shop','shop.open':'Shop öffnen','shop.item':'Artikel','shop.price':'Preis','shop.icon':'Symbol','shop.image':'Bild','shop.upload':'Bild hochladen','shop.add_item':'Artikel hinzufügen','shop.history':'Kaufhistorie','shop.child':'Kind','shop.when':'Zeitpunkt','shop.date':'Datum','shop.time':'Uhrzeit','shop.active':'Aktiv','shop.buy':'Kaufen','shop.bought':'Gekauft','shop.clear_history':'Historie löschen','confirm.clear_history':'Gesamte Kaufhistorie löschen?',
 			'shop.advanced':'Erweiterte Aktionen','shop.entity':'Entität','shop.operation':'Aktion','shop.add_action':'Aktion hinzufügen','shop.add_delay':'Verzögerung hinzufügen','shop.steps':'Schritte','shop.seconds':'Sekunden','shop.minutes':'Minuten','shop.hours':'Stunden','shop.delay':'Verzögerung',
+			'task.reorder': 'Ziehen, um die Reihenfolge zu ändern',
 			'sort.configure':'Sortierung','sort.title':'Reihenfolge wählen','sort.categories_order':'Reihenfolge der Kategorien','sort.none':'Keine Kategorie','sort.save':'Speichern','sort.reset':'Zurücksetzen',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Kind nicht gefunden. Prüfe den Namen in der Kartenkonfiguration.','msg.no_tasks':'Keine Aufgaben gerade.', 'btn.done':'Fertig','btn.start_task':'Aufgabe starten','btn.complete_task':'Aufgabe erledigt','btn.task_done':'Aufgabe erledigt','btn.complete_bonus':'Bonus abschließen','lbl.awaiting':'Wartet auf Genehmigung','lbl.bonus':'Bonusaufgabe','lbl.bonus_locked':'Zuerst Hauptaufgabe abschließen','lbl.taken_by':'Aufgabe übernommen von {name}','lbl.points':'Punkte',
 			'section.daily_tasks':'Heute',
@@ -1189,6 +1196,7 @@ const C4K_I18N = {
 			'status.assigned':'Asignada','status.in_progress':'En curso','status.awaiting_approval':'En espera de aprobación','status.approved':'Aprobada','status.rejected':'Rechazada','status.unassigned':'Sin asignar','status.taken':'Tomada',
 			'shop.title':'Tienda','shop.open':'Abrir tienda','shop.item':'Artículo','shop.price':'Precio','shop.icon':'Icono','shop.image':'Imagen','shop.upload':'Subir imagen','shop.add_item':'Añadir artículo','shop.history':'Historial de compras','shop.child':'Niño','shop.when':'Fecha y hora','shop.date':'Fecha','shop.time':'Hora','shop.active':'Activo','shop.buy':'Comprar','shop.bought':'Comprado','shop.clear_history':'Limpiar historial','confirm.clear_history':'¿Limpiar todo el historial de compras?',
 			'shop.advanced':'Acciones avanzadas','shop.entity':'Entidad','shop.operation':'Operación','shop.add_action':'Añadir acción','shop.add_delay':'Añadir retraso','shop.steps':'Pasos','shop.seconds':'Segundos','shop.minutes':'Minutos','shop.hours':'Horas','shop.delay':'Retraso',
+			'task.reorder': 'Arrastra para cambiar el orden',
 			'sort.configure':'Ordenación','sort.title':'Elegir orden','sort.categories_order':'Orden de categorías','sort.none':'Sin categoría','sort.save':'Guardar','sort.reset':'Restablecer',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Niño no encontrado. Revisa el nombre en la configuración de la tarjeta.','msg.no_tasks':'No hay tareas por ahora.', 'btn.done':'Hecho','btn.start_task':'Iniciar tarea','btn.complete_task':'Tarea hecha','btn.task_done':'Tarea hecha','btn.complete_bonus':'Completar bono','lbl.awaiting':'En espera de aprobación','lbl.bonus':'Tarea de bono','lbl.bonus_locked':'Completa la tarea principal primero','lbl.taken_by':'Tarea tomada por {name}','lbl.points':'puntos',
 			'section.daily_tasks':'Hoy',
@@ -1292,6 +1300,7 @@ const C4K_I18N = {
 			'status.assigned':'Attribuée','status.in_progress':'En cours','status.awaiting_approval':'En attente d’approbation','status.approved':'Approuvée','status.rejected':'Rejetée','status.unassigned':'Non attribuée','status.taken':'Prise',
 			'shop.title':'Boutique','shop.open':'Ouvrir la boutique','shop.item':'Article','shop.price':'Prix','shop.icon':'Icône','shop.image':'Image','shop.upload':'Téléverser une image','shop.add_item':'Ajouter un article','shop.history':'Historique des achats','shop.child':'Enfant','shop.when':'Date et heure','shop.date':'Date','shop.time':'Heure','shop.active':'Actif','shop.buy':'Acheter','shop.bought':'Acheté','shop.clear_history':'Effacer l`historique','confirm.clear_history':'Effacer tout l`historique des achats?',
 			'shop.advanced':'Actions avancées','shop.entity':'Entité','shop.operation':'Opération','shop.add_action':'Ajouter une action','shop.add_delay':'Ajouter un délai','shop.steps':'Étapes','shop.seconds':'Secondes','shop.minutes':'Minutes','shop.hours':'Heures','shop.delay':'Délai',
+			'task.reorder': 'Faites glisser pour changer l’ordre',
 			'sort.configure':'Tri','sort.title':'Choisir l’ordre','sort.categories_order':'Ordre des catégories','sort.none':'Aucune catégorie','sort.save':'Enregistrer','sort.reset':'Réinitialiser',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Enfant introuvable. Vérifiez le nom dans la configuration de la carte.','msg.no_tasks':'Aucune tâche pour le moment.', 'btn.done':'Terminé','btn.start_task':'Démarrer la tâche','btn.complete_task':'Tâche terminée','btn.task_done':'Tâche terminée','btn.complete_bonus':'Terminer le bonus','lbl.awaiting':'En attente d’approbation','lbl.bonus':'Tâche bonus','lbl.bonus_locked':'Terminer la tâche principale d\'abord','lbl.taken_by':'Tâche prise par {name}','lbl.points':'points',
 			'section.daily_tasks':'Aujourd’hui',
@@ -1395,6 +1404,7 @@ const C4K_I18N = {
 			'status.assigned':'Määritetty','status.in_progress':'Käynnissä','status.awaiting_approval':'Odottaa hyväksyntää','status.approved':'Hyväksytty','status.rejected':'Hylätty','status.unassigned':'Ei määritetty','status.taken':'Varattu',
 			'shop.title':'Kauppa','shop.open':'Avaa kauppa','shop.item':'Tuote','shop.price':'Hinta','shop.icon':'Kuvake','shop.image':'Kuva','shop.upload':'Lataa kuva','shop.add_item':'Lisää tuote','shop.history':'Ostohistoria','shop.child':'Lapsi','shop.when':'Aika','shop.date':'Päiväys','shop.time':'Aika','shop.active':'Aktiivinen','shop.buy':'Osta','shop.bought':'Ostettu','shop.clear_history':'Tyhjennä historia','confirm.clear_history':'Tyhjennä koko ostohistoria?',
 			'shop.advanced':'Edistyneet toiminnot','shop.entity':'Entiteetti','shop.operation':'Toiminto','shop.add_action':'Lisää toiminto','shop.add_delay':'Lisää viive','shop.steps':'Vaiheet','shop.seconds':'Sekuntia','shop.minutes':'Minuuttia','shop.hours':'Tuntia','shop.delay':'Viive',
+			'task.reorder': 'Muuta järjestystä vetämällä',
 			'sort.configure':'Lajittelu','sort.title':'Valitse järjestys','sort.categories_order':'Kategorioiden järjestys','sort.none':'Ei kategoriaa','sort.save':'Tallenna','sort.reset':'Palauta',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Lasta ei löytynyt. Tarkista nimi kortin asetuksista.','msg.no_tasks':'Ei tehtäviä juuri nyt.', 'btn.done':'Valmis','btn.start_task':'Aloita tehtävä','btn.complete_task':'Tehtävä valmis','btn.task_done':'Tehtävä valmis','btn.complete_bonus':'Suorita bonus','lbl.awaiting':'Odottaa hyväksyntää','lbl.bonus':'Bonustehtävä','lbl.bonus_locked':'Suorita päätehtävä ensin','lbl.taken_by':'Tehtävän otti {name}','lbl.points':'pistettä',
 			'section.daily_tasks':'Tänään',
@@ -1498,6 +1508,7 @@ const C4K_I18N = {
 			'status.assigned':'Assegnata','status.in_progress':'In corso','status.awaiting_approval':'In attesa di approvazione','status.approved':'Approvata','status.rejected':'Rifiutata','status.unassigned':'Non assegnata','status.taken':'Presa',
 			'shop.title':'Negozio','shop.open':'Apri negozio','shop.item':'Articolo','shop.price':'Prezzo','shop.icon':'Icona','shop.image':'Immagine','shop.upload':'Carica immagine','shop.add_item':'Aggiungi articolo','shop.history':'Storico acquisti','shop.child':'Bambino','shop.when':'Data e ora','shop.date':'Data','shop.time':'Ora','shop.active':'Attivo','shop.buy':'Compra','shop.bought':'Comprato','shop.clear_history':'Cancella storico','confirm.clear_history':'Cancellare tutto lo storico acquisti?',
 			'shop.advanced':'Azioni avanzate','shop.entity':'Entità','shop.operation':'Operazione','shop.add_action':'Aggiungi azione','shop.add_delay':'Aggiungi ritardo','shop.steps':'Passi','shop.seconds':'Secondi','shop.minutes':'Minuti','shop.hours':'Ore','shop.delay':'Ritardo',
+			'task.reorder': 'Trascina per cambiare l’ordine',
 			'sort.configure':'Ordinamento','sort.title':'Scegli ordine','sort.categories_order':'Ordine categorie','sort.none':'Nessuna categoria','sort.save':'Salva','sort.reset':'Reimposta',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Bambino non trovato. Controlla il nome nella configurazione della scheda.','msg.no_tasks':'Nessuna attività al momento.', 'btn.done':'Fatto','btn.start_task':'Avvia attività','btn.complete_task':'Attività completata','btn.task_done':'Attività completata','btn.complete_bonus':'Completa bonus','lbl.awaiting':'In attesa di approvazione','lbl.bonus':'Attività bonus','lbl.bonus_locked':'Completa prima l\'attività principale','lbl.taken_by':'Attività presa da {name}','lbl.points':'punti',
 			'section.daily_tasks':'Oggi',
@@ -1918,6 +1929,11 @@ class Chores4KidsDevCard extends LitElement {
 				grid-template-columns:repeat(3,minmax(0,1fr));
 			}
 		}
+		.chore-occurrence.can-sort .task { position:relative; padding-left:46px; }
+		.task-handle { position:absolute; left:6px; top:0; bottom:0; width:38px; min-height:0; padding:0; border:0; border-radius:10px; background:transparent; color:var(--secondary-text-color); display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+		.chore-occurrence.dragging { position:relative; z-index:2; opacity:.9; filter:drop-shadow(0 6px 12px rgba(0,0,0,.3)); }
+		.chore-occurrence.dragging .task-handle { cursor:grabbing; }
+		.chore-occurrence.drop-target .task { outline:3px solid var(--primary-color); outline-offset:-1px; }
 		.actions{ display:flex; gap:8px; }
 		.task .actions button{ font-size: var(--c4k-kid-task-button-size, 14px); padding: .55em 1.05em; min-height: 2.4em; }
 		.img-preview{ width:72px; height:72px; border-radius:10px; border:1px solid var(--divider-color); background: color-mix(in srgb, var(--primary-color) 6%, transparent); object-fit:cover; }
@@ -2119,11 +2135,16 @@ class Chores4KidsDevCard extends LitElement {
 
 	disconnectedCallback() {
 		super.disconnectedCallback();
+		this._taskDrag?.finish(false);
 		window.removeEventListener('storage', this._storageListener);
 		if (this._storageInterval) {
 			clearInterval(this._storageInterval);
 		}
 	}
+
+	// Re-rendering would move other chores into the elements being dragged.
+	// Finishing the drag requests the update that was held back.
+	shouldUpdate() { return !this._taskDrag; }
 
 	_handleStorageChange(e) {
 		if (e.key === 'c4k_completed_ts' && e.newValue) {
@@ -3935,6 +3956,112 @@ class Chores4KidsDevCard extends LitElement {
 		const found = sensors.find(s=> (s.attributes?.name||"").toLowerCase() === String(childName).toLowerCase() || (s.attributes?.slug||"") === targetSlug);
 		if (found?.entity_id) this._idChild = found.entity_id; return found;
 	}
+	// ----- Chore order (parents only) -----
+	_startTaskDrag(e, task, group, tasks, childId){
+		if (this._taskDrag || e.button !== 0 || !e.isPrimary) return;
+		e.preventDefault();
+		const handle = e.currentTarget;
+		const tile = handle.closest('.chore-occurrence');
+		const grid = tile.parentElement;
+		const scroller = grid.closest('.child-tasks-scroll');
+		// Unfinished chores are rendered first, in the same order as tasks.
+		const tiles = [...grid.querySelectorAll(':scope > .chore-occurrence')].slice(0, tasks.length);
+		const from = tiles.indexOf(tile);
+		const start = tile.getBoundingClientRect();
+		const gridStart = grid.getBoundingClientRect();
+		const pointer = { x: e.clientX, y: e.clientY };
+		let to = from, frame = 0;
+		const clamp = (v, min, max)=> Math.max(min, Math.min(max, v));
+		const place = ()=>{
+			const g = grid.getBoundingClientRect();
+			// Staying inside the grid also stops the tile from extending the scroll area.
+			const left = clamp(start.left + pointer.x - e.clientX, g.left, g.right - start.width);
+			const top = clamp(start.top + pointer.y - e.clientY, g.top, g.bottom - start.height);
+			const homeLeft = g.left + start.left - gridStart.left;
+			const homeTop = g.top + start.top - gridStart.top;
+			tile.style.transform = `translate(${left - homeLeft}px, ${top - homeTop}px)`;
+			let best = Infinity;
+			tiles.forEach((el, i)=>{
+				const r = i === from
+					? { left: homeLeft, top: homeTop, right: homeLeft + start.width, bottom: homeTop + start.height }
+					: el.getBoundingClientRect();
+				const d = Math.hypot(Math.max(r.left - pointer.x, 0, pointer.x - r.right), Math.max(r.top - pointer.y, 0, pointer.y - r.bottom));
+				if (d < best){ best = d; to = i; }
+			});
+			tiles.forEach((el, i)=> el.classList.toggle('drop-target', i === to && i !== from));
+		};
+		const tick = ()=>{
+			const r = scroller.getBoundingClientRect();
+			const edge = 56;
+			const top = Math.max(r.top, 0), bottom = Math.min(r.bottom, window.innerHeight);
+			const step = pointer.y < top + edge ? -8 : pointer.y > bottom - edge ? 8 : 0;
+			if (step){
+				const before = scroller.scrollTop;
+				scroller.scrollTop += step;
+				const g = grid.getBoundingClientRect();
+				// Then scroll the page, but only while this category continues off screen.
+				if (scroller.scrollTop === before && (step < 0 ? g.top < 0 : g.bottom > window.innerHeight)) window.scrollBy(0, step);
+				place();
+			}
+			frame = requestAnimationFrame(tick);
+		};
+		const move = (ev)=>{ if (ev.pointerId !== e.pointerId) return; pointer.x = ev.clientX; pointer.y = ev.clientY; place(); };
+		const up = (ev)=>{ if (ev.pointerId !== e.pointerId) return; move(ev); finish(true); };
+		const cancel = (ev)=>{ if (ev.pointerId === e.pointerId) finish(false); };
+		const key = (ev)=>{ if (ev.key === 'Escape'){ ev.preventDefault(); ev.stopPropagation(); finish(false); } };
+		const finish = (commit)=>{
+			if (!this._taskDrag) return;
+			this._taskDrag = null;
+			cancelAnimationFrame(frame);
+			handle.removeEventListener('pointermove', move);
+			handle.removeEventListener('pointerup', up);
+			handle.removeEventListener('pointercancel', cancel);
+			handle.removeEventListener('lostpointercapture', cancel);
+			window.removeEventListener('keydown', key, true);
+			tile.style.transform = '';
+			tile.classList.remove('dragging');
+			tiles.forEach(el=> el.classList.remove('drop-target'));
+			if (commit && to !== from) this._saveTaskOrder(task, group, tasks, to, childId);
+			this.requestUpdate();
+		};
+		this._taskDrag = { finish };
+		tile.classList.add('dragging');
+		handle.addEventListener('pointermove', move);
+		handle.addEventListener('pointerup', up);
+		handle.addEventListener('pointercancel', cancel);
+		handle.addEventListener('lostpointercapture', cancel);
+		window.addEventListener('keydown', key, true);
+		handle.setPointerCapture(e.pointerId);
+		frame = requestAnimationFrame(tick);
+	}
+	async _onTaskHandleKey(e, task, group, tasks, childId){
+		const step = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+		if (!step || this._taskDrag) return;
+		e.preventDefault();
+		const to = tasks.findIndex(t=> t.id === task.id) + step;
+		if (to < 0 || to >= tasks.length) return;
+		this._saveTaskOrder(task, group, tasks, to, childId);
+		await this.updateComplete;
+		[...this.renderRoot.querySelectorAll('.task-handle')].find(el=> el.dataset.taskId === task.id)?.focus();
+	}
+	async _saveTaskOrder(task, group, tasks, to, childId){
+		const next = tasks.filter(t=> t.id !== task.id);
+		next.splice(to, 0, task);
+		// Show the new order until the updated sensor state arrives.
+		const pending = { group, ids: next.map(t=> t.id) };
+		this._taskOrderPending = pending;
+		this.requestUpdate();
+		const clear = ()=>{ if (this._taskOrderPending === pending){ this._taskOrderPending = null; this.requestUpdate(); } };
+		try{
+			// Copies of one chore share a saved place; the copy that was moved decides it.
+			const order = next.filter(t=> t.id === task.id || !task.order_key || t.order_key !== task.order_key).map(t=> t.id);
+			await this.hass.callService('chores4kids', 'reorder_child_tasks', { child_id: childId, order });
+			setTimeout(clear, 1500);
+		}catch(err){
+			console.warn('Chores4Kids: could not save the chore order', err);
+			clear();
+		}
+	}
 	_renderChild(){
 		const pointsEnabled = this._pointsEnabled();
 		const s = this._findChildSensor();
@@ -3989,7 +4116,8 @@ class Chores4KidsDevCard extends LitElement {
 		const items = (pointsEnabled && this._shopOpen) ? (shopSensor?.attributes?.items||[]).filter(i=>i.active!==false && (!i.child_ids?.length || i.child_ids.includes(s.attributes.child_id))) : [];
 
 		const deliveries = this._shopOpen ? (shopSensor?.attributes?.purchases || []).filter(p=>p.child_id===s.attributes.child_id && p.requires_delivery).reverse() : [];
-		const renderTaskGroups = (taskList)=>{
+		const canSort = this._canManage();
+		const renderTaskGroups = (taskList, section)=>{
 			if (taskList.length===0) return html`<i>${this._t('msg.no_tasks')}</i>`;
 			const taskStatusOrder = (task)=>{
 				const st = String(task?.status||'');
@@ -4017,11 +4145,18 @@ class Chores4KidsDevCard extends LitElement {
 				groups.get(pid).push(t);
 			}
 			const catIdsToShow = order.filter(id=> groups.has(id));
-			return catIdsToShow.map(cid=> html`
+			return catIdsToShow.map(cid=> {
+				const group = `${myChildId}|${section}|${cid}`;
+				const pending = this._taskOrderPending?.group === group ? this._taskOrderPending.ids : [];
+				const rank = (t)=>{ const i = pending.indexOf(t.id); return i < 0 ? pending.length : i; };
+				const shown = [...groups.get(cid)].sort((a,b)=> (taskStatusOrder(a) - taskStatusOrder(b)) || (rank(a) - rank(b)));
+				const sortable = canSort ? shown.filter(t=> taskStatusOrder(t) === 0) : [];
+				return html`
 				<div class="cat-section chore-layout" data-columns=${c4kSettings(this.hass).chore_columns || 'auto'}>
 					<div class="cat-title">${nameFor(cid)}</div>
 					<div class="chore-grid">
-					${[...(groups.get(cid)||[])].sort((a,b)=> taskStatusOrder(a) - taskStatusOrder(b)).map(t=>{
+					${shown.map(t=>{
+						const showHandle = sortable.length > 1 && sortable.includes(t);
 						const groupColor = colorFor(cid);
 						const bonusInfo = this._bonusByDateInfo(t);
 						const bonusBy = bonusInfo?.dateStr;
@@ -4042,8 +4177,12 @@ class Chores4KidsDevCard extends LitElement {
 							? `background: color-mix(in srgb, ${groupColor} 10%, var(--card-background-color)); box-shadow: inset 6px 0 0 ${groupColor};`
 							: '';
 						const hasTaskIcon = !!t?.icon;
-						return html`<div class="chore-occurrence">
+						return html`<div class="chore-occurrence ${showHandle?'can-sort':''}">
 							<div class="task ${isOverdue?'task-overdue':''} ${hasTaskIcon?'has-icon':'no-icon'}" style="${rowStyle} cursor:${t.description?'pointer':'default'};" @click=${(e)=>this._openTaskDescription(t,e)}>
+								${showHandle ? html`<button class="task-handle" data-task-id=${t.id} title=${this._t('task.reorder')} aria-label="${this._t('task.reorder')}: ${t.title}"
+									@pointerdown=${(e)=>this._startTaskDrag(e, t, group, sortable, myChildId)}
+									@keydown=${(e)=>this._onTaskHandleKey(e, t, group, sortable, myChildId)}
+									@contextmenu=${(e)=>e.preventDefault()}><ha-icon icon="mdi:drag"></ha-icon></button>` : ''}
 								<div class="task-icon">${c4kTaskIcon(t.icon)}</div>
 								<div>
 									<div class="title ${t.status==='approved' ? 'completed' : ''}">${t.title}</div>
@@ -4085,7 +4224,7 @@ class Chores4KidsDevCard extends LitElement {
 					})}
 					</div>
 				</div>
-			`);
+			`; });
 		};
 		return html`
 			<ha-card header="${s.attributes.name}">
@@ -4102,8 +4241,8 @@ class Chores4KidsDevCard extends LitElement {
 						${pointsEnabled && !progress.locked ? html`<button class="btn-primary" @click=${()=>{ this._shopOpen = true; this.requestUpdate(); }}>${this._t('shop.title')}</button>`:''}
 					</div>
 					<div class="tasks child-tasks-scroll">
-						${dailyTasks.length ? html`<div class="section"><h3 style="margin:0 0 8px;">${this._t('section.daily_tasks')}</h3>${renderTaskGroups(dailyTasks)}</div>` : ''}
-						${weeklyTasks.length ? html`<div class="section"><h3 style="margin:0 0 8px;">${this._t('section.weekly_tasks')}</h3>${renderTaskGroups(weeklyTasks)}</div>` : (dailyTasks.length? '' : html`<i>${this._t('msg.no_tasks')}</i>`)}
+						${dailyTasks.length ? html`<div class="section"><h3 style="margin:0 0 8px;">${this._t('section.daily_tasks')}</h3>${renderTaskGroups(dailyTasks, 'daily')}</div>` : ''}
+						${weeklyTasks.length ? html`<div class="section"><h3 style="margin:0 0 8px;">${this._t('section.weekly_tasks')}</h3>${renderTaskGroups(weeklyTasks, 'weekly')}</div>` : (dailyTasks.length? '' : html`<i>${this._t('msg.no_tasks')}</i>`)}
 					</div>
 					${pointsEnabled && !progress.locked ? html`<div class="overlay shop-child-overlay ${this._shopOpen?'open':''}" @click=${e=>{ if(e.target.classList.contains('overlay')) this._shopOpen=false; }}>
 						<div class="modal shop-child-modal" @click=${e=>e.stopPropagation()}>
