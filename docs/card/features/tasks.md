@@ -42,6 +42,12 @@ Turn on **Allow multiple completions per day** in the task form. For example, Em
 
 [Play walkthrough](../../images/repeat-a-chore.gif) | [Full-size GIF](../../images/repeat-a-chore.gif)
 
+## Change the order of a child's chores
+
+Signed in as a parent, open the child's card and drag the handle on the left of a chore. You can also focus the handle and press the up or down arrow key. Children don't see the handles.
+
+Chores move within their own category and their daily or weekly section. Finished chores still move to the bottom. The order is shared by every device, and repeating chores keep their place on later days.
+
 ## Repeat on a schedule
 
 Use **Repeat task** to choose weekdays and select children for automatic assignment. Use a weekly or monthly task for a longer schedule. The schedule determines the deadline when enabled. With auto-assignment active, the parent card can disable manual assignment for that template.

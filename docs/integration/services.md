@@ -57,7 +57,7 @@ All names below use the `chores4kids.` prefix.
 | Area | Actions |
 | --- | --- |
 | Children and points | `add_child`, `rename_child`, `remove_child`, `add_points`, `reset_points` |
-| Tasks | `add_task`, `update_task`, `delete_task`, `assign_task`, `set_task_status`, `approve_task`, `complete_bonus_task`, `approve_bonus_task`, `set_task_repeat`, `set_task_icon` |
+| Tasks | `add_task`, `update_task`, `delete_task`, `assign_task`, `set_task_status`, `approve_task`, `complete_bonus_task`, `approve_bonus_task`, `set_task_repeat`, `set_task_icon`, `reorder_child_tasks` |
 | Categories | `add_category`, `rename_category`, `delete_category`, `set_category_color`, `reorder_categories` |
 | Shop | `add_shop_item`, `update_shop_item`, `delete_shop_item`, `buy_shop_item`, `mark_purchase_delivered`, `clear_shop_history` (also available as `reset_shop_history`) |
 | Shared settings and files | `set_ui_colors`, `upload_task_icon`, `upload_shop_image`, `delete_uploaded_file`, `delete_completion_sound` |
