@@ -107,15 +107,18 @@ async def _ensure_lovelace_resource_retry(hass: HomeAssistant, attempts_left: in
     if attempts_left <= 0:
         return
 
-    resources = _get_lovelace_resources(hass)
-    if resources is None:
-        async_call_later(
-            hass,
-            5,
-            lambda _now: hass.async_create_task(
-                _ensure_lovelace_resource_retry(hass, attempts_left - 1)
-            ),
-        )
+    # YAML resources are managed by the user, even after startup completes.
+    lovelace = hass.data.get("lovelace")
+    if getattr(lovelace, "resource_mode", None) == "yaml":
+        return
+
+    if _get_lovelace_resources(hass) is None:
+        if attempts_left > 1:
+            # HA runs ordinary synchronous timer callbacks in the executor.
+            async def retry(_now):
+                await _ensure_lovelace_resource_retry(hass, attempts_left - 1)
+
+            async_call_later(hass, 5, retry)
         return
 
     await _ensure_lovelace_resource(hass)

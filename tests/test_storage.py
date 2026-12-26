@@ -32,6 +32,28 @@ storage = load("storage")
 frontend = load("frontend")
 
 class ResourceTests(unittest.IsolatedAsyncioTestCase):
+    async def test_yaml_resources_do_not_schedule_retries(self):
+        from unittest.mock import patch
+        hass = SimpleNamespace(data={"lovelace": SimpleNamespace(resource_mode="yaml")})
+        with patch.object(frontend, "async_call_later") as timer:
+            await frontend._ensure_lovelace_resource_retry(hass, 6)
+            timer.assert_not_called()
+
+    async def test_delayed_lovelace_registration_runs_on_event_loop(self):
+        from inspect import iscoroutinefunction
+        from unittest.mock import patch
+        hass = SimpleNamespace(data={})
+        with patch.object(frontend, "async_call_later") as timer, patch.object(
+            frontend, "_ensure_lovelace_resource"
+        ) as register:
+            await frontend._ensure_lovelace_resource_retry(hass, 2)
+            retry = timer.call_args.args[2]
+            self.assertTrue(iscoroutinefunction(retry))
+            hass.data["lovelace"] = SimpleNamespace(resources=AsyncMock())
+            await retry(None)
+            register.assert_awaited_once_with(hass)
+            timer.assert_called_once()
+
     async def test_old_hacs_and_local_resource_become_one_current_resource(self):
         entries = [
             {"id": "hacs", "url": "/hacsfiles/lovelace-chores4kids-card/chores4kids-card.js?hacstag=old", "type": "module"},
