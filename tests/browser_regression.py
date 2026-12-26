@@ -54,6 +54,15 @@ with sync_playwright() as p:
         print('PASS: child task/bonus/actions fit viewport',width)
         if width==375: page.screenshot(path=str(ROOT/'tests/chores-mobile-fixed.png'))
     page.evaluate("""() => { const c=document.querySelector('chores4kids-card'); c.setConfig({mode:'admin'}); c.requestUpdate(); }""")
+    weekly=page.locator('chores4kids-card label').filter(has_text='Weekly task').first.locator('input')
+    weekly.check()
+    weekday=page.locator('chores4kids-card select.weekly-day')
+    assert weekday.input_value()=='0'
+    assert weekday.locator('option').count()==7
+    weekday.select_option('4')
+    assert page.locator('chores4kids-card').evaluate('c=>c._weeklyDay')==4
+    weekly.uncheck()
+    print('PASS: weekly tasks default to Monday and allow a different weekday')
     toggle=page.locator('chores4kids-card label').filter(has_text='Enable bonus task').first
     toggle.wait_for()
     toggle.locator('input').check()

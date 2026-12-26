@@ -63,7 +63,7 @@ class Task:
     repeat_days: list[int] = field(default_factory=list)
     # Task scheduling mode for templates (unassigned tasks):
     # - "" or "repeat": use repeat_days
-    # - "weekly": every Monday (repeat_days is forced to [0] for due calculations)
+    # - "weekly": one weekday in repeat_days (Monday by default)
     # - "monthly": on monthly_day (clamped to month end)
     schedule_mode: str = ""
     monthly_day: int = 1
@@ -752,7 +752,7 @@ class KidsChoresStore:
 
         # optional schedule/repeat config
         if t.schedule_mode == "weekly":
-            t.repeat_days = [0]
+            t.repeat_days = _norm_days(repeat_days)[:1] or [0]
         elif t.schedule_mode == "monthly":
             t.repeat_days = []
         else:
@@ -913,7 +913,7 @@ class KidsChoresStore:
             # repeat + weekly both use repeat-days based next occurrence
             rdays = list(getattr(template, "repeat_days", []) or [])
             if mode == "weekly":
-                rdays = [0]
+                rdays = rdays[:1] or [0]
             due_iso = self._next_repeat_due_iso(today, rdays, include_today=True)
         if not due_iso:
             return
@@ -1476,13 +1476,14 @@ class KidsChoresStore:
                         out.append(key[dd])
             return sorted(set(out))
 
-        # weekly/monthly override repeat_days
+        # Weekly uses a single weekday and monthly uses monthly_day.
         try:
             mode = str(getattr(t, "schedule_mode", "") or "").strip().lower()
         except Exception:
             mode = ""
         if mode == "weekly":
-            t.repeat_days = [0]
+            days = t.repeat_days if repeat_days is None else repeat_days
+            t.repeat_days = _norm_days(days)[:1] or [0]
         elif mode == "monthly":
             t.repeat_days = []
         else:
@@ -1925,7 +1926,7 @@ class KidsChoresStore:
                 if not rdays:
                     continue
             elif mode == "weekly":
-                rdays = [0]
+                rdays = rdays[:1] or [0]
             elif mode == "monthly":
                 rdays = []
             else:
@@ -1982,7 +1983,7 @@ class KidsChoresStore:
             if mode in ("", "repeat"):
                 should_spawn = weekday in (rdays or [])
             elif mode == "weekly":
-                should_spawn = weekday == 0
+                should_spawn = weekday in rdays
             elif mode == "monthly":
                 should_spawn = self._next_monthly_due_iso(today, monthly_day=tpl["monthly_day"]) == today.isoformat()
 

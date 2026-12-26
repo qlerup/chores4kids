@@ -14,6 +14,22 @@ Choose a task below, or use **Find a feature or page** in the navigation. Each a
 
     [Play walkthrough](../../images/choose-parent-users.gif) | [Full-size GIF](../../images/choose-parent-users.gif)
 
+-   **[Choose a day of the week](tasks.md#choose-a-day-of-the-week)**
+
+    Choose when a weekly chore appears on a child’s card.
+
+    [![Weekly task set to Friday with Emma selected for automatic assignment](../../images/choose-weekly-day.png)](../../images/choose-weekly-day.gif)
+
+    [Play walkthrough](../../images/choose-weekly-day.gif) | [Full-size GIF](../../images/choose-weekly-day.gif)
+
+-   **[Change the order of a child's chores](tasks.md#change-the-order-of-a-childs-chores)**
+
+    Drag a chore into place or use the arrow keys to change the order for one child.
+
+    [![Make the bed moved to the first position on Emma’s card](../../images/reorder-child-chores.png)](../../images/reorder-child-chores.gif)
+
+    [Play walkthrough](../../images/reorder-child-chores.gif) | [Full-size GIF](../../images/reorder-child-chores.gif)
+
 -   **[Choose a day of the month](tasks.md#choose-a-day-of-the-month)**
 
     Assign a chore on the same calendar day each month, or choose the 31st for the last day of every month.

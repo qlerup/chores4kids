@@ -183,6 +183,22 @@ class AutomationTests(unittest.IsolatedAsyncioTestCase):
         await self.store.buy_shop_item("child", "movie")
         self.assertEqual(len(self.store.purchases), 1)
 
+    async def test_weekly_day_create_edit_and_rollover(self):
+        from unittest.mock import patch
+        self.store.tasks = []
+        task = await self.store.add_task("Recycling", 2, schedule_mode="weekly")
+        self.assertEqual(task.repeat_days, [0])
+        await self.store.set_task_repeat(task.id, repeat_days=["sun"], repeat_child_ids=["child"])
+        await self.store.set_task_repeat(task.id, repeat_child_ids=["child"])
+        self.assertEqual(task.repeat_days, [6])
+        for day, expected in [(22, 0), (27, 0), (28, 1), (28, 1)]:
+            with patch.object(dt, "now", return_value=datetime(2027, 2, day, tzinfo=timezone.utc)):
+                await self.store.daily_rollover()
+            self.assertEqual(sum(t.assigned_to == "child" for t in self.store.tasks), expected)
+        for day in range(7):
+            task = await self.store.add_task("Weekly chore", 2, schedule_mode="weekly", repeat_days=[day])
+            self.assertEqual(task.repeat_days, [day])
+
     async def test_monthly_calendar(self):
         from datetime import date
         due = self.store._next_monthly_due_iso

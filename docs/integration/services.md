@@ -23,6 +23,15 @@ data:
   multiple_per_day: true
 ```
 
+## Schedule a weekly chore
+
+For `chores4kids.add_task` or `chores4kids.set_task_repeat`, set `schedule_mode: weekly` and supply one weekday in `repeat_days`. Use 0 for Monday through 6 for Sunday. A new weekly task defaults to Monday. For example, use the following settings for Friday.
+
+```yaml
+schedule_mode: weekly
+repeat_days: [4]
+```
+
 ## Schedule a monthly chore
 
 Set `monthly_day` to a whole number from 1 to 31. It defaults to 1. In a shorter month, the task runs on the last day. To edit the schedule, use `chores4kids.set_task_repeat` with the template ID and the children who should receive it.

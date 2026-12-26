@@ -89,7 +89,7 @@ add_task:
           mode: box
     schedule_mode:
       required: false
-      description: "Scheduling mode for templates: repeat (use repeat_days), weekly (every Monday), monthly (use monthly_day, default 1)"
+      description: "Scheduling mode for templates: repeat (use repeat_days), weekly (one repeat_days entry, default Monday), monthly (use monthly_day, default 1)"
       example: "weekly"
 
     mark_overdue:
@@ -233,7 +233,7 @@ set_task_repeat:
           mode: box
     schedule_mode:
       required: false
-      description: "Scheduling mode for templates: repeat, weekly, monthly. Weekly/monthly override repeat_days."
+      description: "Scheduling mode for templates: repeat, weekly, monthly. Weekly uses one repeat_days entry. Monthly uses monthly_day."
       example: "monthly"
 
 set_task_icon:

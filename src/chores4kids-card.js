@@ -104,6 +104,7 @@ const C4K_I18N = {
 		'section.tasks': 'Tasks',
 		'form.save': 'Save', 'form.add':'Add', 'form.cancel':'Cancel', 'form.close':'Close', 'form.clear':'Clear',
 		'repeat.label': 'Repeat', 'repeat.enable': 'Repeat task', 'repeat.auto_assign': 'Auto-assign (repeat)', 'repeat.save': 'Save plan',
+		'schedule.weekly_day': 'Day of the week',
 		'repeat.days.mon':'Mon','repeat.days.tue':'Tue','repeat.days.wed':'Wed','repeat.days.thu':'Thu','repeat.days.fri':'Fri','repeat.days.sat':'Sat','repeat.days.sun':'Sun',
 		'assign.disabled_auto': 'Disabled: auto-assign (repeat) is active',
 		'assign.auto_to': 'Auto-assigned to {names}',
@@ -293,6 +294,7 @@ const C4K_I18N = {
 		'repeat.enable': 'Taak herhalen',
 		'repeat.auto_assign': 'Automatisch toewijzen (herhalen)',
 		'repeat.save': 'Plan opslaan',
+		'schedule.weekly_day': 'Dag van de week',
 		'repeat.days.mon': 'Ma',
 		'repeat.days.tue': 'Di',
 		'repeat.days.wed': 'Wo',
@@ -546,6 +548,7 @@ const C4K_I18N = {
 		'repeat.enable': 'Görevi tekrarla',
 		'repeat.auto_assign': 'Otomatik ata (tekrar)',
 		'repeat.save': 'Planı kaydet',
+		'schedule.weekly_day': 'Haftanın günü',
 		'repeat.days.mon': 'Pzt',
 		'repeat.days.tue': 'Sal',
 		'repeat.days.wed': 'Çar',
@@ -762,6 +765,7 @@ const C4K_I18N = {
 		'section.tasks': 'Opgaver',
 		'form.save': 'Gem', 'form.add':'Tilføj', 'form.cancel':'Annullér', 'form.close':'Luk', 'form.clear':'Ryd',
 		'repeat.label': 'Gentagelse', 'repeat.enable': 'Gentag opgave', 'repeat.auto_assign': 'Auto-tildel (gentagelse)', 'repeat.save': 'Gem plan',
+		'schedule.weekly_day': 'Ugedag',
 		'repeat.days.mon':'Man','repeat.days.tue':'Tir','repeat.days.wed':'Ons','repeat.days.thu':'Tor','repeat.days.fri':'Fre','repeat.days.sat':'Lør','repeat.days.sun':'Søn',
 		'assign.disabled_auto': 'Deaktiveret: auto-tildeling (gentagelse) er aktiv',
 		'assign.auto_to': 'Auto-tildelt til {names}',
@@ -877,6 +881,7 @@ const C4K_I18N = {
 			'ui.toggle_off_on':'Av/På', 'ui.persist_until_done':'Flytta ofärdig uppgift till nästa dag', 'ui.persist_help':'Ofärdig uppgift flyttas automatiskt till nästa dag', 'ui.quick_complete':'Klar med ett tryck', 'ui.skip_approval':'Hoppa över föräldragodkännande', 'ui.bonus_task':'Aktivera bonusuppgift',
 			'section.tasks':'Uppgifter', 'form.save':'Spara','form.add':'Lägg till','form.cancel':'Avbryt','form.close':'Stäng','form.clear':'Rensa',
 			'repeat.label':'Upprepa','repeat.auto_assign':'Auto-tilldela (upprepa)','repeat.save':'Spara plan',
+			'schedule.weekly_day': 'Veckodag',
 			'repeat.days.mon':'Mån','repeat.days.tue':'Tis','repeat.days.wed':'Ons','repeat.days.thu':'Tor','repeat.days.fri':'Fre','repeat.days.sat':'Lör','repeat.days.sun':'Sön',
 			'assign.disabled_auto':'Inaktiverad: auto-tilldelning (upprepning) är aktiv', 'assign.auto_to':'Auto-tilldelad till {names}',
 			'btn.add_points':'Lägg till poäng','btn.reset_points':'Återställ poäng', 'points.title':'Lägg till poäng till {name}','points.quick':'Snabbtillägg','points.remove':'Snabb borttagning','points.custom':'Anpassat antal',
@@ -981,6 +986,7 @@ const C4K_I18N = {
 			'ui.toggle_off_on':'Av/På', 'ui.persist_until_done':'Flytt uferdig oppgave til neste dag', 'ui.persist_help':'Uferdig oppgave flyttes automatisk til neste dag', 'ui.quick_complete':'Ferdig med ett trykk', 'ui.skip_approval':'Hopp over foreldregodkjenning', 'ui.bonus_task':'Aktiver bonusoppgave',
 			'section.tasks':'Oppgaver','form.save':'Lagre','form.add':'Legg til','form.cancel':'Avbryt','form.close':'Lukk','form.clear':'Tøm',
 			'repeat.label':'Gjentakelse','repeat.auto_assign':'Auto-tildel (gjentakelse)','repeat.save':'Lagre plan',
+			'schedule.weekly_day': 'Ukedag',
 			'repeat.days.mon':'Man','repeat.days.tue':'Tir','repeat.days.wed':'Ons','repeat.days.thu':'Tor','repeat.days.fri':'Fre','repeat.days.sat':'Lør','repeat.days.sun':'Søn',
 			'assign.disabled_auto':'Deaktivert: auto-tildeling (gjentakelse) er aktiv', 'assign.auto_to':'Auto-tildelt til {names}',
 			'btn.add_points':'Legg til poeng','btn.reset_points':'Nullstill poeng', 'points.title':'Legg til poeng til {name}','points.quick':'Hurtig legg til','points.remove':'Hurtig trekk fra','points.custom':'Valgfritt antall',
@@ -1085,6 +1091,7 @@ const C4K_I18N = {
 			'ui.toggle_off_on':'Aus/An', 'ui.persist_until_done':'Unfertige Aufgabe auf den nächsten Tag verschieben', 'ui.persist_help':'Unfertige Aufgabe wird automatisch auf den nächsten Tag verschoben', 'ui.quick_complete':'Mit einem Tip erledigen', 'ui.skip_approval':'Elternbestätigung überspringen', 'ui.bonus_task':'Bonusaufgabe aktivieren',
 			'section.tasks':'Aufgaben','form.save':'Speichern','form.add':'Hinzufügen','form.cancel':'Abbrechen','form.clear':'Leeren',
 			'repeat.label':'Wiederholen','repeat.auto_assign':'Automatisch zuweisen (Wiederholung)','repeat.save':'Plan speichern',
+			'schedule.weekly_day': 'Wochentag',
 			'repeat.days.mon':'Mo','repeat.days.tue':'Di','repeat.days.wed':'Mi','repeat.days.thu':'Do','repeat.days.fri':'Fr','repeat.days.sat':'Sa','repeat.days.sun':'So',
 			'assign.disabled_auto':'Deaktiviert: automatische Zuweisung (Wiederholung) aktiv', 'assign.auto_to':'Automatisch zugewiesen an {names}',
 			'btn.add_points':'Punkte hinzufügen','btn.reset_points':'Punkte zurücksetzen','points.title':'Punkte hinzufügen für {name}','points.quick':'Schnell hinzufügen','points.remove':'Schnell abziehen','points.custom':'Eigene Anzahl',
@@ -1189,6 +1196,7 @@ const C4K_I18N = {
 			'ui.toggle_off_on':'Apagado/Encendido', 'ui.persist_until_done':'Pasar tarea no terminada al día siguiente', 'ui.persist_help':'La tarea no terminada se moverá automáticamente al día siguiente', 'ui.quick_complete':'Completar con un toque', 'ui.skip_approval':'Omitir aprobación de padres', 'ui.bonus_task':'Activar tarea de bono',
 			'section.tasks':'Tareas','form.save':'Guardar','form.add':'Añadir','form.cancel':'Cancelar','form.clear':'Borrar',
 			'repeat.label':'Repetir','repeat.auto_assign':'Auto-asignar (repetir)','repeat.save':'Guardar plan',
+			'schedule.weekly_day': 'Día de la semana',
 			'repeat.days.mon':'Lun','repeat.days.tue':'Mar','repeat.days.wed':'Mié','repeat.days.thu':'Jue','repeat.days.fri':'Vie','repeat.days.sat':'Sáb','repeat.days.sun':'Dom',
 			'assign.disabled_auto':'Deshabilitado: auto-asignación (repetición) activa', 'assign.auto_to':'Autoasignada a {names}',
 			'btn.add_points':'Añadir puntos','btn.reset_points':'Reiniciar puntos','points.title':'Añadir puntos a {name}','points.quick':'Añadir rápido','points.remove':'Quitar rápido','points.custom':'Cantidad personalizada',
@@ -1293,6 +1301,7 @@ const C4K_I18N = {
 			'ui.toggle_off_on':'Arrêt/Marche', 'ui.persist_until_done':'Reporter la tâche inachevée au lendemain', 'ui.persist_help':'La tâche inachevée est automatiquement reportée au lendemain', 'ui.quick_complete':'Terminer en un clic', 'ui.skip_approval':'Ignorer l’approbation des parents', 'ui.bonus_task':'Activer la tâche bonus',
 			'section.tasks':'Tâches','form.save':'Enregistrer','form.add':'Ajouter','form.cancel':'Annuler','form.clear':'Effacer',
 			'repeat.label':'Répéter','repeat.auto_assign':'Auto-attribuer (répéter)','repeat.save':'Enregistrer le plan',
+			'schedule.weekly_day': 'Jour de la semaine',
 			'repeat.days.mon':'Lun','repeat.days.tue':'Mar','repeat.days.wed':'Mer','repeat.days.thu':'Jeu','repeat.days.fri':'Ven','repeat.days.sat':'Sam','repeat.days.sun':'Dim',
 			'assign.disabled_auto':'Désactivé : auto-attribution (répétition) active', 'assign.auto_to':'Attribuée automatiquement à {names}',
 			'btn.add_points':'Ajouter des points','btn.reset_points':'Réinitialiser les points','points.title':'Ajouter des points à {name}','points.quick':'Ajout rapide','points.remove':'Retrait rapide','points.custom':'Montant personnalisé',
@@ -1397,6 +1406,7 @@ const C4K_I18N = {
 			'ui.toggle_off_on':'Pois/Päällä', 'ui.persist_until_done':'Siirrä keskeneräinen tehtävä seuraavalle päivälle', 'ui.persist_help':'Keskeneräinen tehtävä siirtyy automaattisesti seuraavalle päivälle', 'ui.quick_complete':'Valmis yhdellä painalluksella', 'ui.skip_approval':'Ohita vanhemman hyväksyntä', 'ui.bonus_task':'Ota bonus-tehtävä käyttöön',
 			'section.tasks':'Tehtävät','form.save':'Tallenna','form.add':'Lisää','form.cancel':'Peruuta','form.clear':'Tyhjennä',
 			'repeat.label':'Toisto','repeat.auto_assign':'Automaattinen määritys (toisto)','repeat.save':'Tallenna suunnitelma',
+			'schedule.weekly_day': 'Viikonpäivä',
 			'repeat.days.mon':'Ma','repeat.days.tue':'Ti','repeat.days.wed':'Ke','repeat.days.thu':'To','repeat.days.fri':'Pe','repeat.days.sat':'La','repeat.days.sun':'Su',
 			'assign.disabled_auto':'Pois käytöstä: automaattinen määritys (toisto) käytössä', 'assign.auto_to':'Automaattisesti määritetty: {names}',
 			'btn.add_points':'Lisää pisteitä','btn.reset_points':'Nollaa pisteet','points.title':'Lisää pisteitä: {name}','points.quick':'Pikalisäys','points.remove':'Pikavähennys','points.custom':'Mukautettu määrä',
@@ -1501,6 +1511,7 @@ const C4K_I18N = {
 			'ui.toggle_off_on':'Spento/Acceso', 'ui.persist_until_done':'Sposta l’attività non completata al giorno successivo', 'ui.persist_help':'L’attività non completata verrà spostata automaticamente al giorno successivo', 'ui.quick_complete':'Completa con un tocco', 'ui.skip_approval':'Salta approvazione genitori', 'ui.bonus_task':'Attiva attività bonus',
 			'section.tasks':'Attività','form.save':'Salva','form.add':'Aggiungi','form.cancel':'Annulla','form.clear':'Cancella',
 			'repeat.label':'Ripeti','repeat.auto_assign':'Assegnazione automatica (ripeti)','repeat.save':'Salva piano',
+			'schedule.weekly_day': 'Giorno della settimana',
 			'repeat.days.mon':'Lun','repeat.days.tue':'Mar','repeat.days.wed':'Mer','repeat.days.thu':'Gio','repeat.days.fri':'Ven','repeat.days.sat':'Sab','repeat.days.sun':'Dom',
 			'assign.disabled_auto':'Disabilitato: assegnazione automatica (ripetizione) attiva', 'assign.auto_to':'Assegnata automaticamente a {names}',
 			'btn.add_points':'Aggiungi punti','btn.reset_points':'Azzera punti','points.title':'Aggiungi punti a {name}','points.quick':'Aggiunta rapida','points.remove':'Rimozione rapida','points.custom':'Quantità personalizzata',
@@ -2024,6 +2035,7 @@ class Chores4KidsDevCard extends LitElement {
 		this._repeatAssign = new Set();
 		this._repeatEnabled = false;
 		this._weeklyEnabled = false;
+		this._weeklyDay = 0;
 		this._monthlyDay = 1;
 		this._monthlyEnabled = false;
 		this._editingTask = null;
@@ -2411,7 +2423,7 @@ class Chores4KidsDevCard extends LitElement {
 				const jsDay = today.getDay(); // 0=Sun
 				const weekdayMap = [6, 0, 1, 2, 3, 4, 5];
 				const todayBackend = weekdayMap[jsDay];
-				return todayBackend === 0; // Mon
+				return todayBackend === (task.repeat_days?.[0] ?? 0);
 			}
 			const repeatDays = Array.isArray(task?.repeat_days) ? task.repeat_days : [];
 			const jsDay = today.getDay();
@@ -3076,6 +3088,12 @@ class Chores4KidsDevCard extends LitElement {
 																	<span style="white-space:nowrap;">${this._t('schedule.monthly')}</span>
 																</label>
 							</div>
+															${this._weeklyEnabled ? html`
+															<label>${this._t('schedule.weekly_day')}
+															    <select class="weekly-day" @change=${e=>{ this._weeklyDay = Number(e.target.value); this.requestUpdate(); }}>
+															        ${['mon','tue','wed','thu','fri','sat','sun'].map((key, day)=>html`<option value=${day} .selected=${day === this._weeklyDay}>${this._t('repeat.days.'+key)}</option>`)}
+															    </select>
+															</label>` : ''}
 															${this._monthlyEnabled ? html`
 															<label>${this._t('schedule.monthly_day')}
 															    <select @change=${e=>{ this._monthlyDay = Number(e.target.value); this.requestUpdate(); }}>
@@ -4318,7 +4336,7 @@ class Chores4KidsDevCard extends LitElement {
 		const repeatOn = (scheduleMode === 'repeat');
 		const bonusOn = pointsEnabled ? !!this._taskEarlyBonusEnabled : false;
 		const dueVal = (bonusOn && (scheduleMode==='repeat' || scheduleMode==='weekly' || scheduleMode==='monthly')) ? undefined : (String(this._taskDue||'').trim() || undefined);
-		const _days = repeatOn ? Array.from(this._repeatDays||[]) : [];
+		const _days = scheduleMode==='weekly' ? [this._weeklyDay] : repeatOn ? Array.from(this._repeatDays||[]) : [];
 		const _ids = repeatOn ? Array.from(this._repeatAssign||[]) : [];
 		const _cats = Array.from(this._taskCategories||[]);
 		const _persist = (scheduleMode==='weekly' || scheduleMode==='monthly') ? false : !!this._persistUntilDone;
@@ -4336,7 +4354,7 @@ class Chores4KidsDevCard extends LitElement {
 		const weekdayMap = [6, 0, 1, 2, 3, 4, 5]; // Convert JS day (0=Sun) to backend format (0=Mon)
 		const todayBackend = weekdayMap[jsDay];
 		const assignToday = (
-			scheduleMode==='weekly' ? (todayBackend===0) :
+			scheduleMode==='weekly' ? (todayBackend===this._weeklyDay) :
 			scheduleMode==='monthly' ? this._isMonthlyDay(now, this._monthlyDay) :
 			repeatOn ? (_days.includes(todayBackend) || _days.includes(['mon','tue','wed','thu','fri','sat','sun'][todayBackend])) :
 			false
@@ -4412,7 +4430,7 @@ class Chores4KidsDevCard extends LitElement {
 		this._repeatDays=new Set();
 		this._repeatAssign=new Set();
 		this._repeatEnabled=false;
-		this._weeklyEnabled=false;
+		this._weeklyEnabled=false; this._weeklyDay=0;
 		this._monthlyEnabled=false; this._monthlyDay=1;
 		this._taskCategories=new Set();
 		this._markOverdue=true;
@@ -4519,7 +4537,7 @@ class Chores4KidsDevCard extends LitElement {
 							categories: Array.isArray(task.categories) ? task.categories : [],
 							monthly_day: mode==='monthly' ? (task.monthly_day || 1) : undefined,
 							schedule_mode: (mode==='weekly' || mode==='monthly' || mode==='repeat') ? mode : undefined,
-							repeat_days: (mode==='repeat' || !mode) ? (Array.isArray(task.repeat_days) ? task.repeat_days : []) : [],
+							repeat_days: (mode==='repeat' || mode==='weekly' || !mode) ? (Array.isArray(task.repeat_days) ? task.repeat_days : []) : [],
 							repeat_child_id: task.repeat_child_id || undefined,
 							child_id: childId,
 						});
@@ -4645,7 +4663,7 @@ class Chores4KidsDevCard extends LitElement {
 			}
 		}catch{}
 	}
-	_editTask(t){ this._editingTask=t; this._taskDueTime=t.due_time || ''; this._taskTitle=t.title; this._taskPoints=String(t.points); this._penaltyEnabled=Number(t.penalty_points)>0; this._penaltyAmount=t.penalty_points||1; this._penaltyTime=t.penalty_time||''; this._taskDesc=t.description||''; this._taskIcon=t.icon||''; this._taskDue = (()=>{ const d=this._parseDueToDate(t?.due); return d? this._formatDateISO(d) : ''; })(); this._taskEarlyBonusDays = (t?.early_bonus_days!=null && Number(t.early_bonus_days)>0)? String(t.early_bonus_days) : ''; this._taskEarlyBonusPoints = (t?.early_bonus_points!=null && Number(t.early_bonus_points)>0)? String(t.early_bonus_points) : ''; this._taskEarlyBonusEnabled = (()=>{ const v=t?.early_bonus_enabled; if (v===true) return true; if (v===false) return false; return (Number(t?.early_bonus_days||0)>0 && Number(t?.early_bonus_points||0)>0); })(); this._taskBonusTitle = String(t?.bonus_title||''); this._taskBonusPoints = (t?.bonus_points!=null && Number(t.bonus_points)>0)? String(t.bonus_points) : ''; this._taskBonusEnabled = !!(String(t?.bonus_title||'').trim() || Number(t?.bonus_points||0)>0); const mode = String(t?.schedule_mode||'').toLowerCase(); this._weeklyEnabled = (mode==='weekly'); this._monthlyEnabled = (mode==='monthly'); this._monthlyDay = t.monthly_day || 1; const map=["mon","tue","wed","thu","fri","sat","sun"]; const fromAttr=Array.isArray(t.repeat_days)? t.repeat_days.map(d=> typeof d==='number'? map[d] : String(d).slice(0,3)) : []; this._repeatDays=new Set(fromAttr); const kids = Array.isArray(t.repeat_child_ids)? t.repeat_child_ids : (t.repeat_child_id? [t.repeat_child_id]:[]); this._repeatAssign=new Set(kids); this._repeatEnabled = (!this._weeklyEnabled && !this._monthlyEnabled) && !!(fromAttr.length || kids.length || mode==='repeat'); this._persistUntilDone = !!t.persist_until_completed; this._markOverdue = t.mark_overdue !== false; this._multiplePerDay = !!t.multiple_per_day; this._quickComplete = !!t.quick_complete; this._skipApproval = !!t.skip_approval; this._fastestWins = !!t.fastest_wins; const cats = Array.isArray(t.categories)? t.categories : []; this._taskCategories = new Set(cats); if (this._weeklyEnabled || this._monthlyEnabled){ this._persistUntilDone = false; this._markOverdue = true; } this._taskTimeBonusEnabled = !!(t?.time_bonus_enabled || (String(t?.time_bonus_before||'').trim() && Number(t?.time_bonus_points||0) > 0)); this._taskTimeBonusBefore = String(t?.time_bonus_before || ''); this._taskTimeBonusPoints = (t?.time_bonus_points != null && Number(t.time_bonus_points) > 0) ? String(t.time_bonus_points) : '';}
+	_editTask(t){ this._editingTask=t; this._taskDueTime=t.due_time || ''; this._taskTitle=t.title; this._taskPoints=String(t.points); this._penaltyEnabled=Number(t.penalty_points)>0; this._penaltyAmount=t.penalty_points||1; this._penaltyTime=t.penalty_time||''; this._taskDesc=t.description||''; this._taskIcon=t.icon||''; this._taskDue = (()=>{ const d=this._parseDueToDate(t?.due); return d? this._formatDateISO(d) : ''; })(); this._taskEarlyBonusDays = (t?.early_bonus_days!=null && Number(t.early_bonus_days)>0)? String(t.early_bonus_days) : ''; this._taskEarlyBonusPoints = (t?.early_bonus_points!=null && Number(t.early_bonus_points)>0)? String(t.early_bonus_points) : ''; this._taskEarlyBonusEnabled = (()=>{ const v=t?.early_bonus_enabled; if (v===true) return true; if (v===false) return false; return (Number(t?.early_bonus_days||0)>0 && Number(t?.early_bonus_points||0)>0); })(); this._taskBonusTitle = String(t?.bonus_title||''); this._taskBonusPoints = (t?.bonus_points!=null && Number(t.bonus_points)>0)? String(t.bonus_points) : ''; this._taskBonusEnabled = !!(String(t?.bonus_title||'').trim() || Number(t?.bonus_points||0)>0); const mode = String(t?.schedule_mode||'').toLowerCase(); this._weeklyEnabled = (mode==='weekly'); this._monthlyEnabled = (mode==='monthly'); this._weeklyDay = this._weeklyEnabled ? (t.repeat_days?.[0] ?? 0) : 0; this._monthlyDay = t.monthly_day || 1; const map=["mon","tue","wed","thu","fri","sat","sun"]; const fromAttr=Array.isArray(t.repeat_days)? t.repeat_days.map(d=> typeof d==='number'? map[d] : String(d).slice(0,3)) : []; this._repeatDays=new Set(fromAttr); const kids = Array.isArray(t.repeat_child_ids)? t.repeat_child_ids : (t.repeat_child_id? [t.repeat_child_id]:[]); this._repeatAssign=new Set(kids); this._repeatEnabled = (!this._weeklyEnabled && !this._monthlyEnabled) && !!(fromAttr.length || kids.length || mode==='repeat'); this._persistUntilDone = !!t.persist_until_completed; this._markOverdue = t.mark_overdue !== false; this._multiplePerDay = !!t.multiple_per_day; this._quickComplete = !!t.quick_complete; this._skipApproval = !!t.skip_approval; this._fastestWins = !!t.fastest_wins; const cats = Array.isArray(t.categories)? t.categories : []; this._taskCategories = new Set(cats); if (this._weeklyEnabled || this._monthlyEnabled){ this._persistUntilDone = false; this._markOverdue = true; } this._taskTimeBonusEnabled = !!(t?.time_bonus_enabled || (String(t?.time_bonus_before||'').trim() && Number(t?.time_bonus_points||0) > 0)); this._taskTimeBonusBefore = String(t?.time_bonus_before || ''); this._taskTimeBonusPoints = (t?.time_bonus_points != null && Number(t.time_bonus_points) > 0) ? String(t.time_bonus_points) : '';}
 	async _saveEditedTask(){
 		if(!this._editingTask) return;
 		// validate like create
@@ -4659,7 +4677,7 @@ class Chores4KidsDevCard extends LitElement {
 			const dueVal = (bonusOn && (scheduleMode==='repeat' || scheduleMode==='weekly' || scheduleMode==='monthly')) ? undefined : (String(this._taskDue||'').trim() || undefined);
 			// Try to set multi-children (backend may ignore list if unsupported). Fallback: set first only.
 			const _ids = scheduleMode ? Array.from(this._repeatAssign||[]) : [];
-			const _days = repeatOn ? Array.from(this._repeatDays||[]) : [];
+			const _days = scheduleMode==='weekly' ? [this._weeklyDay] : repeatOn ? Array.from(this._repeatDays||[]) : [];
 			await this.hass.callService('chores4kids','set_task_repeat',{
 				task_id: this._editingTask.id,
 				repeat_days: _days,
@@ -4704,7 +4722,7 @@ class Chores4KidsDevCard extends LitElement {
 				const weekdayMap = [6, 0, 1, 2, 3, 4, 5];
 				const todayBackend = weekdayMap[jsDay];
 				const assignToday = (
-					scheduleMode==='weekly' ? (todayBackend===0) :
+					scheduleMode==='weekly' ? (todayBackend===this._weeklyDay) :
 					scheduleMode==='monthly' ? this._isMonthlyDay(now, this._monthlyDay) :
 					repeatOn ? (_days.includes(todayBackend) || _days.includes(['mon','tue','wed','thu','fri','sat','sun'][todayBackend])) :
 					false
@@ -4749,7 +4767,7 @@ class Chores4KidsDevCard extends LitElement {
 			this._taskBonusPoints='';
 			this._repeatDays=new Set(); this._repeatAssign=new Set();
 			this._repeatEnabled=false;
-			this._weeklyEnabled=false;
+			this._weeklyEnabled=false; this._weeklyDay=0;
 			this._monthlyEnabled=false; this._monthlyDay=1;
 			this._taskCategories=new Set();
 			this._markOverdue=true;

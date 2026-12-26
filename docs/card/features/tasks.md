@@ -48,11 +48,27 @@ Signed in as a parent, open the child's card and drag the handle on the left of 
 
 Chores move within their own category and their daily or weekly section. Finished chores still move to the bottom. The order is shared by every device, and repeating chores keep their place on later days.
 
+[![Make the bed moved to the first position on Emma’s card](../../images/reorder-child-chores.png)](../../images/reorder-child-chores.gif)
+
+[Play walkthrough](../../images/reorder-child-chores.gif) | [Full-size GIF](../../images/reorder-child-chores.gif)
+
 ## Repeat on a schedule
 
 Use **Repeat task** to choose weekdays and select children for automatic assignment. Use a weekly or monthly task for a longer schedule. The schedule determines the deadline when enabled. With auto-assignment active, the parent card can disable manual assignment for that template.
 
 Home Assistant checks the schedule at startup and at local midnight. Awaiting approvals survive the daily cleanup. Use **Carry unfinished task to next day** and **Mark unfinished task as overdue** to control how unfinished work appears.
+
+### Choose a day of the week
+
+In **Create task**, enable **Weekly task** and choose **Day of the week**. Under **Auto-assign (repeat)**, select Emma and save with **Create task**. To change the weekday later, edit the template and select **Update task**.
+
+For example, choose **Fri** for *Water the plants*. If you save it on Wednesday, Emma will see it on Friday. Choose today to assign it immediately. Weekly tasks default to Monday, so existing schedules keep their usual day.
+
+**Due time (optional)** sets the deadline. The task can appear before that time. For several days each week, use **Repeat task** instead.
+
+[![Weekly task set to Friday with Emma selected for automatic assignment](../../images/choose-weekly-day.png)](../../images/choose-weekly-day.gif)
+
+[Play walkthrough](../../images/choose-weekly-day.gif) | [Full-size GIF](../../images/choose-weekly-day.gif)
 
 ### Choose a day of the month
 
