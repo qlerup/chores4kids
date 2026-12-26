@@ -724,6 +724,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.services.async_register(DOMAIN, "add_points", _parent_only(svc_add_points))
     hass.services.async_register(DOMAIN, "set_task_repeat", _parent_only(svc_set_task_repeat))
     hass.services.async_register(DOMAIN, "set_task_icon", _parent_only(svc_set_task_icon))
+
+    async def svc_reorder_child_tasks(call: ServiceCall):
+        await store.reorder_child_tasks(call.data["child_id"], cv.ensure_list(call.data["order"]))
+        async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
+
+    hass.services.async_register(DOMAIN, "reorder_child_tasks", _parent_only(svc_reorder_child_tasks))
     # Categories
     async def svc_add_category(call: ServiceCall):
         await store.add_category(call.data["name"], call.data.get("color", ""))

@@ -149,7 +149,7 @@ class KidsChoresPointsSensor(SensorEntity):
     @property
     def extra_state_attributes(self):
         ch = self._child
-        tasks = [t for t in self._store.tasks if t.assigned_to == ch.id]
+        tasks = self._store.get_child_tasks(ch.id)
         counts = {
             "assigned_count": sum(1 for t in tasks if t.status == "assigned"),
             "in_progress_count": sum(1 for t in tasks if t.status == "in_progress"),
@@ -160,6 +160,7 @@ class KidsChoresPointsSensor(SensorEntity):
         # keep tasks lightweight
         tasks_min = [{
             "id": t.id,
+            "order_key": self._store._task_order_key(t),
             "title": t.title,
             "points": t.points,
             "status": t.status,

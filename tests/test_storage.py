@@ -61,7 +61,71 @@ class AutomationTests(unittest.IsolatedAsyncioTestCase):
         self.store.shop_require_approval = False
         self.store.shop_exempt_categories = []
         self.store.activity_history = []
+        self.store.task_order = {}
         self.store.async_save = AsyncMock()
+
+    def _titles(self, child="child"):
+        return [t.title for t in self.store.get_child_tasks(child)]
+
+    async def test_child_task_order_survives_rollover_and_reload(self):
+        self.store.categories = []
+        days = list(range(7))
+        self.store.tasks = [
+            storage.Task(t.lower(), t, 1, repeat_days=days, repeat_child_ids=["child", "other"])
+            for t in "ABC"]
+        await self.store.daily_rollover()
+        first = self.store.get_child_tasks("child")
+        await self.store.reorder_child_tasks("child", [first[2].id, first[0].id, first[1].id])
+        self.assertEqual(self._titles(), ["C", "A", "B"])
+        self.assertEqual(self._titles("other"), ["A", "B", "C"])
+
+        # The next day replaces every assigned copy with a new id.
+        for task in self.store.tasks:
+            if task.assigned_to:
+                task.created = "2020-01-01T00:00:00+00:00"
+        dt.parse_datetime = lambda value: datetime.fromisoformat(value)
+        await self.store.daily_rollover()
+        self.assertTrue({t.id for t in first}.isdisjoint(t.id for t in self.store.tasks))
+        self.assertEqual(self._titles(), ["C", "A", "B"])
+
+        saved = {}
+        async def save(data): saved.update(data)
+        async def load_saved(): return saved
+        store = storage.KidsChoresStore.__new__(storage.KidsChoresStore)
+        original = storage.Store
+        storage.Store = lambda *args: SimpleNamespace(async_save=save, async_load=load_saved)
+        try:
+            storage.KidsChoresStore.__init__(store, None)
+            store.children, store.tasks, store.task_order = self.store.children, self.store.tasks, self.store.task_order
+            store._earned_backfill_done = True
+            await store.async_save()
+            # Older versions build these with Child(**c) and Task(**t).
+            self.assertFalse(any("order" in key for row in saved["children"] + saved["tasks"] for key in row))
+            restored = storage.KidsChoresStore(None)
+            await restored.async_load()
+        finally:
+            storage.Store = original
+        self.assertEqual([t.title for t in restored.get_child_tasks("child")], ["C", "A", "B"])
+
+    async def test_partial_reorder_keeps_hidden_chores_in_place(self):
+        def copy(key):
+            return storage.Task(f"{key}1", key, 1, assigned_to="child", repeat_template_id=key)
+        templates = [storage.Task(key, key, 1) for key in "ABCD"]
+        self.store.tasks = templates + [copy(key) for key in "ACD"]  # B isn't scheduled today
+        self.store.task_order = {"child": ["A", "B", "C", "D"]}
+        await self.store.reorder_child_tasks("child", ["D1", "A1", "missing", "D1"])
+        self.assertEqual(self.store.task_order["child"], ["D", "B", "C", "A"])
+        self.store.tasks += [storage.Task("E", "E", 1), copy("E")]
+        self.assertEqual(self._titles(), ["D", "C", "A", "E"])
+        with self.assertRaisesRegex(ValueError, "child_not_found"):
+            await self.store.reorder_child_tasks("nobody", [])
+
+    async def test_order_is_cleaned_up_with_its_chores_and_child(self):
+        self.store.task_order = {"child": ["template", "gone"], "other": ["template"]}
+        await self.store.delete_task("instance")
+        self.assertEqual(self.store.task_order["child"], ["template"])
+        await self.store.remove_child("child")
+        self.assertEqual(self.store.task_order, {"other": ["template"]})
 
     async def test_shop_lock_uses_child_status_and_protects_checkout(self):
         self.store.items = [storage.ShopItem("movie", "Movie", 2)]

@@ -137,6 +137,9 @@ class KidsChoresStore:
         self.children: List[Child] = []
         self.tasks: List[Task] = []
         self.activity_history: list[dict] = []
+        # Child id -> chore keys (see _task_order_key) in the parents' chosen order.
+        # Kept outside Task/Child so an older version can still load the data.
+        self.task_order: Dict[str, List[str]] = {}
         self.categories: List[Category] = []
         self.items: List["ShopItem"] = []
         self.purchases: List["Purchase"] = []
@@ -180,6 +183,12 @@ class KidsChoresStore:
                 pass
             migrated.append(Task(**t))
         self.tasks = migrated
+        raw_order = data.get("task_order")
+        self.task_order = {
+            str(cid): [str(key) for key in keys]
+            for cid, keys in (raw_order.items() if isinstance(raw_order, dict) else ())
+            if isinstance(keys, list)
+        }
         self.shop_lock_enabled = bool(data.get("shop_lock_enabled", False))
         self.shop_require_approval = bool(data.get("shop_require_approval", False))
         self.show_task_counts = bool(data.get("show_task_counts", False))
@@ -265,6 +274,7 @@ class KidsChoresStore:
             "children": [asdict(c) for c in self.children],
             "tasks": [asdict(t) for t in self.tasks],
             "activity_history": self.activity_history.copy(),
+            "task_order": {cid: list(keys) for cid, keys in self.task_order.items()},
             "categories": [asdict(c) for c in self.categories],
             "items": [asdict(i) for i in self.items],
             "purchases": [asdict(p) for p in self.purchases],
@@ -558,9 +568,42 @@ class KidsChoresStore:
         for t in self.tasks:
             if t.assigned_to == child_id:
                 t.assigned_to = None
+        self.task_order.pop(child_id, None)
         await self.async_save()
 
     # --- Tasks ---
+    @staticmethod
+    def _task_order_key(task: Task) -> str:
+        """Identify a chore across the new copies made for each occurrence."""
+        return (task.repeat_template_id or task.fastest_wins_template_id
+                or task.penalty_template_id or task.id)
+
+    def get_child_tasks(self, child_id: str) -> list[Task]:
+        """Return a child's tasks in display order; chores never ordered go last."""
+        rank = {key: i for i, key in enumerate(self.task_order.get(child_id, ()))}
+        return sorted((t for t in self.tasks if t.assigned_to == child_id),
+                      key=lambda t: rank.get(self._task_order_key(t), len(rank)))
+
+    async def reorder_child_tasks(self, child_id: str, order: list[str]) -> None:
+        """Rearrange the given assigned tasks among the places they already hold.
+
+        Chores left out, such as those not scheduled today, keep their places.
+        """
+        self._get_child(child_id)
+        tasks = self.get_child_tasks(child_id)
+        keys_by_id = {t.id: self._task_order_key(t) for t in tasks}
+        moved = list(dict.fromkeys(keys_by_id[str(i)] for i in order if str(i) in keys_by_id))
+        current = list(dict.fromkeys([*self.task_order.get(child_id, ()), *keys_by_id.values()]))
+        moving = set(moved)
+        replacements = iter(moved)
+        self.task_order[child_id] = [next(replacements) if key in moving else key for key in current]
+        await self.async_save()
+
+    def _prune_task_order(self) -> None:
+        live = {t.id for t in self.tasks} | {self._task_order_key(t) for t in self.tasks}
+        self.task_order = {cid: [key for key in keys if key in live]
+                           for cid, keys in self.task_order.items()}
+
     async def add_task(
         self,
         title: str,
@@ -1391,6 +1434,7 @@ class KidsChoresStore:
 
     async def delete_task(self, task_id: str):
         self.tasks = [t for t in self.tasks if t.id != task_id]
+        self._prune_task_order()
         await self.async_save()
 
     async def set_task_repeat(
@@ -1988,6 +2032,7 @@ class KidsChoresStore:
                         fastest_wins_template_id=(tpl_id if tpl.get("fastest_wins") else None),
                     )
 
+        self._prune_task_order()
         await self.async_save()
 
     async def reset_points(self, child_id: Optional[str] = None):

@@ -79,6 +79,69 @@ with sync_playwright() as p:
     }""")
     page.get_by_text('This card requires parent access.').wait_for()
     assert page.locator('chores4kids-card-editor').count() == 0
+    # Chore order: parents drag a handle; children get no handle.
+    page.set_viewport_size({'width':375,'height':812})
+    page.evaluate('''() => {
+      const c=document.createElement('chores4kids-card'); c.setConfig({mode:'kid',child:'Test'});
+      window.calls=[]; window.failOrder=false;
+      window.tasks=['A','B','C','D','E','F','G','H','I','J','K','L'].map(id=>({id,order_key:id==='C'?'B':id,title:id,points:1,status:'assigned'}));
+      tasks.push({id:'done',order_key:'done',title:'done',points:1,status:'approved'});
+      window.setHass=(admin,list=tasks)=>{ c.hass={user:{id:'u',is_admin:admin},language:'en',
+        states:{'sensor.child':{entity_id:'sensor.child',state:'5',attributes:{child_id:'child',slug:'test',name:'Test',tasks:list}}},
+        callService:async(d,s,data)=>{ calls.push([s,data]); if(failOrder) throw Error('offline'); }}; };
+      setHass(true); document.body.replaceChildren(c);
+    }''')
+    card=page.locator('chores4kids-card')
+    titles=lambda:page.locator('chores4kids-card .task .title').all_text_contents()
+    handles=page.locator('chores4kids-card .task-handle'); handles.first.wait_for()
+    assert handles.count()==12  # not the finished chore
+    cdp=page.context.new_cdp_session(page)
+    def centre(i):
+        b=handles.nth(i).bounding_box(); return b['x']+b['width']/2,b['y']+b['height']/2
+    def touch(kind,x=0,y=0):
+        cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[] if kind in('touchEnd','touchCancel') else [{'x':x,'y':y}]})
+    def drag(a,b,end='touchEnd',during=None):
+        x,y=centre(a); tx,ty=centre(b); touch('touchStart',x,y)
+        for n in range(1,9): touch('touchMove',x+(tx-x)*n/8,y+(ty-y)*n/8)
+        if during: during()
+        touch(end); page.wait_for_timeout(50)
+    # A state update that arrives mid-drag must not disturb it.
+    drag(0,2,during=lambda:page.evaluate('setHass(true)'))
+    assert titles()[:4]==['B','C','A','D'],titles()
+    assert page.evaluate('calls')==[['reorder_child_tasks',{'child_id':'child','order':list('BCADEFGHIJKL')}]],page.evaluate('calls')
+    page.evaluate("calls.length=0; tasks.splice(0,3,tasks[1],tasks[2],tasks[0]); setHass(true)")
+    page.wait_for_timeout(1700)
+    assert titles()[:4]==['B','C','A','D']
+    # Moving one copy of a chore decides the place that its copies share.
+    drag(0,2)
+    assert page.evaluate('calls[0][1].order')==list('ABDEFGHIJKL'),page.evaluate('calls')
+    page.wait_for_timeout(1700); page.evaluate('calls.length=0')
+    before=titles()
+    drag(3,1,end='touchCancel')
+    assert titles()==before and page.evaluate('calls.length')==0
+    page.evaluate('failOrder=true'); drag(3,1)
+    assert titles()==before and page.evaluate('calls.length')==1
+    page.evaluate('failOrder=false; calls.length=0')
+    # Holding near the bottom edge scrolls to chores that are out of view.
+    x,y=centre(0); box=page.locator('chores4kids-card .child-tasks-scroll').bounding_box()
+    touch('touchStart',x,y); touch('touchMove',x,box['y']+box['height']-10); page.wait_for_timeout(2500); touch('touchEnd')
+    page.wait_for_timeout(50)
+    assert titles()[-2:]==['B','done'],titles()
+    assert card.evaluate("c=>[...c.shadowRoot.querySelectorAll('.chore-occurrence')].every(e=>!e.style.transform&&!e.matches('.dragging,.drop-target'))")
+    page.wait_for_timeout(1700); page.evaluate('calls.length=0')
+    handles.nth(3).focus(); page.keyboard.press('ArrowUp'); page.wait_for_timeout(50)
+    assert titles()[2:4]==['D','A'],titles()
+    assert card.evaluate("c=>c.shadowRoot.activeElement.dataset.taskId")=='D'
+    # Mouse drag across columns.
+    page.wait_for_timeout(1700); page.evaluate('calls.length=0'); page.set_viewport_size({'width':1100,'height':812}); page.wait_for_timeout(50)
+    (x,y),(tx,ty)=centre(0),centre(1); assert abs(y-ty)<2 and tx>x
+    page.mouse.move(x,y); page.mouse.down(); page.mouse.move(tx,ty,steps=5)
+    if os.environ.get('DRAG_SHOT'): page.screenshot(path=os.environ['DRAG_SHOT'])
+    page.mouse.up(); page.wait_for_timeout(50)
+    assert titles()[:2]==['C','B'],titles()
+    page.evaluate('setHass(false)'); page.wait_for_timeout(50)
+    assert handles.count()==0
+    print('PASS: parents can reorder chores by touch, mouse and keyboard; children cannot')
     assert not external, external
     browser.close()
 server.shutdown()
