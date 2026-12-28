@@ -151,14 +151,14 @@ with sync_playwright() as p:
     page.evaluate('setHass(false)'); page.wait_for_timeout(50)
     assert handles.count()==0
     print('PASS: parents can reorder chores by touch, mouse and keyboard; children cannot')
-    # Chores that skip parent approval ask the child to confirm first.
+    # Chores with the confirmation option ask the child first.
     page.set_viewport_size({'width':375,'height':812})
     page.evaluate('''() => {
       const c=document.createElement('chores4kids-card'); c.setConfig({mode:'kid',child:'Test'});
       window.calls=[];
       window.show=(...tasks)=>{ c.hass={user:{id:'u',is_admin:false},language:'en',
         states:{'sensor.child':{entity_id:'sensor.child',state:'5',attributes:{child_id:'child',slug:'test',name:'Test',
-          tasks:tasks.map(t=>({id:'t',title:'Feed the dog',points:1,status:'assigned',skip_approval:true,...t}))}}},
+          tasks:tasks.map(t=>({id:'t',title:'Feed the dog',points:1,status:'assigned',confirm_done:true,...t}))}}},
         callService:async(d,s,data)=>{ calls.push([s,data.task_id,data.status]); }}; };
       show({quick_complete:true}); document.body.replaceChildren(c);
     }''')
@@ -180,16 +180,32 @@ with sync_playwright() as p:
     page.evaluate("show({status:'in_progress'})"); ask('Complete task'); assert calls()==[]
     # It closes if the chore is finished elsewhere while the question is open.
     page.evaluate("show({status:'approved'})"); dialog.wait_for(state='hidden')
-    # Bonuses on these chores are awarded straight away too.
+    # Their bonus tasks ask too.
     page.evaluate("show({status:'approved',bonus_enabled:true,bonus_title:'Brush the dog',bonus_points:1})")
     page.get_by_role('button',name='Start task').click(); ask('Complete bonus')
     assert dialog.get_by_text('Brush the dog').is_visible() and calls()==[]
     page.wait_for_timeout(550); yes.click(); dialog.wait_for(state='hidden')
     assert calls()==[['complete_bonus_task','t',None]]
-    # A parent reviews other chores, so those complete in one tap as before.
-    page.evaluate("show({quick_complete:true,skip_approval:false})"); page.get_by_role('button',name='Task done').click(); page.wait_for_timeout(50)
+    # Without the option, a chore completes in one tap even if it skips approval.
+    page.evaluate("show({quick_complete:true,confirm_done:false,skip_approval:true})"); page.get_by_role('button',name='Task done').click(); page.wait_for_timeout(50)
     assert dialog.count()==0 and calls()==[['set_task_status','t','awaiting_approval']]
-    print('PASS: chores without parent approval ask the child to confirm')
+    # Parents set the option when creating or editing a chore.
+    page.evaluate('''() => {
+      const c=document.querySelector('chores4kids-card'); c.setConfig({mode:'admin'});
+      window.saved=[]; const template={id:'tpl',title:'Tidy',points:1,status:'assigned',confirm_done:true,repeat_days:[],categories:[]};
+      c.hass={user:{id:'u',is_admin:true},language:'en',callService:async(d,s,data)=>{ saved.push([s,data]); },
+        states:{'sensor.chores4kids_tasks':{entity_id:'sensor.chores4kids_tasks',attributes:{tasks:[template],categories:[]}}}};
+    }''')
+    option=page.get_by_label('Ask the child to confirm when done').first; option.wait_for(); assert not option.is_checked()
+    option.check()
+    page.evaluate("async()=>{const c=document.querySelector('chores4kids-card'); c._taskTitle='New'; c._taskPoints='1'; await c._createTask();}")
+    assert page.evaluate("saved.find(([s])=>s==='add_task')[1].confirm_done") is True
+    page.wait_for_timeout(50); assert not option.is_checked()
+    page.evaluate("()=>{const c=document.querySelector('chores4kids-card'); c._editTask(c._store.allTasks[0]);}"); page.wait_for_timeout(50)
+    assert option.is_checked()
+    option.uncheck(); page.evaluate("async()=>document.querySelector('chores4kids-card')._saveEditedTask()")
+    assert page.evaluate("saved.find(([s])=>s==='update_task')[1].confirm_done") is False
+    print('PASS: parents can have a child confirm that a chore is done')
     assert not external, external
     browser.close()
 server.shutdown()
