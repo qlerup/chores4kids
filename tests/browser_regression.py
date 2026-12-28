@@ -151,6 +151,45 @@ with sync_playwright() as p:
     page.evaluate('setHass(false)'); page.wait_for_timeout(50)
     assert handles.count()==0
     print('PASS: parents can reorder chores by touch, mouse and keyboard; children cannot')
+    # Chores that skip parent approval ask the child to confirm first.
+    page.set_viewport_size({'width':375,'height':812})
+    page.evaluate('''() => {
+      const c=document.createElement('chores4kids-card'); c.setConfig({mode:'kid',child:'Test'});
+      window.calls=[];
+      window.show=(...tasks)=>{ c.hass={user:{id:'u',is_admin:false},language:'en',
+        states:{'sensor.child':{entity_id:'sensor.child',state:'5',attributes:{child_id:'child',slug:'test',name:'Test',
+          tasks:tasks.map(t=>({id:'t',title:'Feed the dog',points:1,status:'assigned',skip_approval:true,...t}))}}},
+        callService:async(d,s,data)=>{ calls.push([s,data.task_id,data.status]); }}; };
+      show({quick_complete:true}); document.body.replaceChildren(c);
+    }''')
+    dialog=page.get_by_role('alertdialog'); yes=page.get_by_role('button',name='Yes, it’s done'); no=page.get_by_role('button',name='Not yet')
+    calls=lambda:page.evaluate('calls.splice(0)')
+    def ask(name='Task done'):
+        page.get_by_role('button',name=name).click(); dialog.wait_for()
+    ask(); assert dialog.get_by_text('Feed the dog').is_visible()
+    yes.click(); assert dialog.is_visible() and calls()==[]  # double tap
+    if os.environ.get('CONFIRM_SHOT'): page.screenshot(path=os.environ['CONFIRM_SHOT'])
+    page.wait_for_timeout(550); no.click(); dialog.wait_for(state='hidden'); assert calls()==[]
+    ask(); page.wait_for_timeout(550); page.keyboard.press('Escape'); dialog.wait_for(state='hidden'); assert calls()==[]
+    ask(); page.wait_for_timeout(550); page.mouse.click(5,5); dialog.wait_for(state='hidden'); assert calls()==[]
+    ask(); page.wait_for_timeout(550); yes.click(); dialog.wait_for(state='hidden')
+    assert calls()==[['set_task_status','t','awaiting_approval']]
+    # Starting a chore needs no confirmation, but completing it does.
+    page.evaluate("show({})"); page.get_by_role('button',name='Start task').click(); page.wait_for_timeout(50)
+    assert dialog.count()==0 and calls()==[['set_task_status','t','in_progress']]
+    page.evaluate("show({status:'in_progress'})"); ask('Complete task'); assert calls()==[]
+    # It closes if the chore is finished elsewhere while the question is open.
+    page.evaluate("show({status:'approved'})"); dialog.wait_for(state='hidden')
+    # Bonuses on these chores are awarded straight away too.
+    page.evaluate("show({status:'approved',bonus_enabled:true,bonus_title:'Brush the dog',bonus_points:1})")
+    page.get_by_role('button',name='Start task').click(); ask('Complete bonus')
+    assert dialog.get_by_text('Brush the dog').is_visible() and calls()==[]
+    page.wait_for_timeout(550); yes.click(); dialog.wait_for(state='hidden')
+    assert calls()==[['complete_bonus_task','t',None]]
+    # A parent reviews other chores, so those complete in one tap as before.
+    page.evaluate("show({quick_complete:true,skip_approval:false})"); page.get_by_role('button',name='Task done').click(); page.wait_for_timeout(50)
+    assert dialog.count()==0 and calls()==[['set_task_status','t','awaiting_approval']]
+    print('PASS: chores without parent approval ask the child to confirm')
     assert not external, external
     browser.close()
 server.shutdown()
