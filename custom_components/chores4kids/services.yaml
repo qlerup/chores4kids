@@ -264,7 +264,7 @@ add_points:
       example: 5
 purge_orphans:
   name: Purge orphaned entities/devices
-  description: Fjerner forældreløse Chores4Kids entiteter og devices fra registry.
+  description: Remove leftover Chores4Kids entities and devices from the registry.
 
 debug_mark_overdue:
   name: "[DEBUG] Mark task as overdue"
@@ -481,6 +481,23 @@ upload_task_icon:
     image:
       required: true
       description: Base64-encoded 128 × 128 PNG from the card editor.
+rename_task_icon:
+  name: Rename task icon
+  description: Change the display name of an uploaded task icon.
+  fields:
+    icon_id:
+      required: true
+      description: Path of the uploaded icon, as listed in the UI settings sensor.
+    label:
+      required: true
+      description: New display name in the icon picker.
+delete_task_icon:
+  name: Delete task icon
+  description: Remove an uploaded icon from the icon picker. Tasks that already use it keep showing it.
+  fields:
+    icon_id:
+      required: true
+      description: Path of the uploaded icon, as listed in the UI settings sensor.
 get_activity_history:
   name: Get activity history
   description: Return completed chores in an inclusive local date range. Defaults to the last seven days.

@@ -780,8 +780,20 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         store.task_icons[icon_id] = label
         await store.async_save()
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
+        return {"icon_id": icon_id}
 
-    hass.services.async_register(DOMAIN, "upload_task_icon", _parent_only(svc_upload_task_icon))
+    async def svc_rename_task_icon(call: ServiceCall):
+        await store.rename_task_icon(call.data["icon_id"], call.data["label"])
+        async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
+
+    async def svc_delete_task_icon(call: ServiceCall):
+        await store.delete_task_icon(call.data["icon_id"])
+        async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
+
+    hass.services.async_register(DOMAIN, "upload_task_icon", _parent_only(svc_upload_task_icon),
+                                 supports_response=SupportsResponse.OPTIONAL)
+    hass.services.async_register(DOMAIN, "rename_task_icon", _parent_only(svc_rename_task_icon))
+    hass.services.async_register(DOMAIN, "delete_task_icon", _parent_only(svc_delete_task_icon))
 
     # Upload images for shop items into /config/www/chores4kids
     async def svc_upload_shop_image(call: ServiceCall):

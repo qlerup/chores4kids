@@ -1542,6 +1542,24 @@ class KidsChoresStore:
             pass
         await self.async_save()
 
+    async def rename_task_icon(self, icon_id: str, label: str):
+        label = str(label or "").strip()[:80]
+        if icon_id not in self.task_icons:
+            raise ValueError("icon_not_found")
+        if not label:
+            raise ValueError("missing_icon_label")
+        self.task_icons[icon_id] = label
+        await self.async_save()
+
+    async def delete_task_icon(self, icon_id: str):
+        """Remove an uploaded icon from the picker.
+
+        The image file stays, because existing chores may still show it.
+        """
+        if self.task_icons.pop(icon_id, None) is None:
+            raise ValueError("icon_not_found")
+        await self.async_save()
+
     async def set_task_icon(self, task_id: str, icon: Optional[str] = None):
         t = self._get_task(task_id)
         t.icon = (icon or "").strip()

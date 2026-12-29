@@ -26,6 +26,14 @@ The integration saves a 128 × 128 PNG in Home Assistant and shares the library 
 
 ![Uploaded icons listed in the parent editor](../../images/uploaded-icon.png)
 
+## Add and edit custom icons from the task form
+
+In the parent card's task form, open **Choose icon → Custom**. Search the built-in icons, or use **Upload image** to add your own picture. Give it a name and select **Save** to use it for the task.
+
+Icons you have saved or uploaded are listed underneath. Use **Edit** to rename one, or to pick a different picture for a saved built-in icon. Use **Delete** to remove one from the picker. Tasks that already use an icon keep it.
+
+Uploaded images and their names are shared by all dashboards. Saved built-in icons are kept in the browser where you saved them. The page follows the [card language](../internationalization.md).
+
 ## Use an installed icon pack
 
 Enter a complete identifier such as `custom:braces` into the icon picker. Select the preview and save the task. Home Assistant must already have that icon pack available. Built-in Material Design icons use the `mdi:` prefix.
