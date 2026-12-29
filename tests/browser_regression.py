@@ -169,8 +169,8 @@ with sync_playwright() as p:
     ask(); assert dialog.get_by_text('Feed the dog').is_visible()
     yes.click(); assert dialog.is_visible() and calls()==[]  # double tap
     if os.environ.get('CONFIRM_SHOT'): page.screenshot(path=os.environ['CONFIRM_SHOT'])
-    page.wait_for_timeout(550); no.click(); dialog.wait_for(state='hidden'); assert calls()==[]
-    ask(); page.wait_for_timeout(550); page.keyboard.press('Escape'); dialog.wait_for(state='hidden'); assert calls()==[]
+    no.click(); dialog.wait_for(state='hidden'); assert calls()==[]
+    ask(); page.keyboard.press('Escape'); dialog.wait_for(state='hidden'); assert calls()==[]
     ask(); page.wait_for_timeout(550); page.mouse.click(5,5); dialog.wait_for(state='hidden'); assert calls()==[]
     ask(); page.wait_for_timeout(550); yes.click(); dialog.wait_for(state='hidden')
     assert calls()==[['set_task_status','t','awaiting_approval']]
@@ -180,6 +180,8 @@ with sync_playwright() as p:
     page.evaluate("show({status:'in_progress'})"); ask('Complete task'); assert calls()==[]
     # It closes if the chore is finished elsewhere while the question is open.
     page.evaluate("show({status:'approved'})"); dialog.wait_for(state='hidden')
+    page.evaluate("show({status:'assigned'})"); page.wait_for_timeout(50)
+    assert dialog.count()==0
     # Their bonus tasks ask too.
     page.evaluate("show({status:'approved',bonus_enabled:true,bonus_title:'Brush the dog',bonus_points:1})")
     page.get_by_role('button',name='Start task').click(); ask('Complete bonus')

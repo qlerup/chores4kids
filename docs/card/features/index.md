@@ -54,6 +54,14 @@ Choose a task below, or use **Find a feature or page** in the navigation. Each a
 
     [Play walkthrough](../../images/review-activity.gif) | [Full-size GIF](../../images/review-activity.gif)
 
+-   **[Confirm before finishing a chore](tasks.md#confirm-before-finishing-a-chore)**
+
+    Let a child cancel an accidental tap before the chore counts.
+
+    [![Emma confirms that she fed the dog](../../images/confirm-chore.png)](../../images/confirm-chore.gif)
+
+    [Play walkthrough](../../images/confirm-chore.gif) | [Full-size GIF](../../images/confirm-chore.gif)
+
 -   **[Complete and approve a task](tasks.md)**
 
     Follow the child's start and finish actions, then approve the occurrence on the parent card.

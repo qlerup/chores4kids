@@ -173,6 +173,7 @@ class KidsChoresStore:
         # Migrate tasks: if early bonus was configured before the explicit toggle existed,
         # enable it automatically so behavior remains unchanged.
         raw_tasks = list(data.get("tasks", []) or [])
+        confirm_ids = set(data.get("confirm_done_task_ids") or [])
         migrated: list[Task] = []
         for t in raw_tasks:
             try:
@@ -183,7 +184,7 @@ class KidsChoresStore:
             except Exception:
                 # Best-effort migration; fall back to dataclass defaults
                 pass
-            migrated.append(Task(**t))
+            migrated.append(Task(**{**t, "confirm_done": t.get("confirm_done", t["id"] in confirm_ids)}))
         self.tasks = migrated
         raw_order = data.get("task_order")
         self.task_order = {
@@ -274,7 +275,9 @@ class KidsChoresStore:
         await self._store.async_save({
             "version": STORAGE_VERSION,
             "children": [asdict(c) for c in self.children],
-            "tasks": [asdict(t) for t in self.tasks],
+            # 3.5.0 unpacks each task into its dataclass and rejects new fields.
+            "tasks": [{k: v for k, v in asdict(t).items() if k != "confirm_done"} for t in self.tasks],
+            "confirm_done_task_ids": [t.id for t in self.tasks if t.confirm_done],
             "activity_history": self.activity_history.copy(),
             "task_order": {cid: list(keys) for cid, keys in self.task_order.items()},
             "categories": [asdict(c) for c in self.categories],

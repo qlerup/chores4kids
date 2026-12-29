@@ -129,6 +129,24 @@ class AutomationTests(unittest.IsolatedAsyncioTestCase):
             storage.Store = original
         self.assertEqual([t.title for t in restored.get_child_tasks("child")], ["C", "A", "B"])
 
+    async def test_confirmation_storage_is_compatible_with_older_tasks(self):
+        from unittest.mock import patch
+        backend = AsyncMock()
+        with patch.object(storage, "Store", return_value=backend):
+            store = storage.KidsChoresStore(None)
+        store.tasks = [self.template, self.instance]
+        self.template.confirm_done = True
+        store._earned_backfill_done = True
+        await store.async_save()
+        saved = backend.async_save.call_args.args[0]
+        self.assertTrue(all("confirm_done" not in t for t in saved["tasks"]))
+        backend.async_load.return_value = saved
+        await store.async_load()
+        self.assertEqual([t.confirm_done for t in store.tasks], [True, False])
+        del saved["confirm_done_task_ids"]
+        await store.async_load()
+        self.assertFalse(any(t.confirm_done for t in store.tasks))
+
     async def test_confirm_done_reaches_assigned_copies(self):
         self.store.categories = []
         self.store.tasks = []

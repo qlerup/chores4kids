@@ -2205,6 +2205,9 @@ class Chores4KidsDevCard extends LitElement {
 	}
 
 	updated(changedProps){
+		if (this._confirmingDone && !this.renderRoot.querySelector('.confirm-done')) {
+			this._confirmingDone = null;
+		}
 		if (this._shopOpen && this._mode === 'kid' && this._findChildSensor()?.attributes?.shop_progress?.locked) {
 			this._shopOpen = false;
 		}
@@ -4870,7 +4873,7 @@ class Chores4KidsDevCard extends LitElement {
 	_answerIfDone(done){
 		const asked = this._confirmingDone;
 		// Ignore the second half of a double tap on the chore's own button.
-		if (!asked || Date.now() - asked.openedAt < 500) return;
+		if (!asked || (done && Date.now() - asked.openedAt < 500)) return;
 		this._confirmingDone = null;
 		if (!done) return;
 		return asked.bonus ? this._completeBonus(asked.task) : this._changeChildTaskStatus(asked.task, 'awaiting_approval');

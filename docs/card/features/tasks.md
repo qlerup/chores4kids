@@ -4,11 +4,28 @@
 
 In the parent card, create a task with a title and point value. Give it a description if the child needs instructions. Choose a category and icon to help them find it. Assign the task to a child. Its reusable template stays in the parent list.
 
-The child selects **Start task** and then **Complete task**. The parent sees the completion time in **Awaiting approval**. Approving credits the child’s balance. Enable **One-tap completion** to combine the child’s two actions. Enable **Skip parent approval** to award points as soon as the child finishes. Enable **Ask the child to confirm when done** to show a question before the chore is completed, so an accidental tap doesn’t count. This is most useful for chores that skip parent approval.
+The child selects **Start task** and then **Complete task**. The parent sees the completion time in **Awaiting approval**. Approving credits the child’s balance. Enable **One-tap completion** to combine the child’s two actions. Enable **Skip parent approval** to award points as soon as the child finishes. [Ask for confirmation](#confirm-before-finishing-a-chore) to prevent accidental taps.
 
 [![Water the plants awaiting approval on Emma’s dashboard](../../images/awaiting-approval.png)](../../images/complete-a-task.gif)
 
 [Play walkthrough](../../images/complete-a-task.gif) | [Full-size GIF](../../images/complete-a-task.gif)
+
+## Confirm before finishing a chore
+
+In the parent card, create or edit a chore, select **Ask the child to confirm when done**, and save. This setting is off by default. It also applies to the chore’s bonus task and new repeating assignments.
+
+![The confirmation setting selected alongside one-tap completion and automatic approval](../../images/confirm-setting.png)
+
+When Emma taps **Task done** for *Feed the dog*, the card asks whether she has finished. Starting a chore never opens this question.
+
+- **Not yet** leaves the chore and points unchanged. Emma can also tap outside the question or press Escape.
+- **Yes, it’s done** sends the chore for parent approval. With **Skip parent approval** enabled, Emma gets her five points immediately. A quick double tap on the original button cannot confirm the chore.
+
+[![Emma can cancel or confirm Feed the dog](../../images/confirm-chore.png)](../../images/confirm-chore.gif)
+
+[Watch Emma cancel, then confirm the chore](../../images/confirm-chore.gif) | [See the five points credited](../../images/confirm-result.png)
+
+The question appears only in the dashboard card. Home Assistant automations and direct service calls continue to work without a prompt.
 
 ## Set an optional due time
 
