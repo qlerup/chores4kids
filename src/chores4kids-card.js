@@ -5094,7 +5094,8 @@ class Chores4KidsDevCard extends LitElement {
 				);
 				
 				if (assignToday) {
-					// Assign only for children missing a today's active instance (avoid duplicates)
+					// Assign only for children without a copy from today. Finished copies count too,
+					// or editing the task would hand it out again.
 					for (const cid of _ids) {
 						try {
 							if(!cid) continue;
@@ -5102,7 +5103,7 @@ class Chores4KidsDevCard extends LitElement {
 								!!t.assigned_to &&
 								t.assigned_to === cid &&
 								String(t.repeat_template_id||'') === String(this._editingTask.id||'') &&
-								['assigned','in_progress','awaiting_approval'].includes(String(t.status||'')) &&
+								['assigned','in_progress','awaiting_approval','approved'].includes(String(t.status||'')) &&
 								!this._isFromBeforeToday(t)
 							);
 							if (alreadyHasTodays) continue;
