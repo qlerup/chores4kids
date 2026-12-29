@@ -129,6 +129,21 @@ class AutomationTests(unittest.IsolatedAsyncioTestCase):
             storage.Store = original
         self.assertEqual([t.title for t in restored.get_child_tasks("child")], ["C", "A", "B"])
 
+    async def test_confirm_done_reaches_assigned_copies(self):
+        self.store.categories = []
+        self.store.tasks = []
+        await self.store.add_task("Daily", 1, repeat_days=list(range(7)), repeat_child_ids=["child"], confirm_done=True)
+        await self.store.add_task("Once", 1, confirm_done=True)
+        await self.store.add_task("Plain", 1)
+        await self.store.daily_rollover()
+        for template in [t for t in self.store.tasks if t.title in ("Once", "Plain")]:
+            await self.store.assign_task(template.id, "child")
+        copies = {t.title: t for t in self.store.get_child_tasks("child")}
+        self.assertEqual({title: t.confirm_done for title, t in copies.items()},
+                         {"Daily": True, "Once": True, "Plain": False})
+        await self.store.update_task(copies["Daily"].repeat_template_id, confirm_done=False)
+        self.assertFalse(copies["Daily"].confirm_done)
+
     async def test_partial_reorder_keeps_hidden_chores_in_place(self):
         def copy(key):
             return storage.Task(f"{key}1", key, 1, assigned_to="child", repeat_template_id=key)

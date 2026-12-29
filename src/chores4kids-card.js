@@ -109,6 +109,8 @@ const C4K_I18N = {
 		'assign.disabled_auto': 'Disabled: auto-assign (repeat) is active',
 		'assign.auto_to': 'Auto-assigned to {names}',
 			'btn.add_points': 'Add points', 'btn.reset_points': 'Reset points',
+			'ui.confirm_done': 'Ask the child to confirm when done',
+			'complete.question': 'Have you finished this chore?', 'complete.yes': 'Yes, it’s done', 'complete.no': 'Not yet',
 			'task.reorder': 'Drag to change the order',
 			'sort.configure': 'Sorting', 'sort.title': 'Choose order', 'sort.categories_order': 'Categories order', 'sort.none': 'No category', 'sort.save': 'Save', 'sort.reset': 'Reset',
 		'points.title': 'Add points to {name}', 'points.quick':'Quick add', 'points.remove':'Quick remove', 'points.custom':'Custom amount',
@@ -306,6 +308,8 @@ const C4K_I18N = {
 		'assign.auto_to': 'Automatisch toegewezen aan {names}',
 		'btn.add_points': 'Punten toevoegen',
 		'btn.reset_points': 'Punten resetten',
+		'ui.confirm_done': 'Kind laten bevestigen dat het klaar is',
+		'complete.question': 'Heb je deze taak echt gedaan?', 'complete.yes': 'Ja, klaar', 'complete.no': 'Nog niet',
 		'task.reorder': 'Sleep om de volgorde te wijzigen',
 		'sort.configure': 'Sortering',
 		'sort.title': 'Kies volgorde',
@@ -560,6 +564,8 @@ const C4K_I18N = {
 		'assign.auto_to': 'Otomatik olarak atananlar: {names}',
 		'btn.add_points': 'Puan ekle',
 		'btn.reset_points': 'Puanları sıfırla',
+		'ui.confirm_done': 'Bitince çocuktan onay iste',
+		'complete.question': 'Bu görevi bitirdin mi?', 'complete.yes': 'Evet, bitti', 'complete.no': 'Henüz değil',
 		'task.reorder': 'Sırayı değiştirmek için sürükleyin',
 		'sort.configure': 'Sıralama',
 		'sort.title': 'Sıralamayı seç',
@@ -770,6 +776,8 @@ const C4K_I18N = {
 		'assign.disabled_auto': 'Deaktiveret: auto-tildeling (gentagelse) er aktiv',
 		'assign.auto_to': 'Auto-tildelt til {names}',
 		'btn.add_points': 'Tilføj point', 'btn.reset_points': 'Nulstil point',
+			'ui.confirm_done': 'Bed barnet bekræfte, når opgaven er færdig',
+			'complete.question': 'Er du færdig med opgaven?', 'complete.yes': 'Ja, færdig', 'complete.no': 'Ikke endnu',
 			'task.reorder': 'Træk for at ændre rækkefølgen',
 			'sort.configure': 'Sortering', 'sort.title': 'Vælg rækkefølge', 'sort.categories_order': 'Rækkefølge for kategorier', 'sort.none': 'Ingen kategori', 'sort.save': 'Gem', 'sort.reset': 'Nulstil',
 		'points.title': 'Tilføj point til {name}', 'points.quick':'Hurtig tilføj', 'points.remove':'Hurtig fratræk', 'points.custom':'Valgfrit antal',
@@ -889,6 +897,8 @@ const C4K_I18N = {
 			'status.assigned':'Tilldelad','status.in_progress':'Pågår','status.awaiting_approval':'Väntar på godkännande','status.approved':'Godkänd','status.rejected':'Avvisad','status.unassigned':'Ej tilldelad','status.taken':'Tagen',
 			'shop.title':'Shop','shop.open':'Öppna shop','shop.item':'Vara','shop.price':'Pris','shop.icon':'Ikon','shop.image':'Bild','shop.upload':'Ladda upp bild','shop.add_item':'Lägg till vara','shop.history':'Köphistorik','shop.child':'Barn','shop.when':'Tidpunkt','shop.date':'Datum','shop.time':'Tid','shop.active':'Aktiv','shop.buy':'Köp','shop.bought':'Köpt','shop.clear_history':'Rensa historik','confirm.clear_history':'Rensa all köphistorik?',
 			'shop.advanced':'Avancerade åtgärder','shop.entity':'Enhet','shop.operation':'Åtgärd','shop.add_action':'Lägg till åtgärd','shop.add_delay':'Lägg till fördröjning','shop.steps':'Steg','shop.seconds':'Sekunder','shop.minutes':'Minuter','shop.hours':'Timmar','shop.delay':'Fördröjning',
+			'ui.confirm_done': 'Be barnet bekräfta när uppgiften är klar',
+			'complete.question': 'Är du klar med uppgiften?', 'complete.yes': 'Ja, klar', 'complete.no': 'Inte än',
 			'task.reorder': 'Dra för att ändra ordningen',
 			'sort.configure':'Sortering','sort.title':'Välj ordning','sort.categories_order':'Ordning för kategorier','sort.none':'Ingen kategori','sort.save':'Spara','sort.reset':'Återställ',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Barn hittades inte. Kontrollera namnet i kortets konfiguration.','msg.no_tasks':'Inga uppgifter just nu.', 'btn.done':'Klar','btn.start_task':'Starta uppgift','btn.complete_task':'Uppgift klar','btn.task_done':'Uppgift klar','btn.complete_bonus':'Slutför bonus','lbl.awaiting':'Väntar på godkännande','lbl.bonus':'Bonusuppgift','lbl.bonus_locked':'Slutför huvuduppgiften först','lbl.taken_by':'Uppgiften är tagen av {name}','lbl.points':'poäng',
@@ -994,6 +1004,8 @@ const C4K_I18N = {
 			'status.assigned':'Tildelt','status.in_progress':'Pågår','status.awaiting_approval':'Avventer godkjenning','status.approved':'Godkjent','status.rejected':'Avvist','status.unassigned':'Ikke tildelt','status.taken':'Tatt',
 			'shop.title':'Butikk','shop.open':'Åpne butikk','shop.item':'Vare','shop.price':'Pris','shop.icon':'Ikon','shop.image':'Bilde','shop.upload':'Last opp bilde','shop.add_item':'Legg til vare','shop.history':'Kjøpshistorikk','shop.child':'Barn','shop.when':'Tidspunkt','shop.date':'Dato','shop.time':'Tidspunkt','shop.active':'Aktiv','shop.buy':'Kjøp','shop.bought':'Kjøpt','shop.clear_history':'Rydd historikk','confirm.clear_history':'Rydd hele kjøpshistorikken?',
 			'shop.advanced':'Avanserte handlinger','shop.entity':'Enhet','shop.operation':'Handling','shop.add_action':'Legg til handling','shop.add_delay':'Legg til forsinkelse','shop.steps':'Steg','shop.seconds':'Sekunder','shop.minutes':'Minutter','shop.hours':'Timer','shop.delay':'Forsinkelse',
+			'ui.confirm_done': 'Be barnet bekrefte når oppgaven er ferdig',
+			'complete.question': 'Er du ferdig med oppgaven?', 'complete.yes': 'Ja, ferdig', 'complete.no': 'Ikke ennå',
 			'task.reorder': 'Dra for å endre rekkefølgen',
 			'sort.configure':'Sortering','sort.title':'Velg rekkefølge','sort.categories_order':'Rekkefølge for kategorier','sort.none':'Ingen kategori','sort.save':'Lagre','sort.reset':'Nullstill',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Barn ikke funnet. Sjekk navnet i kortkonfigurasjonen.','msg.no_tasks':'Ingen oppgaver nå.', 'btn.done':'Ferdig','btn.start_task':'Start oppgave','btn.complete_task':'Oppgave klar','btn.task_done':'Oppgave ferdig','btn.complete_bonus':'Fullfør bonus','lbl.awaiting':'Venter på godkjenning','lbl.bonus':'Bonusoppgave','lbl.bonus_locked':'Fullfør hovedoppgaven først','lbl.taken_by':'Oppgave tatt av {name}','lbl.points':'poeng',
@@ -1099,6 +1111,8 @@ const C4K_I18N = {
 			'status.assigned':'Zugewiesen','status.in_progress':'In Arbeit','status.awaiting_approval':'Wartet auf Genehmigung','status.approved':'Genehmigt','status.rejected':'Abgelehnt','status.unassigned':'Nicht zugewiesen','status.taken':'Vergeben',
 			'shop.title':'Shop','shop.open':'Shop öffnen','shop.item':'Artikel','shop.price':'Preis','shop.icon':'Symbol','shop.image':'Bild','shop.upload':'Bild hochladen','shop.add_item':'Artikel hinzufügen','shop.history':'Kaufhistorie','shop.child':'Kind','shop.when':'Zeitpunkt','shop.date':'Datum','shop.time':'Uhrzeit','shop.active':'Aktiv','shop.buy':'Kaufen','shop.bought':'Gekauft','shop.clear_history':'Historie löschen','confirm.clear_history':'Gesamte Kaufhistorie löschen?',
 			'shop.advanced':'Erweiterte Aktionen','shop.entity':'Entität','shop.operation':'Aktion','shop.add_action':'Aktion hinzufügen','shop.add_delay':'Verzögerung hinzufügen','shop.steps':'Schritte','shop.seconds':'Sekunden','shop.minutes':'Minuten','shop.hours':'Stunden','shop.delay':'Verzögerung',
+			'ui.confirm_done': 'Kind die Erledigung bestätigen lassen',
+			'complete.question': 'Hast du diese Aufgabe erledigt?', 'complete.yes': 'Ja, erledigt', 'complete.no': 'Noch nicht',
 			'task.reorder': 'Ziehen, um die Reihenfolge zu ändern',
 			'sort.configure':'Sortierung','sort.title':'Reihenfolge wählen','sort.categories_order':'Reihenfolge der Kategorien','sort.none':'Keine Kategorie','sort.save':'Speichern','sort.reset':'Zurücksetzen',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Kind nicht gefunden. Prüfe den Namen in der Kartenkonfiguration.','msg.no_tasks':'Keine Aufgaben gerade.', 'btn.done':'Fertig','btn.start_task':'Aufgabe starten','btn.complete_task':'Aufgabe erledigt','btn.task_done':'Aufgabe erledigt','btn.complete_bonus':'Bonus abschließen','lbl.awaiting':'Wartet auf Genehmigung','lbl.bonus':'Bonusaufgabe','lbl.bonus_locked':'Zuerst Hauptaufgabe abschließen','lbl.taken_by':'Aufgabe übernommen von {name}','lbl.points':'Punkte',
@@ -1204,6 +1218,8 @@ const C4K_I18N = {
 			'status.assigned':'Asignada','status.in_progress':'En curso','status.awaiting_approval':'En espera de aprobación','status.approved':'Aprobada','status.rejected':'Rechazada','status.unassigned':'Sin asignar','status.taken':'Tomada',
 			'shop.title':'Tienda','shop.open':'Abrir tienda','shop.item':'Artículo','shop.price':'Precio','shop.icon':'Icono','shop.image':'Imagen','shop.upload':'Subir imagen','shop.add_item':'Añadir artículo','shop.history':'Historial de compras','shop.child':'Niño','shop.when':'Fecha y hora','shop.date':'Fecha','shop.time':'Hora','shop.active':'Activo','shop.buy':'Comprar','shop.bought':'Comprado','shop.clear_history':'Limpiar historial','confirm.clear_history':'¿Limpiar todo el historial de compras?',
 			'shop.advanced':'Acciones avanzadas','shop.entity':'Entidad','shop.operation':'Operación','shop.add_action':'Añadir acción','shop.add_delay':'Añadir retraso','shop.steps':'Pasos','shop.seconds':'Segundos','shop.minutes':'Minutos','shop.hours':'Horas','shop.delay':'Retraso',
+			'ui.confirm_done': 'Pedir al niño que confirme al terminar',
+			'complete.question': '¿Has terminado esta tarea?', 'complete.yes': 'Sí, terminada', 'complete.no': 'Todavía no',
 			'task.reorder': 'Arrastra para cambiar el orden',
 			'sort.configure':'Ordenación','sort.title':'Elegir orden','sort.categories_order':'Orden de categorías','sort.none':'Sin categoría','sort.save':'Guardar','sort.reset':'Restablecer',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Niño no encontrado. Revisa el nombre en la configuración de la tarjeta.','msg.no_tasks':'No hay tareas por ahora.', 'btn.done':'Hecho','btn.start_task':'Iniciar tarea','btn.complete_task':'Tarea hecha','btn.task_done':'Tarea hecha','btn.complete_bonus':'Completar bono','lbl.awaiting':'En espera de aprobación','lbl.bonus':'Tarea de bono','lbl.bonus_locked':'Completa la tarea principal primero','lbl.taken_by':'Tarea tomada por {name}','lbl.points':'puntos',
@@ -1309,6 +1325,8 @@ const C4K_I18N = {
 			'status.assigned':'Attribuée','status.in_progress':'En cours','status.awaiting_approval':'En attente d’approbation','status.approved':'Approuvée','status.rejected':'Rejetée','status.unassigned':'Non attribuée','status.taken':'Prise',
 			'shop.title':'Boutique','shop.open':'Ouvrir la boutique','shop.item':'Article','shop.price':'Prix','shop.icon':'Icône','shop.image':'Image','shop.upload':'Téléverser une image','shop.add_item':'Ajouter un article','shop.history':'Historique des achats','shop.child':'Enfant','shop.when':'Date et heure','shop.date':'Date','shop.time':'Heure','shop.active':'Actif','shop.buy':'Acheter','shop.bought':'Acheté','shop.clear_history':'Effacer l`historique','confirm.clear_history':'Effacer tout l`historique des achats?',
 			'shop.advanced':'Actions avancées','shop.entity':'Entité','shop.operation':'Opération','shop.add_action':'Ajouter une action','shop.add_delay':'Ajouter un délai','shop.steps':'Étapes','shop.seconds':'Secondes','shop.minutes':'Minutes','shop.hours':'Heures','shop.delay':'Délai',
+			'ui.confirm_done': 'Demander à l’enfant de confirmer à la fin',
+			'complete.question': 'As-tu terminé cette tâche ?', 'complete.yes': 'Oui, terminée', 'complete.no': 'Pas encore',
 			'task.reorder': 'Faites glisser pour changer l’ordre',
 			'sort.configure':'Tri','sort.title':'Choisir l’ordre','sort.categories_order':'Ordre des catégories','sort.none':'Aucune catégorie','sort.save':'Enregistrer','sort.reset':'Réinitialiser',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Enfant introuvable. Vérifiez le nom dans la configuration de la carte.','msg.no_tasks':'Aucune tâche pour le moment.', 'btn.done':'Terminé','btn.start_task':'Démarrer la tâche','btn.complete_task':'Tâche terminée','btn.task_done':'Tâche terminée','btn.complete_bonus':'Terminer le bonus','lbl.awaiting':'En attente d’approbation','lbl.bonus':'Tâche bonus','lbl.bonus_locked':'Terminer la tâche principale d\'abord','lbl.taken_by':'Tâche prise par {name}','lbl.points':'points',
@@ -1414,6 +1432,8 @@ const C4K_I18N = {
 			'status.assigned':'Määritetty','status.in_progress':'Käynnissä','status.awaiting_approval':'Odottaa hyväksyntää','status.approved':'Hyväksytty','status.rejected':'Hylätty','status.unassigned':'Ei määritetty','status.taken':'Varattu',
 			'shop.title':'Kauppa','shop.open':'Avaa kauppa','shop.item':'Tuote','shop.price':'Hinta','shop.icon':'Kuvake','shop.image':'Kuva','shop.upload':'Lataa kuva','shop.add_item':'Lisää tuote','shop.history':'Ostohistoria','shop.child':'Lapsi','shop.when':'Aika','shop.date':'Päiväys','shop.time':'Aika','shop.active':'Aktiivinen','shop.buy':'Osta','shop.bought':'Ostettu','shop.clear_history':'Tyhjennä historia','confirm.clear_history':'Tyhjennä koko ostohistoria?',
 			'shop.advanced':'Edistyneet toiminnot','shop.entity':'Entiteetti','shop.operation':'Toiminto','shop.add_action':'Lisää toiminto','shop.add_delay':'Lisää viive','shop.steps':'Vaiheet','shop.seconds':'Sekuntia','shop.minutes':'Minuuttia','shop.hours':'Tuntia','shop.delay':'Viive',
+			'ui.confirm_done': 'Pyydä lasta vahvistamaan, kun tehtävä on valmis',
+			'complete.question': 'Oletko tehnyt tämän tehtävän?', 'complete.yes': 'Kyllä, valmis', 'complete.no': 'En vielä',
 			'task.reorder': 'Muuta järjestystä vetämällä',
 			'sort.configure':'Lajittelu','sort.title':'Valitse järjestys','sort.categories_order':'Kategorioiden järjestys','sort.none':'Ei kategoriaa','sort.save':'Tallenna','sort.reset':'Palauta',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Lasta ei löytynyt. Tarkista nimi kortin asetuksista.','msg.no_tasks':'Ei tehtäviä juuri nyt.', 'btn.done':'Valmis','btn.start_task':'Aloita tehtävä','btn.complete_task':'Tehtävä valmis','btn.task_done':'Tehtävä valmis','btn.complete_bonus':'Suorita bonus','lbl.awaiting':'Odottaa hyväksyntää','lbl.bonus':'Bonustehtävä','lbl.bonus_locked':'Suorita päätehtävä ensin','lbl.taken_by':'Tehtävän otti {name}','lbl.points':'pistettä',
@@ -1519,6 +1539,8 @@ const C4K_I18N = {
 			'status.assigned':'Assegnata','status.in_progress':'In corso','status.awaiting_approval':'In attesa di approvazione','status.approved':'Approvata','status.rejected':'Rifiutata','status.unassigned':'Non assegnata','status.taken':'Presa',
 			'shop.title':'Negozio','shop.open':'Apri negozio','shop.item':'Articolo','shop.price':'Prezzo','shop.icon':'Icona','shop.image':'Immagine','shop.upload':'Carica immagine','shop.add_item':'Aggiungi articolo','shop.history':'Storico acquisti','shop.child':'Bambino','shop.when':'Data e ora','shop.date':'Data','shop.time':'Ora','shop.active':'Attivo','shop.buy':'Compra','shop.bought':'Comprato','shop.clear_history':'Cancella storico','confirm.clear_history':'Cancellare tutto lo storico acquisti?',
 			'shop.advanced':'Azioni avanzate','shop.entity':'Entità','shop.operation':'Operazione','shop.add_action':'Aggiungi azione','shop.add_delay':'Aggiungi ritardo','shop.steps':'Passi','shop.seconds':'Secondi','shop.minutes':'Minuti','shop.hours':'Ore','shop.delay':'Ritardo',
+			'ui.confirm_done': 'Chiedi al bambino di confermare alla fine',
+			'complete.question': 'Hai finito questa attività?', 'complete.yes': 'Sì, finita', 'complete.no': 'Non ancora',
 			'task.reorder': 'Trascina per cambiare l’ordine',
 			'sort.configure':'Ordinamento','sort.title':'Scegli ordine','sort.categories_order':'Ordine categorie','sort.none':'Nessuna categoria','sort.save':'Salva','sort.reset':'Reimposta',
 			'card.child_title_fallback':'Chores4Kids – {name}','msg.child_not_found':'Bambino non trovato. Controlla il nome nella configurazione della scheda.','msg.no_tasks':'Nessuna attività al momento.', 'btn.done':'Fatto','btn.start_task':'Avvia attività','btn.complete_task':'Attività completata','btn.task_done':'Attività completata','btn.complete_bonus':'Completa bonus','lbl.awaiting':'In attesa di approvazione','lbl.bonus':'Attività bonus','lbl.bonus_locked':'Completa prima l\'attività principale','lbl.taken_by':'Attività presa da {name}','lbl.points':'punti',
@@ -1668,7 +1690,7 @@ class Chores4KidsDevCard extends LitElement {
 			_name: { state: true }, _taskTitle: { state: true }, _taskPoints: { state: true }, _taskDesc: { state: true }, _taskIcon: { state: true }, _iconModalOpen: { state: true },
 			_taskCategories: { state: true }, _openCategoriesMenu: { state: true }, _newCategoryName: { state: true }, _newCategoryColor: { state: true },
 			_taskBonusEnabled: { state: true }, _taskBonusTitle: { state: true }, _taskBonusPoints: { state: true },
-			_repeatEnabled: { state: true }, _weeklyEnabled: { state: true }, _monthlyEnabled: { state: true }, _repeatAssign: { state: true }, _persistUntilDone: { state: true }, _markOverdue: { state: true }, _taskDueTime: {state:true}, _penaltyEnabled: {state:true}, _penaltyAmount: {state:true}, _penaltyTime: {state:true}, _multiplePerDay: { state: true }, _quickComplete: { state: true }, _skipApproval: { state: true }, _fastestWins: { state: true }, _editingTask: { state: true }, _tasksModalOpen: { state: true },
+			_repeatEnabled: { state: true }, _weeklyEnabled: { state: true }, _monthlyEnabled: { state: true }, _repeatAssign: { state: true }, _persistUntilDone: { state: true }, _markOverdue: { state: true }, _taskDueTime: {state:true}, _penaltyEnabled: {state:true}, _penaltyAmount: {state:true}, _penaltyTime: {state:true}, _multiplePerDay: { state: true }, _quickComplete: { state: true }, _skipApproval: { state: true }, _confirmDone: { state: true }, _fastestWins: { state: true }, _editingTask: { state: true }, _tasksModalOpen: { state: true },
 			_customIconModalOpen: { state: true }, _customIconSearch: { state: true }, _customIconPreview: { state: true }, _customIconLabel: { state: true },
 			_shopModalOpen: { state: true }, _shopTitle: { state: true }, _shopRequiresDelivery: { state: true }, _shopAudienceDrafts: {state:true}, _shopPrice: { state: true }, _shopImage: { state: true }, _editItem: { state: true }, _advItem: { state: true },
 			// UI for nicer multi-assign dropdown
@@ -1682,6 +1704,8 @@ class Chores4KidsDevCard extends LitElement {
 			_sortModalOpen: { state: true }, _catOrderDraft: { state: true },
 			// Task description view
 			_viewingTaskDesc: { state: true },
+			// Chore waiting for the child to confirm it is done
+			_confirmingDone: { state: true },
 			_taskTimeBonusEnabled: { state: true },
 			_taskTimeBonusBefore: { state: true },
 			_taskTimeBonusPoints: { state: true }
@@ -1798,6 +1822,11 @@ class Chores4KidsDevCard extends LitElement {
 		.day.on{ background: color-mix(in srgb, var(--primary-color) 18%, transparent); color: var(--primary-color); border-color: transparent; }
 		.overlay{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.35);z-index:10000}
 		.overlay.open{display:grid}
+		.confirm-done{ width:min(92vw, 420px); padding:24px; box-sizing:border-box; text-align:center; }
+		.confirm-done h3{ margin:0 0 8px; overflow-wrap:anywhere; }
+		.confirm-done p{ margin:0 0 20px; }
+		.confirm-done-actions{ display:flex; gap:12px; }
+		.confirm-done-actions button{ flex:1 1 0; min-height:48px; }
 		.modal{min-width:260px;max-width:900px;border-radius:10px;border:1px solid var(--divider-color);background:var(--card-background-color);color:var(--primary-text-color);padding:12px; max-height: 90vh; overflow:auto}
 		/* Child shop modal sizing with responsive side padding gutters */
 		.shop-child-modal{ width:100%; max-width:600px; }
@@ -2065,6 +2094,7 @@ class Chores4KidsDevCard extends LitElement {
 		this._multiplePerDay = false;
 		this._quickComplete = false;
 		this._skipApproval = false;
+		this._confirmDone = false;
 		this._fastestWins = false;
 		// Zimgar--
 		this._taskTimeBonusEnabled = false;
@@ -2711,6 +2741,11 @@ class Chores4KidsDevCard extends LitElement {
 		const cur = this._getBonusVisualState(t);
 		if (cur === 'assigned') return this._setBonusVisualState(t.id, 'in_progress');
 		if (cur !== 'in_progress') return;
+		if (t.confirm_done) return this._askIfDone(t, true);
+		return this._completeBonus(t);
+	}
+
+	async _completeBonus(t){
 		if (this._isTaskBusy(t.id)) return;
 		this._setTaskBusy(t.id, true);
 		try{
@@ -3070,6 +3105,10 @@ class Chores4KidsDevCard extends LitElement {
 								<label style="display:flex; align-items:center; justify-content:flex-start; gap:8px; margin:0; font-size:.95rem; width:fit-content; text-align:left;">
 									<input style="margin:0;" type="checkbox" .checked=${!!this._skipApproval} @change=${e=>{ this._skipApproval = !!e.target.checked; }} />
 									<span style="white-space:nowrap;">${this._t('ui.skip_approval')}</span>
+								</label>
+								<label style="display:flex; align-items:center; justify-content:flex-start; gap:8px; margin:0; font-size:.95rem; width:fit-content; text-align:left;">
+									<input style="margin:0;" type="checkbox" .checked=${!!this._confirmDone} @change=${e=>{ this._confirmDone = !!e.target.checked; }} />
+									<span>${this._t('ui.confirm_done')}</span>
 								</label>
 								<label style="display:flex; align-items:center; justify-content:flex-start; gap:8px; margin:0; font-size:.95rem; width:fit-content; text-align:left;">
 									<input style="margin:0;" type="checkbox" .checked=${!!this._fastestWins} @change=${e=>{ this._fastestWins = !!e.target.checked; }} />
@@ -4286,6 +4325,7 @@ class Chores4KidsDevCard extends LitElement {
 				</div>
 			</ha-card>
 			${this._renderDescriptionModal()}
+			${this._renderConfirmDone(tasks, myChildId)}
 		`;
 	}
 
@@ -4381,6 +4421,7 @@ class Chores4KidsDevCard extends LitElement {
 			multiple_per_day: !!this._multiplePerDay,
 			quick_complete: _quick,
 			skip_approval: _skip,
+			confirm_done: !!this._confirmDone,
 			fastest_wins: _fastest,
 			bonus_title: _bonusTitle,
 			bonus_points: Number.isFinite(_bonusPoints) ? _bonusPoints : 0,
@@ -4437,7 +4478,7 @@ class Chores4KidsDevCard extends LitElement {
 		this._persistUntilDone=false;
 		this._multiplePerDay = false;
 		this._quickComplete = false;
-		this._skipApproval=false;
+		this._skipApproval=false; this._confirmDone=false;
 		this._fastestWins=false;
 		this._touchedTitle=false; this._touchedPoints=false;
 	}
@@ -4533,6 +4574,7 @@ class Chores4KidsDevCard extends LitElement {
 							multiple_per_day: !!task.multiple_per_day,
 							quick_complete: !!task.quick_complete,
 							skip_approval: !!task.skip_approval,
+							confirm_done: !!task.confirm_done,
 							persist_until_completed: !!task.persist_until_completed,
 							categories: Array.isArray(task.categories) ? task.categories : [],
 							monthly_day: mode==='monthly' ? (task.monthly_day || 1) : undefined,
@@ -4663,7 +4705,7 @@ class Chores4KidsDevCard extends LitElement {
 			}
 		}catch{}
 	}
-	_editTask(t){ this._editingTask=t; this._taskDueTime=t.due_time || ''; this._taskTitle=t.title; this._taskPoints=String(t.points); this._penaltyEnabled=Number(t.penalty_points)>0; this._penaltyAmount=t.penalty_points||1; this._penaltyTime=t.penalty_time||''; this._taskDesc=t.description||''; this._taskIcon=t.icon||''; this._taskDue = (()=>{ const d=this._parseDueToDate(t?.due); return d? this._formatDateISO(d) : ''; })(); this._taskEarlyBonusDays = (t?.early_bonus_days!=null && Number(t.early_bonus_days)>0)? String(t.early_bonus_days) : ''; this._taskEarlyBonusPoints = (t?.early_bonus_points!=null && Number(t.early_bonus_points)>0)? String(t.early_bonus_points) : ''; this._taskEarlyBonusEnabled = (()=>{ const v=t?.early_bonus_enabled; if (v===true) return true; if (v===false) return false; return (Number(t?.early_bonus_days||0)>0 && Number(t?.early_bonus_points||0)>0); })(); this._taskBonusTitle = String(t?.bonus_title||''); this._taskBonusPoints = (t?.bonus_points!=null && Number(t.bonus_points)>0)? String(t.bonus_points) : ''; this._taskBonusEnabled = !!(String(t?.bonus_title||'').trim() || Number(t?.bonus_points||0)>0); const mode = String(t?.schedule_mode||'').toLowerCase(); this._weeklyEnabled = (mode==='weekly'); this._monthlyEnabled = (mode==='monthly'); this._weeklyDay = this._weeklyEnabled ? (t.repeat_days?.[0] ?? 0) : 0; this._monthlyDay = t.monthly_day || 1; const map=["mon","tue","wed","thu","fri","sat","sun"]; const fromAttr=Array.isArray(t.repeat_days)? t.repeat_days.map(d=> typeof d==='number'? map[d] : String(d).slice(0,3)) : []; this._repeatDays=new Set(fromAttr); const kids = Array.isArray(t.repeat_child_ids)? t.repeat_child_ids : (t.repeat_child_id? [t.repeat_child_id]:[]); this._repeatAssign=new Set(kids); this._repeatEnabled = (!this._weeklyEnabled && !this._monthlyEnabled) && !!(fromAttr.length || kids.length || mode==='repeat'); this._persistUntilDone = !!t.persist_until_completed; this._markOverdue = t.mark_overdue !== false; this._multiplePerDay = !!t.multiple_per_day; this._quickComplete = !!t.quick_complete; this._skipApproval = !!t.skip_approval; this._fastestWins = !!t.fastest_wins; const cats = Array.isArray(t.categories)? t.categories : []; this._taskCategories = new Set(cats); if (this._weeklyEnabled || this._monthlyEnabled){ this._persistUntilDone = false; this._markOverdue = true; } this._taskTimeBonusEnabled = !!(t?.time_bonus_enabled || (String(t?.time_bonus_before||'').trim() && Number(t?.time_bonus_points||0) > 0)); this._taskTimeBonusBefore = String(t?.time_bonus_before || ''); this._taskTimeBonusPoints = (t?.time_bonus_points != null && Number(t.time_bonus_points) > 0) ? String(t.time_bonus_points) : '';}
+	_editTask(t){ this._editingTask=t; this._taskDueTime=t.due_time || ''; this._taskTitle=t.title; this._taskPoints=String(t.points); this._penaltyEnabled=Number(t.penalty_points)>0; this._penaltyAmount=t.penalty_points||1; this._penaltyTime=t.penalty_time||''; this._taskDesc=t.description||''; this._taskIcon=t.icon||''; this._taskDue = (()=>{ const d=this._parseDueToDate(t?.due); return d? this._formatDateISO(d) : ''; })(); this._taskEarlyBonusDays = (t?.early_bonus_days!=null && Number(t.early_bonus_days)>0)? String(t.early_bonus_days) : ''; this._taskEarlyBonusPoints = (t?.early_bonus_points!=null && Number(t.early_bonus_points)>0)? String(t.early_bonus_points) : ''; this._taskEarlyBonusEnabled = (()=>{ const v=t?.early_bonus_enabled; if (v===true) return true; if (v===false) return false; return (Number(t?.early_bonus_days||0)>0 && Number(t?.early_bonus_points||0)>0); })(); this._taskBonusTitle = String(t?.bonus_title||''); this._taskBonusPoints = (t?.bonus_points!=null && Number(t.bonus_points)>0)? String(t.bonus_points) : ''; this._taskBonusEnabled = !!(String(t?.bonus_title||'').trim() || Number(t?.bonus_points||0)>0); const mode = String(t?.schedule_mode||'').toLowerCase(); this._weeklyEnabled = (mode==='weekly'); this._monthlyEnabled = (mode==='monthly'); this._weeklyDay = this._weeklyEnabled ? (t.repeat_days?.[0] ?? 0) : 0; this._monthlyDay = t.monthly_day || 1; const map=["mon","tue","wed","thu","fri","sat","sun"]; const fromAttr=Array.isArray(t.repeat_days)? t.repeat_days.map(d=> typeof d==='number'? map[d] : String(d).slice(0,3)) : []; this._repeatDays=new Set(fromAttr); const kids = Array.isArray(t.repeat_child_ids)? t.repeat_child_ids : (t.repeat_child_id? [t.repeat_child_id]:[]); this._repeatAssign=new Set(kids); this._repeatEnabled = (!this._weeklyEnabled && !this._monthlyEnabled) && !!(fromAttr.length || kids.length || mode==='repeat'); this._persistUntilDone = !!t.persist_until_completed; this._markOverdue = t.mark_overdue !== false; this._multiplePerDay = !!t.multiple_per_day; this._quickComplete = !!t.quick_complete; this._skipApproval = !!t.skip_approval; this._confirmDone=!!t.confirm_done; this._fastestWins = !!t.fastest_wins; const cats = Array.isArray(t.categories)? t.categories : []; this._taskCategories = new Set(cats); if (this._weeklyEnabled || this._monthlyEnabled){ this._persistUntilDone = false; this._markOverdue = true; } this._taskTimeBonusEnabled = !!(t?.time_bonus_enabled || (String(t?.time_bonus_before||'').trim() && Number(t?.time_bonus_points||0) > 0)); this._taskTimeBonusBefore = String(t?.time_bonus_before || ''); this._taskTimeBonusPoints = (t?.time_bonus_points != null && Number(t.time_bonus_points) > 0) ? String(t.time_bonus_points) : '';}
 	async _saveEditedTask(){
 		if(!this._editingTask) return;
 		// validate like create
@@ -4710,6 +4752,7 @@ class Chores4KidsDevCard extends LitElement {
 				multiple_per_day: !!this._multiplePerDay,
 				quick_complete: !!this._quickComplete,
 				skip_approval: !!this._skipApproval,
+				confirm_done: !!this._confirmDone,
 				fastest_wins: !!this._fastestWins,
 				categories: Array.from(this._taskCategories||[])
 			});
@@ -4773,7 +4816,7 @@ class Chores4KidsDevCard extends LitElement {
 			this._markOverdue=true;
 			this._multiplePerDay = false;
 			this._quickComplete = false;
-			this._skipApproval=false;
+			this._skipApproval=false; this._confirmDone=false;
 			this._touchedTitle=false; this._touchedPoints=false;
 		}
 	}
@@ -4808,10 +4851,48 @@ class Chores4KidsDevCard extends LitElement {
 	_opsForDomain(dom){ switch(dom){ case 'switch': case 'light': case 'fan': case 'input_boolean': return ['turn_on','turn_off','toggle']; case 'media_player': return ['turn_on','turn_off','media_play','media_pause','toggle']; case 'lock': return ['lock','unlock']; default: return ['turn_on','turn_off']; } }
 	async _saveAdvanced(){ if(!this._pointsEnabled()) return; if(!this._advItem) return; const actions=(this._advSteps||[]).map(st=> st.type==='delay'? { type:'delay', seconds: Number(st.seconds||0) } : { type:'entity_service', entity_id: st.entity_id, op: st.op||'turn_on' }); await this.hass.callService('chores4kids','update_shop_item',{ item_id: this._advItem.id, actions }); this._advItem=null; this._advSteps=[]; this.requestUpdate(); }
 	async _completeNow(task){
-		return this._changeChildTaskStatus(task, 'awaiting_approval');
+		return this._finishTask(task);
 	}
 	async _advance(task){
-		return this._changeChildTaskStatus(task, task?.status === 'assigned' ? 'in_progress' : 'awaiting_approval');
+		if (task?.status === 'assigned') return this._changeChildTaskStatus(task, 'in_progress');
+		return this._finishTask(task);
+	}
+	async _finishTask(task){
+		if (task?.confirm_done) return this._askIfDone(task);
+		return this._changeChildTaskStatus(task, 'awaiting_approval');
+	}
+	async _askIfDone(task, bonus=false){
+		if (!task?.id || this._isTaskBusy(task.id)) return;
+		this._confirmingDone = { task, bonus, openedAt: Date.now() };
+		await this.updateComplete;
+		this.renderRoot?.querySelector('.confirm-done .btn-ghost')?.focus();
+	}
+	_answerIfDone(done){
+		const asked = this._confirmingDone;
+		// Ignore the second half of a double tap on the chore's own button.
+		if (!asked || Date.now() - asked.openedAt < 500) return;
+		this._confirmingDone = null;
+		if (!done) return;
+		return asked.bonus ? this._completeBonus(asked.task) : this._changeChildTaskStatus(asked.task, 'awaiting_approval');
+	}
+	_renderConfirmDone(tasks, childId){
+		const asked = this._confirmingDone;
+		const task = asked && tasks.find(t=> t.id === asked.task.id);
+		// The chore may have been finished, claimed or removed on another device.
+		if (!task || (asked.bonus ? task.bonus_completed_ts : !['assigned','in_progress'].includes(task.status))) return '';
+		const claimedBy = task.fastest_wins && task.fastest_wins_claimed_by_child_id;
+		if (claimedBy && claimedBy !== childId) return '';
+		const title = asked.bonus ? (String(task.bonus_title||'').trim() || this._t('lbl.bonus')) : task.title;
+		return html`<div class="overlay open" @click=${()=>this._answerIfDone(false)} @keydown=${(e)=>{ if (e.key === 'Escape'){ e.stopPropagation(); this._answerIfDone(false); } }}>
+			<div class="modal confirm-done" role="alertdialog" aria-modal="true" aria-labelledby="confirm-done-title" aria-describedby="confirm-done-question" @click=${(e)=>e.stopPropagation()}>
+				<h3 id="confirm-done-title">${title}</h3>
+				<p id="confirm-done-question">${this._t('complete.question')}</p>
+				<div class="confirm-done-actions">
+					<button class="btn-ghost" @click=${()=>this._answerIfDone(false)}>${this._t('complete.no')}</button>
+					<button class="btn-primary task-done" @click=${()=>this._answerIfDone(true)}>${this._t('complete.yes')}</button>
+				</div>
+			</div>
+		</div>`;
 	}
 	async _changeChildTaskStatus(task, status){
 		if (!task?.id || this._isTaskBusy(task.id)) return;

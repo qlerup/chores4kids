@@ -4,7 +4,7 @@
 
 In the parent card, create a task with a title and point value. Give it a description if the child needs instructions. Choose a category and icon to help them find it. Assign the task to a child. Its reusable template stays in the parent list.
 
-The child selects **Start task** and then **Complete task**. The parent sees the completion time in **Awaiting approval**. Approving credits the child’s balance. Enable **One-tap completion** to combine the child’s two actions. Enable **Skip parent approval** to award points as soon as the child finishes.
+The child selects **Start task** and then **Complete task**. The parent sees the completion time in **Awaiting approval**. Approving credits the child’s balance. Enable **One-tap completion** to combine the child’s two actions. Enable **Skip parent approval** to award points as soon as the child finishes. Enable **Ask the child to confirm when done** to show a question before the chore is completed, so an accidental tap doesn’t count. This is most useful for chores that skip parent approval.
 
 [![Water the plants awaiting approval on Emma’s dashboard](../../images/awaiting-approval.png)](../../images/complete-a-task.gif)
 

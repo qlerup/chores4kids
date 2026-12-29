@@ -65,6 +65,9 @@ add_task:
     skip_approval:
       required: false
       description: "If true, task is auto-approved when completed (skip parent approval)"
+    confirm_done:
+      required: false
+      description: "If true, the card asks the child to confirm before completing the task"
     child_id:
       required: false
     repeat_days:
@@ -201,6 +204,9 @@ update_task:
     skip_approval:
       required: false
       description: "If true, task is auto-approved when completed (skip parent approval)"
+    confirm_done:
+      required: false
+      description: "If true, the card asks the child to confirm before completing the task"
     categories:
       required: false
       description: "List of category ids to set on the task"

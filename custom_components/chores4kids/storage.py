@@ -79,6 +79,8 @@ class Task:
     quick_complete: bool = False
     # If true, task is automatically approved when completed (skip parent approval)
     skip_approval: bool = False
+    # If true, the card asks the child to confirm before completing the task
+    confirm_done: bool = False
     # Categories (ids)
     categories: list[str] = field(default_factory=list)
     # Flag indicating task was carried over from previous day (for visual indication)
@@ -619,6 +621,7 @@ class KidsChoresStore:
         persist_until_completed: Optional[bool] = None,
         quick_complete: Optional[bool] = None,
         skip_approval: Optional[bool] = None,
+        confirm_done: Optional[bool] = None,
         categories: Optional[list[str]] = None,
         time_bonus_enabled: Optional[bool] = None,
         time_bonus_before: Optional[str] = None,
@@ -734,6 +737,8 @@ class KidsChoresStore:
             t.quick_complete = bool(quick_complete)
         if skip_approval is not None:
             t.skip_approval = bool(skip_approval)
+        if confirm_done is not None:
+            t.confirm_done = bool(confirm_done)
         # optional assignment at creation
         if assigned_to:
             # validate child
@@ -941,6 +946,7 @@ class KidsChoresStore:
                 multiple_per_day=bool(getattr(template, "multiple_per_day", False)),
                 quick_complete=bool(getattr(template, "quick_complete", False)),
                 skip_approval=bool(getattr(template, "skip_approval", False)),
+                confirm_done=bool(getattr(template, "confirm_done", False)),
                 categories=list(getattr(template, "categories", []) or []),
                 mark_overdue=bool(getattr(template, "mark_overdue", True)),
                 fastest_wins=bool(getattr(template, "fastest_wins", False)),
@@ -991,6 +997,7 @@ class KidsChoresStore:
                 multiple_per_day=getattr(t, "multiple_per_day", False),
                 quick_complete=getattr(t, "quick_complete", False),
                 skip_approval=getattr(t, "skip_approval", False),
+                confirm_done=getattr(t, "confirm_done", False),
                 categories=list(getattr(t, "categories", []) or []),
                 time_bonus_enabled=getattr(t, "time_bonus_enabled", False),
                 time_bonus_before=getattr(t, "time_bonus_before", ""),
@@ -1416,6 +1423,7 @@ class KidsChoresStore:
                             multiple_per_day=bool(getattr(template, "multiple_per_day", False)),
                             quick_complete=bool(getattr(template, "quick_complete", False)),
                             skip_approval=bool(getattr(template, "skip_approval", False)),
+                            confirm_done=bool(getattr(template, "confirm_done", False)),
                             categories=list(getattr(template, "categories", []) or []),
                             mark_overdue=bool(getattr(template, "mark_overdue", True)),
                         )
@@ -1556,6 +1564,7 @@ class KidsChoresStore:
         persist_until_completed: Optional[bool] = None,
         quick_complete: Optional[bool] = None,
         skip_approval: Optional[bool] = None,
+        confirm_done: Optional[bool] = None,
         categories: Optional[list[str]] = None,
         fastest_wins: Optional[bool] = None,
         mark_overdue: Optional[bool] = None,
@@ -1648,6 +1657,8 @@ class KidsChoresStore:
             t.quick_complete = bool(quick_complete)
         if skip_approval is not None:
             t.skip_approval = bool(skip_approval)
+        if confirm_done is not None:
+            t.confirm_done = bool(confirm_done)
         if categories is not None:
             # set categories to validated list
             new_ids: list[str] = []
@@ -1708,6 +1719,7 @@ class KidsChoresStore:
                     inst.multiple_per_day = bool(getattr(t, "multiple_per_day", False))
                     inst.quick_complete = bool(getattr(t, "quick_complete", False))
                     inst.skip_approval = bool(getattr(t, "skip_approval", False))
+                    inst.confirm_done = bool(getattr(t, "confirm_done", False))
                     inst.mark_overdue = bool(getattr(t, "mark_overdue", True))
                     inst.fastest_wins = bool(getattr(t, "fastest_wins", False))
             except Exception:
@@ -1824,6 +1836,7 @@ class KidsChoresStore:
                 "multiple_per_day": getattr(t, "multiple_per_day", False),
                 "quick_complete": getattr(t, "quick_complete", False),
                 "skip_approval": getattr(t, "skip_approval", False),
+                "confirm_done": getattr(t, "confirm_done", False),
                 "categories": list(getattr(t, "categories", []) or []),
                 "targets": [x for x in targets if x],
                 "due_time": t.due_time,
@@ -1969,6 +1982,7 @@ class KidsChoresStore:
                             multiple_per_day=tpl.get("multiple_per_day", False),
                             quick_complete=tpl.get("quick_complete", False),
                             skip_approval=tpl.get("skip_approval", False),
+                            confirm_done=tpl.get("confirm_done", False),
                             categories=list(tpl.get("categories") or []),
                             due_time=tpl["due_time"],
                             penalty_points=tpl["penalty_points"], penalty_time=tpl["penalty_time"],
@@ -2025,6 +2039,7 @@ class KidsChoresStore:
                         multiple_per_day=tpl.get("multiple_per_day", False),
                         quick_complete=tpl.get("quick_complete", False),
                         skip_approval=tpl.get("skip_approval", False),
+                        confirm_done=tpl.get("confirm_done", False),
                         categories=list(tpl.get("categories") or []),
                         due_time=tpl["due_time"],
                         penalty_points=tpl["penalty_points"], penalty_time=tpl["penalty_time"],
