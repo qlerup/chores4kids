@@ -61,6 +61,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'e.g. My home, Favourite star',
 		'icon.saved': 'Saved icons',
 		'icon.edit_hint': 'Editing icon',
+		'icon.duplicate': 'This icon is already saved. Choose another icon or edit the saved one.',
 		'icon.save_failed': 'Could not save the icon',
 		'alert.bonus_failed': 'Could not mark the bonus task as done: {error}',
 		'alert.approve_failed': 'Could not approve the task: {error}',
@@ -240,6 +241,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'bijv. Mijn huis, Favoriete ster',
 		'icon.saved': 'Opgeslagen iconen',
 		'icon.edit_hint': 'Icoon bewerken',
+		'icon.duplicate': 'Dit pictogram is al opgeslagen. Kies een ander of bewerk het opgeslagen pictogram.',
 		'icon.save_failed': 'Het icoon kon niet worden opgeslagen',
 		'alert.bonus_failed': 'De bonustaak kon niet als klaar worden gemarkeerd: {error}',
 		'alert.approve_failed': 'De taak kon niet worden goedgekeurd: {error}',
@@ -514,6 +516,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'ör. Evim, En sevdiğim yıldız',
 		'icon.saved': 'Kayıtlı simgeler',
 		'icon.edit_hint': 'Simge düzenleniyor',
+		'icon.duplicate': 'Bu simge zaten kayıtlı. Başka bir simge seçin veya kayıtlı simgeyi düzenleyin.',
 		'icon.save_failed': 'Simge kaydedilemedi',
 		'alert.bonus_failed': 'Bonus görev tamamlandı olarak işaretlenemedi: {error}',
 		'alert.approve_failed': 'Görev onaylanamadı: {error}',
@@ -787,6 +790,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'f.eks. Mit hjem, Min favoritstjerne',
 		'icon.saved': 'Gemte ikoner',
 		'icon.edit_hint': 'Redigerer ikon',
+		'icon.duplicate': 'Ikonet er allerede gemt. Vælg et andet, eller rediger det gemte ikon.',
 		'icon.save_failed': 'Ikonet kunne ikke gemmes',
 		'alert.bonus_failed': 'Kunne ikke markere bonus som færdig: {error}',
 		'alert.approve_failed': 'Kunne ikke godkende opgaven: {error}',
@@ -955,6 +959,7 @@ const C4K_I18N = {
 		'icon.name_ph': 't.ex. Mitt hem, Favoritstjärna',
 		'icon.saved': 'Sparade ikoner',
 		'icon.edit_hint': 'Redigerar ikon',
+		'icon.duplicate': 'Ikonen är redan sparad. Välj en annan eller redigera den sparade ikonen.',
 		'icon.save_failed': 'Ikonen kunde inte sparas',
 		'alert.bonus_failed': 'Bonusuppgiften kunde inte markeras som klar: {error}',
 		'alert.approve_failed': 'Uppgiften kunde inte godkännas: {error}',
@@ -1080,6 +1085,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'f.eks. Mitt hjem, Favorittstjerne',
 		'icon.saved': 'Lagrede ikoner',
 		'icon.edit_hint': 'Redigerer ikon',
+		'icon.duplicate': 'Ikonet er allerede lagret. Velg et annet eller rediger det lagrede ikonet.',
 		'icon.save_failed': 'Ikonet kunne ikke lagres',
 		'alert.bonus_failed': 'Kunne ikke markere bonusoppgaven som ferdig: {error}',
 		'alert.approve_failed': 'Kunne ikke godkjenne oppgaven: {error}',
@@ -1205,6 +1211,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'z. B. Mein Zuhause, Lieblingsstern',
 		'icon.saved': 'Gespeicherte Symbole',
 		'icon.edit_hint': 'Symbol bearbeiten',
+		'icon.duplicate': 'Dieses Symbol ist bereits gespeichert. Wähle ein anderes oder bearbeite das gespeicherte Symbol.',
 		'icon.save_failed': 'Das Symbol konnte nicht gespeichert werden',
 		'alert.bonus_failed': 'Die Bonusaufgabe konnte nicht als erledigt markiert werden: {error}',
 		'alert.approve_failed': 'Die Aufgabe konnte nicht bestätigt werden: {error}',
@@ -1330,6 +1337,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'p. ej. Mi casa, Estrella favorita',
 		'icon.saved': 'Iconos guardados',
 		'icon.edit_hint': 'Editando icono',
+		'icon.duplicate': 'Este icono ya está guardado. Elige otro o edita el que ya guardaste.',
 		'icon.save_failed': 'No se pudo guardar el icono',
 		'alert.bonus_failed': 'No se pudo marcar la tarea de bono como hecha: {error}',
 		'alert.approve_failed': 'No se pudo aprobar la tarea: {error}',
@@ -1455,6 +1463,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'ex. Ma maison, Étoile préférée',
 		'icon.saved': 'Icônes enregistrées',
 		'icon.edit_hint': 'Modification de l’icône',
+		'icon.duplicate': 'Cette icône est déjà enregistrée. Choisissez-en une autre ou modifiez celle qui est enregistrée.',
 		'icon.save_failed': 'Impossible d’enregistrer l’icône',
 		'alert.bonus_failed': 'Impossible de marquer la tâche bonus comme terminée : {error}',
 		'alert.approve_failed': 'Impossible d’approuver la tâche : {error}',
@@ -1580,6 +1589,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'esim. Koti, Lempitähti',
 		'icon.saved': 'Tallennetut kuvakkeet',
 		'icon.edit_hint': 'Muokataan kuvaketta',
+		'icon.duplicate': 'Kuvake on jo tallennettu. Valitse toinen tai muokkaa tallennettua kuvaketta.',
 		'icon.save_failed': 'Kuvaketta ei voitu tallentaa',
 		'alert.bonus_failed': 'Bonustehtävää ei voitu merkitä valmiiksi: {error}',
 		'alert.approve_failed': 'Tehtävää ei voitu hyväksyä: {error}',
@@ -1705,6 +1715,7 @@ const C4K_I18N = {
 		'icon.name_ph': 'es. Casa mia, Stella preferita',
 		'icon.saved': 'Icone salvate',
 		'icon.edit_hint': 'Modifica icona',
+		'icon.duplicate': 'Questa icona è già salvata. Scegline un’altra o modifica quella salvata.',
 		'icon.save_failed': 'Impossibile salvare l’icona',
 		'alert.bonus_failed': 'Impossibile segnare l’attività bonus come completata: {error}',
 		'alert.approve_failed': 'Impossibile approvare l’attività: {error}',
@@ -3932,7 +3943,10 @@ class Chores4KidsDevCard extends LitElement {
 					const customIcons = (this._customIcons||[]).map(c=> ({id:c.id, label:c.label}));
 					const uploaded = this._uploadedIcons();
 					const allIcons = [...uploaded, ...customIcons, ...C4K_ICON_SET];
-					const recent=filter((this._iconRecents||[]).map(id=> {const found = allIcons.find(x=>x.id===id); return {id, label: found?.label || id};})).slice(0,12); 
+					// Another dashboard may have removed an uploaded image from the library.
+					const recent = filter((this._iconRecents || [])
+						.filter(id => !id.startsWith('/') || uploaded.some(i => i.id === id))
+						.map(id => allIcons.find(i => i.id === id) || {id, label: id})).slice(0,12);
 					const base=filter(C4K_ICON_SET);
 					const custom=filter(customIcons);
 					const tile=(i)=> html`<button class="btn-ghost" style="display:flex;align-items:center;gap:8px;border:1px solid var(--divider-color);border-radius:8px;padding:8px;" @click=${()=> this._pickIcon(i.id)}>${c4kTaskIcon(i.id)}<small>${i.label||i.id}</small></button>`;
@@ -4016,7 +4030,8 @@ class Chores4KidsDevCard extends LitElement {
 							<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(85px,1fr)); gap:8px;">
 								${toShow.map(icon=> html`
 									<button 
-										class="btn-ghost ${this._customIconPreview===icon?'btn-primary':''}" 
+										class=${this._customIconPreview===icon?'btn-primary':'btn-ghost'}
+										aria-pressed=${this._customIconPreview===icon?'true':'false'}
 										style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--divider-color);border-radius:10px;padding:12px 6px;min-height:90px;transition:all 0.2s ease;${this._customIconPreview===icon?'transform:scale(1.05);box-shadow:0 4px 12px rgba(var(--rgb-primary-color),0.3);border-color:var(--primary-color);':''}" 
 										@click=${()=> this._previewCustomIcon(icon)}
 										title="${icon}"
@@ -4637,7 +4652,11 @@ class Chores4KidsDevCard extends LitElement {
 				}
 			}
 		}else{
-			const icons = (this._customIcons||[]).filter(c=> c.id !== icon || c.id === editing);
+			const icons = [...(this._customIcons || [])];
+			if (icon !== editing && icons.some(c => c.id === icon)){
+				alert(this._t('icon.duplicate'));
+				return;
+			}
 			const at = icons.findIndex(c=> c.id === editing);
 			icons.splice(at < 0 ? icons.length : at, at < 0 ? 0 : 1, { id: icon, label });
 			this._storeCustomIcons(icons);
@@ -4663,6 +4682,8 @@ class Chores4KidsDevCard extends LitElement {
 		}else{
 			this._storeCustomIcons((this._customIcons||[]).filter(c=> c.id !== id));
 		}
+		this._iconRecents = (this._iconRecents || []).filter(recent => recent !== id);
+		try{ localStorage.setItem('c4k_icn_recent', JSON.stringify(this._iconRecents)); }catch{}
 		if (this._customIconEditing === id || this._customIconPreview === id){
 			this._customIconEditing = this._customIconPreview = this._customIconLabel = '';
 		}

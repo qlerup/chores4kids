@@ -8,7 +8,7 @@ import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
@@ -223,6 +223,7 @@ with sync_playwright() as p:
           if(s==='rename_task_icon') icons[data.icon_id]=data.label;
           if(s==='delete_task_icon') delete icons[data.icon_id];
           setLang(language); return wantsResponse?{response:{icon_id:id}}:undefined; }}; };
+      c.style.setProperty('--primary-color','#0878ae');
       document.body.replaceChildren(c); setLang('en-NZ'); window.c=c;
     }''')
     modal=page.locator('chores4kids-card .overlay.open .modal')
@@ -242,8 +243,20 @@ with sync_playwright() as p:
     # Rename it and choose another picture. The task form follows and the page stays open.
     page.evaluate('c._openCustomIconModal()'); modal.get_by_role('button',name='Edit: Dinner').click(); name.fill('Scraps')
     modal.get_by_label('Search icon').fill('mdi:egg'); modal.get_by_title('mdi:egg',exact=True).click()
+    selected=modal.get_by_title('mdi:egg',exact=True)
+    assert selected.get_attribute('aria-pressed')=='true'
+    expect(selected).to_have_css("background-color", "rgb(8, 120, 174)")
     assert name.input_value()=='Scraps'; save.click(); modal.get_by_role('button',name='Edit: Scraps').wait_for()
     assert saved()==[{'id':'mdi:egg','label':'Scraps'}] and page.evaluate('c._taskIcon')=='mdi:egg' and icon_calls()==[]
+    # Swapping to an already saved picture must preserve both labels.
+    page.evaluate("c._storeCustomIcons([...c._customIcons,{id:'mdi:cat',label:'Cat'}])")
+    original=saved()
+    modal.get_by_role('button',name='Edit: Scraps').click()
+    modal.get_by_label('Search icon').fill('mdi:cat'); modal.get_by_title('mdi:cat',exact=True).click()
+    save.click()
+    assert saved()==original and page.evaluate('dialogs.splice(0)[0]').startswith('This icon is already saved')
+    assert name.input_value()=='Scraps' and page.evaluate('c._taskIcon')=='mdi:egg'
+    modal.get_by_role('button',name='Delete: Cat').click()
     # Upload, name and use an image.
     svg=b'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>'
     upload=lambda:modal.locator('input[type=file]').set_input_files({'name':'scan 001.svg','mimeType':'image/svg+xml','buffer':svg})
@@ -261,6 +274,11 @@ with sync_playwright() as p:
     modal.get_by_role('button',name='Delete: Hens').click(); modal.get_by_role('button',name='Edit: Hens').wait_for(state='detached')
     assert page.evaluate('dialogs.splice(0)')==['Delete “Hens”?'] and icon_calls()[-1]==['delete_task_icon',image,None]
     modal.get_by_role('button',name='Delete: Scraps').click(); page.wait_for_timeout(50); assert saved()==[]
+    assert image not in page.evaluate("JSON.parse(localStorage.getItem('c4k_icn_recent'))")
+    # Stale history on another device must also hide removed uploads.
+    page.evaluate("()=>{c._closeCustomIconModal(); c._iconRecents=[c._taskIcon]; c._iconModalOpen=true;}")
+    modal.get_by_role('button',name='Custom').wait_for()
+    assert modal.locator('img[src="'+image+'"]').count()==0 and image not in modal.inner_text()
     print('PASS: custom icons can be uploaded and edited, in the card language')
     # Editing a repeating chore assigns today's copy only to children who have none.
     assigned=page.evaluate('''async() => {

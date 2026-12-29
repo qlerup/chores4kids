@@ -28,11 +28,23 @@ The integration saves a 128 × 128 PNG in Home Assistant and shares the library 
 
 ## Add and edit custom icons from the task form
 
-In the parent card's task form, open **Choose icon → Custom**. Search the built-in icons, or use **Upload image** to add your own picture. Give it a name and select **Save** to use it for the task.
+Open **Choose icon → Custom** in the parent card while creating or editing a task.
 
-Icons you have saved or uploaded are listed underneath. Use **Edit** to rename one, or to pick a different picture for a saved built-in icon. Use **Delete** to remove one from the picker. Tasks that already use an icon keep it.
+1. Search for a built-in icon using an English name such as *dog*, or select **Upload image** to add an SVG, PNG, JPEG or WebP to the shared library.
+2. Select the picture and give it a name your family will recognize, such as *Feed the dog*. **Save** selects the icon in the task form.
+3. Save the task to show the icon on the child’s dashboard.
 
-Uploaded images and their names are shared by all dashboards. Saved built-in icons are kept in the browser where you saved them. The page follows the [card language](../internationalization.md).
+![Naming a dog icon in the task form](../../images/custom-icon-name.png)
+
+To change a saved icon, select the pencil beside its name. For a built-in icon you can also choose another picture. If the picture is already saved under another name, both entries stay unchanged. Choose a different picture or edit the existing entry.
+
+[![Changing Feed the dog to Walk the dog with a new picture](../../images/custom-icon-edit.png)](../../images/custom-icon-edit.gif)
+
+[Watch the walkthrough](../../images/custom-icon-edit.gif) | [See the saved icon list](../../images/custom-icon-saved.png)
+
+**Delete** removes the saved entry. Uploaded images disappear from the picker and recent icons, but Home Assistant keeps the file so existing tasks can still display it. Built-in pictures remain available in the full icon catalog.
+
+Uploaded images and their names are shared across dashboards. Saved built-in icons are local to the browser. The picker follows the [card language](../internationalization.md).
 
 ## Use an installed icon pack
 

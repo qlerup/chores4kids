@@ -96,6 +96,14 @@ Choose a task below, or use **Find a feature or page** in the navigation. Each a
 
     [Play walkthrough](../../images/family-task-settings.gif) | [Full-size GIF](../../images/family-task-settings.gif)
 
+-   **[Add and edit custom icons](appearance.md#add-and-edit-custom-icons-from-the-task-form)**
+
+    Name, change or remove an icon from the parent task form.
+
+    [![Editing a saved dog icon](../../images/custom-icon-edit.png)](../../images/custom-icon-edit.gif)
+
+    [Play walkthrough](../../images/custom-icon-edit.gif) | [Full-size GIF](../../images/custom-icon-edit.gif)
+
 -   **[Choose or upload task icons](appearance.md#upload-your-own-artwork)**
 
     Use artwork shared across the family's dashboards.

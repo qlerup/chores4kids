@@ -2,7 +2,7 @@
 
 ## Assign a task
 
-In the parent card, create a task with a title and point value. Give it a description if the child needs instructions. Choose a category and icon to help them find it. Assign the task to a child. Its reusable template stays in the parent list.
+In the parent card, create a task with a title and point value. Give it a description if the child needs instructions. Choose a category and icon to help them find it. Assign the task to a child. Its reusable template stays in the parent list. Editing a repeating task after a child has finished today’s copy won’t assign it again or let them earn the same points twice.
 
 The child selects **Start task** and then **Complete task**. The parent sees the completion time in **Awaiting approval**. Approving credits the child’s balance. Enable **One-tap completion** to combine the child’s two actions. Enable **Skip parent approval** to award points as soon as the child finishes. [Ask for confirmation](#confirm-before-finishing-a-chore) to prevent accidental taps.
 
