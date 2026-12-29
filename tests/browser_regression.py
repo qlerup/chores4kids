@@ -208,6 +208,23 @@ with sync_playwright() as p:
     option.uncheck(); page.evaluate("async()=>document.querySelector('chores4kids-card')._saveEditedTask()")
     assert page.evaluate("saved.find(([s])=>s==='update_task')[1].confirm_done") is False
     print('PASS: parents can have a child confirm that a chore is done')
+    # Editing a repeating chore assigns today's copy only to children who have none.
+    assigned=page.evaluate('''async() => {
+      const c=document.createElement('chores4kids-card'); c.setConfig({mode:'admin'});
+      const now=new Date(), old=new Date(now-3*864e5), days=[0,1,2,3,4,5,6];
+      const template={id:'tpl',title:'Scraps',points:1,status:'assigned',schedule_mode:'repeat',repeat_days:days,
+        repeat_child_ids:['approved','awaiting','todo','yesterday','none'],categories:[]};
+      const copy=(child,status,created=now)=>({id:child+'1',title:'Scraps',points:1,assigned_to:child,status,
+        repeat_template_id:'tpl',created:created.toISOString(),categories:[]});
+      const calls=[];
+      c.hass={user:{id:'u',is_admin:true},language:'en',callService:async(d,s,data)=>{ if(s==='assign_task') calls.push(data.child_id); },
+        states:{'sensor.chores4kids_tasks':{entity_id:'sensor.chores4kids_tasks',attributes:{categories:[],tasks:[template,
+          copy('approved','approved'),copy('awaiting','awaiting_approval'),copy('todo','assigned'),copy('yesterday','approved',old)]}}}};
+      document.body.replaceChildren(c); await c.updateComplete;
+      c._editTask(c._store.allTasks[0]); await c._saveEditedTask(); return calls;
+    }''')
+    assert assigned==['yesterday','none'],assigned
+    print('PASS: editing a repeating chore does not assign it again once finished')
     assert not external, external
     browser.close()
 server.shutdown()
