@@ -46,6 +46,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Show the balance, shop and actions for {unit}',
 		'editor.color_group_kid_points.custom': 'Total balance ({unit})',
 		'editor.color_group_task_points.custom': 'Task reward ({unit})',
+		'icon.custom': 'Custom',
+		'icon.recent': 'Recent',
+		'icon.all': 'All',
+		'icon.custom_title': 'Choose custom icon',
+		'icon.custom_search': 'Search in English (e.g. home, car, star, heart)',
+		'icon.none_found': 'No icons found for “{q}”',
+		'icon.try': 'Try: home, car, star, heart, light, door',
+		'icon.more': 'Scroll down to see more',
+		'icon.showing': 'Showing {shown} of {total} icons',
+		'icon.selected': 'Selected icon',
+		'icon.id': 'Icon ID',
+		'icon.name': 'Name your icon',
+		'icon.name_ph': 'e.g. My home, Favourite star',
+		'icon.saved': 'Saved icons',
+		'icon.edit_hint': 'Editing icon',
+		'icon.save_failed': 'Could not save the icon',
+		'alert.bonus_failed': 'Could not mark the bonus task as done: {error}',
+		'alert.approve_failed': 'Could not approve the task: {error}',
 		'icon.library': 'Task icons', 'icon.upload_failed': 'Upload failed',
 		'ui.multiple_per_day': 'Allow multiple completions per day',
 		'editor.language_name': 'English', 'editor.language': 'Language', 'editor.language_auto': 'Auto detect',
@@ -109,7 +127,8 @@ const C4K_I18N = {
 		'assign.disabled_auto': 'Disabled: auto-assign (repeat) is active',
 		'assign.auto_to': 'Auto-assigned to {names}',
 			'btn.add_points': 'Add points', 'btn.reset_points': 'Reset points',
-			'ui.confirm_done': 'Ask the child to confirm when done',
+			'debug.mark_overdue': '[TEST] Mark overdue',
+		'ui.confirm_done': 'Ask the child to confirm when done',
 			'complete.question': 'Have you finished this chore?', 'complete.yes': 'Yes, it’s done', 'complete.no': 'Not yet',
 			'task.reorder': 'Drag to change the order',
 			'sort.configure': 'Sorting', 'sort.title': 'Choose order', 'sort.categories_order': 'Categories order', 'sort.none': 'No category', 'sort.save': 'Save', 'sort.reset': 'Reset',
@@ -206,6 +225,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Toon saldo, winkel en acties voor {unit}',
 		'editor.color_group_kid_points.custom': 'Totaalsaldo ({unit})',
 		'editor.color_group_task_points.custom': 'Taakbeloning ({unit})',
+		'icon.custom': 'Aangepast',
+		'icon.recent': 'Recent',
+		'icon.all': 'Alle',
+		'icon.custom_title': 'Kies een aangepast icoon',
+		'icon.custom_search': 'Zoek in het Engels (bijv. home, car, star, heart)',
+		'icon.none_found': 'Geen iconen gevonden voor “{q}”',
+		'icon.try': 'Probeer: home, car, star, heart, light, door',
+		'icon.more': 'Scroll omlaag om meer te zien',
+		'icon.showing': '{shown} van {total} iconen',
+		'icon.selected': 'Gekozen icoon',
+		'icon.id': 'Icoon-ID',
+		'icon.name': 'Geef je icoon een naam',
+		'icon.name_ph': 'bijv. Mijn huis, Favoriete ster',
+		'icon.saved': 'Opgeslagen iconen',
+		'icon.edit_hint': 'Icoon bewerken',
+		'icon.save_failed': 'Het icoon kon niet worden opgeslagen',
+		'alert.bonus_failed': 'De bonustaak kon niet als klaar worden gemarkeerd: {error}',
+		'alert.approve_failed': 'De taak kon niet worden goedgekeurd: {error}',
 		'icon.library': 'Taakpictogrammen', 'icon.upload_failed': 'Uploaden mislukt',
 		'ui.multiple_per_day': 'Meerdere keren per dag uitvoeren',
 		'editor.language_name': 'Nederlands', 'editor.language': 'Taal', 'editor.language_auto': 'Automatisch detecteren',
@@ -462,6 +499,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': '{unit} için bakiyeyi, mağazayı ve işlemleri göster',
 		'editor.color_group_kid_points.custom': 'Toplam bakiye ({unit})',
 		'editor.color_group_task_points.custom': 'Görev ödülü ({unit})',
+		'icon.custom': 'Özel',
+		'icon.recent': 'Son kullanılanlar',
+		'icon.all': 'Tümü',
+		'icon.custom_title': 'Özel simge seç',
+		'icon.custom_search': 'İngilizce ara (ör. home, car, star, heart)',
+		'icon.none_found': '“{q}” için simge bulunamadı',
+		'icon.try': 'Şunları dene: home, car, star, heart, light, door',
+		'icon.more': 'Daha fazlası için aşağı kaydır',
+		'icon.showing': '{total} simgeden {shown} tanesi gösteriliyor',
+		'icon.selected': 'Seçilen simge',
+		'icon.id': 'Simge kimliği',
+		'icon.name': 'Simgene ad ver',
+		'icon.name_ph': 'ör. Evim, En sevdiğim yıldız',
+		'icon.saved': 'Kayıtlı simgeler',
+		'icon.edit_hint': 'Simge düzenleniyor',
+		'icon.save_failed': 'Simge kaydedilemedi',
+		'alert.bonus_failed': 'Bonus görev tamamlandı olarak işaretlenemedi: {error}',
+		'alert.approve_failed': 'Görev onaylanamadı: {error}',
 		'icon.library': 'Görev simgeleri', 'icon.upload_failed': 'Yükleme başarısız',
 		'ui.multiple_per_day': 'Günde birden fazla kez tamamlanabilir',
 		'editor.language_name': 'Türkçe', 'editor.language': 'Dil', 'editor.language_auto': 'Otomatik algıla',
@@ -717,6 +772,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Vis saldo, butik og handlinger for {unit}',
 		'editor.color_group_kid_points.custom': 'Samlet saldo ({unit})',
 		'editor.color_group_task_points.custom': 'Opgavens belønning ({unit})',
+		'icon.custom': 'Tilpasset',
+		'icon.recent': 'Seneste',
+		'icon.all': 'Alle',
+		'icon.custom_title': 'Vælg tilpasset ikon',
+		'icon.custom_search': 'Søg på engelsk (f.eks. home, car, star, heart)',
+		'icon.none_found': 'Ingen ikoner fundet for “{q}”',
+		'icon.try': 'Prøv f.eks.: home, car, star, heart, light, door',
+		'icon.more': 'Scroll ned for at se flere',
+		'icon.showing': 'Viser {shown} af {total} ikoner',
+		'icon.selected': 'Valgt ikon',
+		'icon.id': 'Ikon-ID',
+		'icon.name': 'Navngiv dit ikon',
+		'icon.name_ph': 'f.eks. Mit hjem, Min favoritstjerne',
+		'icon.saved': 'Gemte ikoner',
+		'icon.edit_hint': 'Redigerer ikon',
+		'icon.save_failed': 'Ikonet kunne ikke gemmes',
+		'alert.bonus_failed': 'Kunne ikke markere bonus som færdig: {error}',
+		'alert.approve_failed': 'Kunne ikke godkende opgaven: {error}',
 		'icon.library': 'Opgaveikoner', 'icon.upload_failed': 'Upload mislykkedes',
 		'ui.multiple_per_day': 'Kan udføres flere gange om dagen',
 		'editor.language_name': 'Dansk', 'editor.language': 'Sprog', 'editor.language_auto': 'Registrer automatisk',
@@ -867,6 +940,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Visa saldo, butik och åtgärder för {unit}',
 		'editor.color_group_kid_points.custom': 'Totalt saldo ({unit})',
 		'editor.color_group_task_points.custom': 'Uppgiftsbelöning ({unit})',
+		'icon.custom': 'Anpassad',
+		'icon.recent': 'Senaste',
+		'icon.all': 'Alla',
+		'icon.custom_title': 'Välj anpassad ikon',
+		'icon.custom_search': 'Sök på engelska (t.ex. home, car, star, heart)',
+		'icon.none_found': 'Inga ikoner hittades för “{q}”',
+		'icon.try': 'Prova: home, car, star, heart, light, door',
+		'icon.more': 'Scrolla ned för att se fler',
+		'icon.showing': 'Visar {shown} av {total} ikoner',
+		'icon.selected': 'Vald ikon',
+		'icon.id': 'Ikon-ID',
+		'icon.name': 'Namnge din ikon',
+		'icon.name_ph': 't.ex. Mitt hem, Favoritstjärna',
+		'icon.saved': 'Sparade ikoner',
+		'icon.edit_hint': 'Redigerar ikon',
+		'icon.save_failed': 'Ikonen kunde inte sparas',
+		'alert.bonus_failed': 'Bonusuppgiften kunde inte markeras som klar: {error}',
+		'alert.approve_failed': 'Uppgiften kunde inte godkännas: {error}',
 		'icon.library': 'Uppgiftsikoner', 'icon.upload_failed': 'Uppladdningen misslyckades',
 		'ui.multiple_per_day': 'Kan utföras flera gånger om dagen',
 		'editor.language_name': 'Svenska', 'editor.language': 'Språk', 'editor.language_auto': 'Identifiera automatiskt',
@@ -974,6 +1065,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Vis saldo, butikk og handlinger for {unit}',
 		'editor.color_group_kid_points.custom': 'Samlet saldo ({unit})',
 		'editor.color_group_task_points.custom': 'Oppgavebelønning ({unit})',
+		'icon.custom': 'Tilpasset',
+		'icon.recent': 'Nylige',
+		'icon.all': 'Alle',
+		'icon.custom_title': 'Velg tilpasset ikon',
+		'icon.custom_search': 'Søk på engelsk (f.eks. home, car, star, heart)',
+		'icon.none_found': 'Fant ingen ikoner for “{q}”',
+		'icon.try': 'Prøv: home, car, star, heart, light, door',
+		'icon.more': 'Rull ned for å se flere',
+		'icon.showing': 'Viser {shown} av {total} ikoner',
+		'icon.selected': 'Valgt ikon',
+		'icon.id': 'Ikon-ID',
+		'icon.name': 'Gi ikonet et navn',
+		'icon.name_ph': 'f.eks. Mitt hjem, Favorittstjerne',
+		'icon.saved': 'Lagrede ikoner',
+		'icon.edit_hint': 'Redigerer ikon',
+		'icon.save_failed': 'Ikonet kunne ikke lagres',
+		'alert.bonus_failed': 'Kunne ikke markere bonusoppgaven som ferdig: {error}',
+		'alert.approve_failed': 'Kunne ikke godkjenne oppgaven: {error}',
 		'icon.library': 'Oppgaveikoner', 'icon.upload_failed': 'Opplastingen mislyktes',
 		'ui.multiple_per_day': 'Kan utføres flere ganger om dagen',
 		'editor.language_name': 'Norsk bokmål', 'editor.language': 'Språk', 'editor.language_auto': 'Oppdag automatisk',
@@ -1081,6 +1190,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Guthaben, Shop und Aktionen für {unit} anzeigen',
 		'editor.color_group_kid_points.custom': 'Gesamtguthaben ({unit})',
 		'editor.color_group_task_points.custom': 'Aufgabenbelohnung ({unit})',
+		'icon.custom': 'Eigene',
+		'icon.recent': 'Zuletzt verwendet',
+		'icon.all': 'Alle',
+		'icon.custom_title': 'Eigenes Symbol wählen',
+		'icon.custom_search': 'Auf Englisch suchen (z. B. home, car, star, heart)',
+		'icon.none_found': 'Keine Symbole für „{q}“ gefunden',
+		'icon.try': 'Versuche: home, car, star, heart, light, door',
+		'icon.more': 'Nach unten scrollen, um mehr zu sehen',
+		'icon.showing': '{shown} von {total} Symbolen',
+		'icon.selected': 'Ausgewähltes Symbol',
+		'icon.id': 'Symbol-ID',
+		'icon.name': 'Symbol benennen',
+		'icon.name_ph': 'z. B. Mein Zuhause, Lieblingsstern',
+		'icon.saved': 'Gespeicherte Symbole',
+		'icon.edit_hint': 'Symbol bearbeiten',
+		'icon.save_failed': 'Das Symbol konnte nicht gespeichert werden',
+		'alert.bonus_failed': 'Die Bonusaufgabe konnte nicht als erledigt markiert werden: {error}',
+		'alert.approve_failed': 'Die Aufgabe konnte nicht bestätigt werden: {error}',
 		'icon.library': 'Aufgabensymbole', 'icon.upload_failed': 'Hochladen fehlgeschlagen',
 		'ui.multiple_per_day': 'Mehrmals täglich erledigen',
 		'editor.language_name': 'Deutsch', 'editor.language': 'Sprache', 'editor.language_auto': 'Automatisch erkennen',
@@ -1188,6 +1315,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Mostrar el saldo, la tienda y las acciones de {unit}',
 		'editor.color_group_kid_points.custom': 'Saldo total ({unit})',
 		'editor.color_group_task_points.custom': 'Recompensa por tarea ({unit})',
+		'icon.custom': 'Personalizado',
+		'icon.recent': 'Recientes',
+		'icon.all': 'Todos',
+		'icon.custom_title': 'Elegir icono personalizado',
+		'icon.custom_search': 'Busca en inglés (p. ej. home, car, star, heart)',
+		'icon.none_found': 'No se encontraron iconos para “{q}”',
+		'icon.try': 'Prueba: home, car, star, heart, light, door',
+		'icon.more': 'Desplázate hacia abajo para ver más',
+		'icon.showing': 'Mostrando {shown} de {total} iconos',
+		'icon.selected': 'Icono seleccionado',
+		'icon.id': 'ID del icono',
+		'icon.name': 'Ponle nombre al icono',
+		'icon.name_ph': 'p. ej. Mi casa, Estrella favorita',
+		'icon.saved': 'Iconos guardados',
+		'icon.edit_hint': 'Editando icono',
+		'icon.save_failed': 'No se pudo guardar el icono',
+		'alert.bonus_failed': 'No se pudo marcar la tarea de bono como hecha: {error}',
+		'alert.approve_failed': 'No se pudo aprobar la tarea: {error}',
 		'icon.library': 'Iconos de tareas', 'icon.upload_failed': 'Error al subir',
 		'ui.multiple_per_day': 'Permitir varias veces al día',
 		'editor.language_name': 'Español', 'editor.language': 'Idioma', 'editor.language_auto': 'Detectar automáticamente',
@@ -1295,6 +1440,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Afficher le solde, la boutique et les actions en {unit}',
 		'editor.color_group_kid_points.custom': 'Solde total ({unit})',
 		'editor.color_group_task_points.custom': 'Récompense par tâche ({unit})',
+		'icon.custom': 'Personnalisée',
+		'icon.recent': 'Récentes',
+		'icon.all': 'Toutes',
+		'icon.custom_title': 'Choisir une icône personnalisée',
+		'icon.custom_search': 'Chercher en anglais (ex. home, car, star, heart)',
+		'icon.none_found': 'Aucune icône trouvée pour « {q} »',
+		'icon.try': 'Essayez : home, car, star, heart, light, door',
+		'icon.more': 'Faites défiler pour en voir plus',
+		'icon.showing': '{shown} icônes affichées sur {total}',
+		'icon.selected': 'Icône sélectionnée',
+		'icon.id': 'ID de l’icône',
+		'icon.name': 'Nommez votre icône',
+		'icon.name_ph': 'ex. Ma maison, Étoile préférée',
+		'icon.saved': 'Icônes enregistrées',
+		'icon.edit_hint': 'Modification de l’icône',
+		'icon.save_failed': 'Impossible d’enregistrer l’icône',
+		'alert.bonus_failed': 'Impossible de marquer la tâche bonus comme terminée : {error}',
+		'alert.approve_failed': 'Impossible d’approuver la tâche : {error}',
 		'icon.library': 'Icônes des tâches', 'icon.upload_failed': 'Échec du téléversement',
 		'ui.multiple_per_day': 'Autoriser plusieurs fois par jour',
 		'editor.language_name': 'Français', 'editor.language': 'Langue', 'editor.language_auto': 'Détection automatique',
@@ -1402,6 +1565,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Näytä saldo, kauppa ja toiminnot ({unit})',
 		'editor.color_group_kid_points.custom': 'Kokonaissaldo ({unit})',
 		'editor.color_group_task_points.custom': 'Tehtäväpalkkio ({unit})',
+		'icon.custom': 'Oma',
+		'icon.recent': 'Viimeisimmät',
+		'icon.all': 'Kaikki',
+		'icon.custom_title': 'Valitse oma kuvake',
+		'icon.custom_search': 'Hae englanniksi (esim. home, car, star, heart)',
+		'icon.none_found': 'Kuvakkeita ei löytynyt haulla “{q}”',
+		'icon.try': 'Kokeile: home, car, star, heart, light, door',
+		'icon.more': 'Vieritä alas nähdäksesi lisää',
+		'icon.showing': 'Näytetään {shown}/{total} kuvaketta',
+		'icon.selected': 'Valittu kuvake',
+		'icon.id': 'Kuvakkeen tunnus',
+		'icon.name': 'Nimeä kuvake',
+		'icon.name_ph': 'esim. Koti, Lempitähti',
+		'icon.saved': 'Tallennetut kuvakkeet',
+		'icon.edit_hint': 'Muokataan kuvaketta',
+		'icon.save_failed': 'Kuvaketta ei voitu tallentaa',
+		'alert.bonus_failed': 'Bonustehtävää ei voitu merkitä valmiiksi: {error}',
+		'alert.approve_failed': 'Tehtävää ei voitu hyväksyä: {error}',
 		'icon.library': 'Tehtäväkuvakkeet', 'icon.upload_failed': 'Lataus epäonnistui',
 		'ui.multiple_per_day': 'Salli useita suorituksia päivässä',
 		'editor.language_name': 'Suomi', 'editor.language': 'Kieli', 'editor.language_auto': 'Tunnista automaattisesti',
@@ -1509,6 +1690,24 @@ const C4K_I18N = {
 		'editor.enable_points_help.custom': 'Mostra saldo, negozio e azioni in {unit}',
 		'editor.color_group_kid_points.custom': 'Saldo totale ({unit})',
 		'editor.color_group_task_points.custom': 'Ricompensa attività ({unit})',
+		'icon.custom': 'Personalizzata',
+		'icon.recent': 'Recenti',
+		'icon.all': 'Tutte',
+		'icon.custom_title': 'Scegli icona personalizzata',
+		'icon.custom_search': 'Cerca in inglese (es. home, car, star, heart)',
+		'icon.none_found': 'Nessuna icona trovata per “{q}”',
+		'icon.try': 'Prova: home, car, star, heart, light, door',
+		'icon.more': 'Scorri verso il basso per vederne altre',
+		'icon.showing': '{shown} icone su {total}',
+		'icon.selected': 'Icona selezionata',
+		'icon.id': 'ID icona',
+		'icon.name': 'Dai un nome all’icona',
+		'icon.name_ph': 'es. Casa mia, Stella preferita',
+		'icon.saved': 'Icone salvate',
+		'icon.edit_hint': 'Modifica icona',
+		'icon.save_failed': 'Impossibile salvare l’icona',
+		'alert.bonus_failed': 'Impossibile segnare l’attività bonus come completata: {error}',
+		'alert.approve_failed': 'Impossibile approvare l’attività: {error}',
 		'icon.library': 'Icone delle attività', 'icon.upload_failed': 'Caricamento non riuscito',
 		'ui.multiple_per_day': 'Consenti più completamenti al giorno',
 		'editor.language_name': 'Italiano', 'editor.language': 'Lingua', 'editor.language_auto': 'Rilevamento automatico',
@@ -1586,6 +1785,37 @@ function c4kTaskIcon(id, className = '') {
 		return html`<img class=${className} src=${id} width="24" height="24" alt="" style="vertical-align:middle;object-fit:contain">`;
 	}
 	return html`<ha-icon class=${className} icon=${id}></ha-icon>`;
+}
+
+// Save the chosen file to the shared icon library. Resolves to its id and label.
+async function c4kUploadTaskIcon(hass, input, onError) {
+	const file = input.files?.[0];
+	if (!file) return null;
+	input.disabled = true;
+	const url = URL.createObjectURL(file);
+	try {
+		const image = new Image();
+		image.src = url;
+		await image.decode();
+		const size = 128;
+		const canvas = document.createElement('canvas');
+		canvas.width = canvas.height = size;
+		const ctx = canvas.getContext('2d');
+		const scale = size / Math.max(image.naturalWidth, image.naturalHeight);
+		const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
+		ctx.drawImage(image, (size-width)/2, (size-height)/2, width, height);
+		const label = (file.name.replace(/\.[^.]+$/, '').trim() || file.name).slice(0, 80);
+		const result = await hass.callService('chores4kids', 'upload_task_icon',
+			{label, image: canvas.toDataURL('image/png').split(',')[1]}, undefined, true, true);
+		return { id: result?.response?.icon_id, label };
+	} catch {
+		onError();
+		return null;
+	} finally {
+		URL.revokeObjectURL(url);
+		input.disabled = false;
+		input.value = '';
+	}
 }
 
 const C4K_COLOR_STATES = ['awaiting_approval', 'taken', 'approved', 'tasks_left', 'overdue_count', 'shop_locked'];
@@ -1730,6 +1960,11 @@ class Chores4KidsDevCard extends LitElement {
 		.btn-primary.task-done{ background: var(--c4k-task-done-bg, var(--primary-color)); color: var(--c4k-task-done-text, var(--text-primary-color, #fff)); }
 		.btn-danger { background: var(--error-color, #d32f2f); color:#fff; border-color: transparent; }
 		.btn-ghost { background: transparent; }
+		.custom-icon-upload{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--divider-color); border-radius:8px; cursor:pointer; }
+		.custom-icon-upload:focus-within{ outline:2px solid var(--primary-color); outline-offset:2px; }
+		.custom-icon-upload input{ position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+		ha-icon.custom-icon-large{ --mdc-icon-size:56px; color:var(--primary-color); }
+		img.custom-icon-large{ width:56px; height:56px; }
 		.icon-btn{ padding:4px 6px; border-radius:8px; min-height:auto; }
 		button:disabled { opacity:.55; cursor:not-allowed; }
 		input:not([type="checkbox"]):not([type="radio"]), select, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--divider-color); background: var(--card-background-color); color: var(--primary-text-color); box-sizing:border-box; font: inherit; }
@@ -2485,13 +2720,9 @@ class Chores4KidsDevCard extends LitElement {
 			const d = ts ? new Date(ts) : null;
 			if (!d || isNaN(d.getTime())) return { formatted:'—', date:'—', time:'—' };
 			const loc = this._locale();
-			const weekday = new Intl.DateTimeFormat(loc, { weekday: 'short' }).format(d);
-			const day = new Intl.DateTimeFormat(loc, { day: 'numeric' }).format(d);
-			const month = new Intl.DateTimeFormat(loc, { month: 'short' }).format(d);
-			const year = new Intl.DateTimeFormat(loc, { year: 'numeric' }).format(d);
 			const time = new Intl.DateTimeFormat(loc, { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12: false }).format(d);
 			const date = new Intl.DateTimeFormat(loc, { year:'numeric', month:'2-digit', day:'2-digit' }).format(d);
-			const formatted = `${weekday} d. ${day} ${month} ${year} - kl ${time}`;
+			const formatted = new Intl.DateTimeFormat(loc, { weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' }).format(d);
 			return { formatted, date, time };
 		}catch{
 			const fallback = String(ts||'—');
@@ -2762,7 +2993,7 @@ class Chores4KidsDevCard extends LitElement {
 		} catch(err){
 			console.error('Failed to complete bonus task:', err);
 			const msg = String(err?.message || err || 'Unknown error');
-			alert(`Kunne ikke markere bonus som færdig: ${msg}`);
+			alert(this._t('alert.bonus_failed',{error:msg}));
 		} finally {
 			this._setTaskBusy(t.id, false);
 		}
@@ -3699,20 +3930,20 @@ class Chores4KidsDevCard extends LitElement {
 					const q=iconId.toLowerCase();
 					const filter=(arr)=> arr.filter(i=> i.id.toLowerCase().includes(q) || (i.label||'').toLowerCase().includes(q)); 
 					const customIcons = (this._customIcons||[]).map(c=> ({id:c.id, label:c.label}));
-					const uploaded = Object.entries(this._getBackendUiColors().task_icons || {}).map(([id, label])=>({id, label}));
+					const uploaded = this._uploadedIcons();
 					const allIcons = [...uploaded, ...customIcons, ...C4K_ICON_SET];
 					const recent=filter((this._iconRecents||[]).map(id=> {const found = allIcons.find(x=>x.id===id); return {id, label: found?.label || id};})).slice(0,12); 
 					const base=filter(C4K_ICON_SET);
 					const custom=filter(customIcons);
 					const tile=(i)=> html`<button class="btn-ghost" style="display:flex;align-items:center;gap:8px;border:1px solid var(--divider-color);border-radius:8px;padding:8px;" @click=${()=> this._pickIcon(i.id)}>${c4kTaskIcon(i.id)}<small>${i.label||i.id}</small></button>`;
-					const customTile = html`<button class="btn-primary" style="display:flex;align-items:center;gap:8px;border:1px solid var(--divider-color);border-radius:8px;padding:8px;" @click=${()=> this._openCustomIconModal()}><ha-icon icon="mdi:plus-circle"></ha-icon><small>Custom</small></button>`;
+					const customTile = html`<button class="btn-primary" style="display:flex;align-items:center;gap:8px;border:1px solid var(--divider-color);border-radius:8px;padding:8px;" @click=${()=> this._openCustomIconModal()}><ha-icon icon="mdi:plus-circle"></ha-icon><small>${this._t('icon.custom')}</small></button>`;
 					return html`
 						${/^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_.-]*$/i.test(iconId) && !allIcons.some(i=>i.id===iconId) ? tile({id:iconId}) : ''}
 						${filter(uploaded).length ? html`<h4>${this._t('icon.library')}</h4><div class="row">${filter(uploaded).map(tile)}</div>` : ''}
-						${recent.length? html`<div style="font-size:.9rem;color:var(--secondary-text-color);margin:6px 0;">Recent</div>`:''}${recent.length? html`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;">${recent.map(tile)}</div>`:''}
-						${custom.length? html`<div style="font-size:.9rem;color:var(--secondary-text-color);margin:6px 0;">Custom</div>`:''}
+						${recent.length? html`<div style="font-size:.9rem;color:var(--secondary-text-color);margin:6px 0;">${this._t('icon.recent')}</div>`:''}${recent.length? html`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;">${recent.map(tile)}</div>`:''}
+						${custom.length? html`<div style="font-size:.9rem;color:var(--secondary-text-color);margin:6px 0;">${this._t('icon.custom')}</div>`:''}
 						${custom.length? html`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;">${custom.map(tile)}</div>`:''}
-						<div style="font-size:.9rem;color:var(--secondary-text-color);margin:6px 0;">All</div>
+						<div style="font-size:.9rem;color:var(--secondary-text-color);margin:6px 0;">${this._t('icon.all')}</div>
 						<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;">${customTile}${base.map(tile)}</div>
 					`; 
 				})()}
@@ -3722,15 +3953,25 @@ class Chores4KidsDevCard extends LitElement {
 	}
 
 	_renderCustomIconModal(){
+		const savedIcons = [
+			...this._uploadedIcons().map(i=> ({...i, uploaded: true})),
+			...(this._customIcons||[]),
+		];
 		return html`<div class="overlay ${this._customIconModalOpen?'open':''}" @click=${e=>{ if (e.target.classList.contains('overlay')) this._closeCustomIconModal(); }}>
-			<div class="modal" style="max-width: 800px; width: min(95vw, 800px); max-height: 85vh; display:flex; flex-direction:column;" @click=${e=>e.stopPropagation()}>
-				<h3>Vælg Custom Icon</h3>
+			<div class="modal" style="max-width: 800px; width: min(95vw, 800px); box-sizing:border-box; max-height: 85vh; display:flex; flex-direction:column;" @click=${e=>e.stopPropagation()}>
+				<h3>${this._t('icon.custom_title')}</h3>
 				<div class="row" style="gap:8px; align-items:center; margin-bottom:8px;">
-					<input style="flex:1" placeholder="Søg efter ikon (f.eks. home, car, star, heart...)" .value=${this._customIconSearch||''} @input=${e=>{ this._customIconSearch=e.target.value; this._iconDisplayLimit = 200; this.requestUpdate(); }} />
-					${this._customIconSearch ? html`<button class="btn-ghost" @click=${()=>{ this._customIconSearch=''; this._iconDisplayLimit = 200; this.requestUpdate(); }}>Ryd</button>` : ''}
+					<input style="flex:1" placeholder=${this._t('icon.custom_search')} aria-label=${this._t('icon.search')} .value=${this._customIconSearch||''} @input=${e=>{ this._customIconSearch=e.target.value; this._iconDisplayLimit = 200; this.requestUpdate(); }} />
+					${this._customIconSearch ? html`<button class="btn-ghost" @click=${()=>{ this._customIconSearch=''; this._iconDisplayLimit = 200; this.requestUpdate(); }}>${this._t('form.clear')}</button>` : ''}
+				</div>
+				<div style="margin-bottom:8px;">
+					<label class="custom-icon-upload">
+						<ha-icon icon="mdi:upload"></ha-icon><span>${this._t('shop.upload')}</span>
+						<input type="file" accept=".svg,.png,.jpg,.jpeg,.webp" @change=${this._uploadCustomIcon} />
+					</label>
 				</div>
 				<div 
-					style="flex:1; overflow-y:auto; border:1px solid var(--divider-color); border-radius:8px; padding:12px; margin:8px 0; background:var(--card-background-color);"
+					style="flex:1 0 220px; height:220px; overflow-y:auto; border:1px solid var(--divider-color); border-radius:8px; padding:12px; margin:8px 0; background:var(--card-background-color);"
 					@scroll=${(e) => {
 						const el = e.target;
 						const scrolledToBottom = el.scrollHeight - el.scrollTop <= el.clientHeight + 100;
@@ -3742,14 +3983,14 @@ class Chores4KidsDevCard extends LitElement {
 				>
 					${(()=>{
 						const q = String(this._customIconSearch||'').toLowerCase().trim();
-						// Hvis der ikke er ikoner endnu, vis loading
+						// Show a loading state until the icon list is ready
 						if(!this._availableIcons || !this._availableIcons.length) {
 							return html`<div style="text-align:center; padding:40px; color:var(--secondary-text-color);">
 								<ha-icon icon="mdi:loading" style="--mdc-icon-size:48px; animation: spin 1s linear infinite;"></ha-icon>
-								<div style="margin-top:12px;">Henter ikoner...</div>
+								<div style="margin-top:12px;">${this._t('history.loading')}</div>
 							</div>`;
 						}
-						// Filter baseret på søgning - både med og uden "mdi:" prefix
+						// Match the search with or without the "mdi:" prefix
 						const filtered = q 
 							? this._availableIcons.filter(i=> {
 								const iconName = i.toLowerCase();
@@ -3761,12 +4002,12 @@ class Chores4KidsDevCard extends LitElement {
 						if(!filtered.length) {
 							return html`<div style="text-align:center; padding:40px; color:var(--secondary-text-color);">
 								<ha-icon icon="mdi:magnify-close" style="--mdc-icon-size:48px;"></ha-icon>
-								<div style="margin-top:12px;">Ingen ikoner fundet for "${this._customIconSearch}"</div>
-								<div style="margin-top:8px; font-size:0.85rem;">Prøv f.eks: home, car, star, heart, light, door</div>
+								<div style="margin-top:12px;">${this._t('icon.none_found',{q:this._customIconSearch})}</div>
+								<div style="margin-top:8px; font-size:0.85rem;">${this._t('icon.try')}</div>
 							</div>`;
 						}
 						
-						// Begræns til displayLimit for performance
+						// Limit how many are drawn, for performance
 						const displayLimit = this._iconDisplayLimit || 200;
 						const toShow = filtered.slice(0, displayLimit);
 						const hasMore = filtered.length > displayLimit;
@@ -3777,7 +4018,7 @@ class Chores4KidsDevCard extends LitElement {
 									<button 
 										class="btn-ghost ${this._customIconPreview===icon?'btn-primary':''}" 
 										style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--divider-color);border-radius:10px;padding:12px 6px;min-height:90px;transition:all 0.2s ease;${this._customIconPreview===icon?'transform:scale(1.05);box-shadow:0 4px 12px rgba(var(--rgb-primary-color),0.3);border-color:var(--primary-color);':''}" 
-										@click=${()=>{ this._customIconPreview=icon; this._customIconLabel = icon.replace('mdi:','').split('-').map(w=> w.charAt(0).toUpperCase()+w.slice(1)).join(' '); this.requestUpdate(); }}
+										@click=${()=> this._previewCustomIcon(icon)}
 										title="${icon}"
 									>
 										<ha-icon icon="${icon}" style="--mdc-icon-size:36px;"></ha-icon>
@@ -3788,50 +4029,54 @@ class Chores4KidsDevCard extends LitElement {
 							${hasMore ? html`
 								<div style="text-align:center; margin-top:16px; padding:12px; color:var(--secondary-text-color); font-size:0.9rem; background:color-mix(in srgb, var(--primary-color) 6%, transparent); border-radius:8px;">
 									<ha-icon icon="mdi:arrow-down" style="--mdc-icon-size:24px;"></ha-icon>
-									<div style="margin-top:6px;">Scroll ned for at se flere...</div>
+									<div style="margin-top:6px;">${this._t('icon.more')}</div>
 								</div>
 							` : ''}
 							<div style="text-align:center; margin-top:12px; padding:8px; color:var(--secondary-text-color); font-size:0.85rem;">
-								${q ? html`Viser <b>${toShow.length}</b> af <b>${filtered.length}</b> matchende ikoner` : html`Viser <b>${toShow.length}</b> af <b>${filtered.length}</b> ikoner`}
+								${this._t('icon.showing',{shown:toShow.length,total:filtered.length})}
 							</div>
 						`;
 					})()}
 				</div>
 				${this._customIconPreview ? html`
 					<div style="border:1px solid var(--primary-color); border-radius:12px; padding:16px; margin-bottom:8px; background:color-mix(in srgb, var(--primary-color) 4%, transparent);">
-						<div style="font-size:.9rem; font-weight:600; color:var(--primary-text-color); margin-bottom:10px;">Valgt ikon:</div>
+						<div style="font-size:.9rem; font-weight:600; color:var(--primary-text-color); margin-bottom:10px;">${this._t(this._customIconEditing ? 'icon.edit_hint' : 'icon.selected')}</div>
 						<div style="display:flex; align-items:center; gap:16px;">
 							<div style="width:80px; height:80px; display:grid; place-items:center; border:2px solid var(--primary-color); border-radius:12px; background:var(--card-background-color); box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-								<ha-icon icon="${this._customIconPreview}" style="--mdc-icon-size:56px; color:var(--primary-color);"></ha-icon>
+								${c4kTaskIcon(this._customIconPreview, 'custom-icon-large')}
 							</div>
 							<div style="flex:1;">
-								<div style="font-size:.85rem; color:var(--secondary-text-color); margin-bottom:8px;">
-									<b>Ikon ID:</b> ${this._customIconPreview}
-								</div>
-								<div style="font-size:.85rem; color:var(--secondary-text-color); margin-bottom:6px;">Navngiv dit custom ikon:</div>
+								${this._customIconPreview.startsWith('/') ? '' : html`<div style="font-size:.85rem; color:var(--secondary-text-color); margin-bottom:8px;">
+									<b>${this._t('icon.id')}:</b> ${this._customIconPreview}
+								</div>`}
+								<label for="c4k-custom-icon-name" style="display:block; font-size:.85rem; color:var(--secondary-text-color); margin-bottom:6px;">${this._t('icon.name')}</label>
 								<input 
-									placeholder="F.eks. Mit Hjem, Min Favorit Stjerne, etc." 
+									id="c4k-custom-icon-name" maxlength="80"
+									placeholder=${this._t('icon.name_ph')}
 									.value=${this._customIconLabel||''} 
 									@input=${e=>{ this._customIconLabel=e.target.value; this.requestUpdate(); }}
-									style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--divider-color);" 
+									style="width:100%; box-sizing:border-box; padding:10px; border-radius:8px; border:1px solid var(--divider-color);" 
 								/>
 							</div>
 						</div>
 					</div>
 				` : ''}
-				${(this._customIcons||[]).length ? html`
+				${savedIcons.length ? html`
 					<div style="border:1px solid var(--divider-color); border-radius:12px; padding:12px; margin-bottom:8px; background:color-mix(in srgb, var(--success-color,#43a047) 4%, transparent);">
 						<div style="font-size:.9rem; font-weight:600; color:var(--primary-text-color); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
 							<ha-icon icon="mdi:star-circle" style="--mdc-icon-size:20px; color:var(--success-color,#43a047);"></ha-icon>
-							Gemte Custom Ikoner (${(this._customIcons||[]).length})
+							${this._t('icon.saved')} (${savedIcons.length})
 						</div>
 						<div style="display:grid; gap:6px;">
-							${(this._customIcons||[]).map(c=> html`
+							${savedIcons.map(c=> html`
 								<div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; background:var(--card-background-color); border:1px solid var(--divider-color);">
-									<ha-icon icon="${c.id}" style="--mdc-icon-size:28px;"></ha-icon>
-									<span style="flex:1; font-weight:500;">${c.label}</span>
-									<small style="color:var(--secondary-text-color); font-size:10px;">${c.id}</small>
-									<button class="btn-danger icon-btn" @click=${()=> this._deleteCustomIcon(c.id)} title="Slet">
+									${c4kTaskIcon(c.id)}
+									<span style="flex:1; min-width:0; font-weight:500; overflow-wrap:anywhere;">${c.label}</span>
+									${c.uploaded ? '' : html`<small style="color:var(--secondary-text-color); font-size:10px;">${c.id}</small>`}
+									<button class="btn-ghost icon-btn" @click=${()=> this._editCustomIcon(c)} title=${this._t('btn.edit')} aria-label="${this._t('btn.edit')}: ${c.label}">
+										<ha-icon icon="mdi:pencil"></ha-icon>
+									</button>
+									<button class="btn-danger icon-btn" @click=${()=> this._deleteCustomIcon(c)} title=${this._t('btn.delete')} aria-label="${this._t('btn.delete')}: ${c.label}">
 										<ha-icon icon="mdi:delete"></ha-icon>
 									</button>
 								</div>
@@ -3841,7 +4086,7 @@ class Chores4KidsDevCard extends LitElement {
 				` : ''}
 				<div class="row" style="justify-content:flex-end; gap:8px; margin-top:8px;">
 					<button class="btn-ghost" @click=${()=> this._closeCustomIconModal()}>${this._t('form.cancel')}</button>
-					<button class="btn-primary" ?disabled=${!this._customIconPreview || !this._customIconLabel} @click=${()=> this._saveCustomIcon()}>${this._t('form.save')}</button>
+					<button class="btn-primary" ?disabled=${!this._customIconPreview || !String(this._customIconLabel||'').trim()} @click=${()=> this._saveCustomIcon()}>${this._t('form.save')}</button>
 				</div>
 			</div>
 		</div>`;
@@ -4345,10 +4590,84 @@ class Chores4KidsDevCard extends LitElement {
 	get _showPointsError(){ return !!this._pointsErrorKey; }
 	get _hasFormErrors(){ return this._showTitleError || (this._pointsEnabled() && (this._showPointsError || (this._penaltyEnabled && !(Number.isInteger(Number(this._penaltyAmount ?? 1)) && Number(this._penaltyAmount ?? 1)>0)))); }
 	_pickIcon(id){ this._taskIcon=id; try{ const arr=Array.isArray(this._iconRecents)? [...this._iconRecents]:[]; const next=[id,...arr.filter(x=>x!==id)].slice(0,12); this._iconRecents=next; localStorage.setItem('c4k_icn_recent', JSON.stringify(next)); }catch{} this._iconModalOpen=false; this.requestUpdate(); }
-	_openCustomIconModal(){ this._customIconModalOpen = true; this._customIconSearch = ''; this._customIconPreview = ''; this._customIconLabel = ''; this._iconDisplayLimit = 200; this._iconModalOpen = false; if(!this._availableIcons || !this._availableIcons.length) this._availableIcons = __C4K_MDI_ICON_NAMES__.split(' ').map(name => 'mdi:' + name); this.requestUpdate(); }
-	_closeCustomIconModal(){ this._customIconModalOpen = false; this._customIconSearch = ''; this._customIconPreview = ''; this._customIconLabel = ''; this._iconDisplayLimit = 200; this.requestUpdate(); }
-	_saveCustomIcon(){ const icon = String(this._customIconPreview||'').trim(); const label = String(this._customIconLabel||'').trim(); if(!icon || !label) return; const customs = Array.isArray(this._customIcons)? [...this._customIcons]:[]; const exists = customs.find(c=> c.id === icon); if(!exists){ customs.push({ id: icon, label }); try{ localStorage.setItem('c4k_custom_icons', JSON.stringify(customs)); }catch{} this._customIcons = customs; } this._pickIcon(icon); this._closeCustomIconModal(); }
-	_deleteCustomIcon(iconId){ const customs = Array.isArray(this._customIcons)? [...this._customIcons]:[]; const filtered = customs.filter(c=> c.id !== iconId); try{ localStorage.setItem('c4k_custom_icons', JSON.stringify(filtered)); }catch{} this._customIcons = filtered; this.requestUpdate(); }
+	_openCustomIconModal(){ this._customIconModalOpen = true; this._customIconSearch = ''; this._customIconPreview = ''; this._customIconLabel = ''; this._customIconEditing = ''; this._iconDisplayLimit = 200; this._iconModalOpen = false; if(!this._availableIcons || !this._availableIcons.length) this._availableIcons = __C4K_MDI_ICON_NAMES__.split(' ').map(name => 'mdi:' + name); this.requestUpdate(); }
+	_closeCustomIconModal(){ this._customIconModalOpen = false; this._customIconSearch = ''; this._customIconPreview = ''; this._customIconLabel = ''; this._customIconEditing = ''; this._iconDisplayLimit = 200; this.requestUpdate(); }
+	_uploadedIcons(){ return Object.entries(this._getBackendUiColors().task_icons || {}).map(([id, label])=> ({id, label})); }
+	_storeCustomIcons(icons){
+		try{ localStorage.setItem('c4k_custom_icons', JSON.stringify(icons)); }catch{}
+		this._customIcons = icons;
+		this.requestUpdate();
+	}
+	_previewCustomIcon(icon){
+		// A saved built-in icon keeps its name when another picture is chosen for it.
+		if (!this._customIconEditing || this._customIconEditing.startsWith('/')){
+			this._customIconEditing = '';
+			this._customIconLabel = icon.replace('mdi:','').split('-').map(w=> w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+		}
+		this._customIconPreview = icon;
+		this.requestUpdate();
+	}
+	async _editCustomIcon({id, label}){
+		this._customIconEditing = this._customIconPreview = id;
+		this._customIconLabel = label;
+		this.requestUpdate();
+		await this.updateComplete;
+		this.renderRoot?.querySelector('#c4k-custom-icon-name')?.focus();
+	}
+	_uploadCustomIcon = async (event)=>{
+		const icon = await c4kUploadTaskIcon(this.hass, event.target, ()=> alert(this._t('icon.upload_failed')));
+		if (!icon?.id || !this._customIconModalOpen) return;
+		// Offer the new image for naming, ready to be used by the task.
+		await this._editCustomIcon(icon);
+		this._customIconEditing = '';
+		this.requestUpdate();
+	}
+	async _saveCustomIcon(){
+		const icon = String(this._customIconPreview||'').trim();
+		const label = String(this._customIconLabel||'').trim();
+		const editing = this._customIconEditing;
+		if (!icon || !label) return;
+		if (icon.startsWith('/')){
+			if (this._uploadedIcons().find(i=> i.id === icon)?.label !== label){
+				try{
+					await this.hass.callService('chores4kids', 'rename_task_icon', { icon_id: icon, label });
+				}catch{
+					alert(this._t('icon.save_failed'));
+					return;
+				}
+			}
+		}else{
+			const icons = (this._customIcons||[]).filter(c=> c.id !== icon || c.id === editing);
+			const at = icons.findIndex(c=> c.id === editing);
+			icons.splice(at < 0 ? icons.length : at, at < 0 ? 0 : 1, { id: icon, label });
+			this._storeCustomIcons(icons);
+		}
+		if (!editing){
+			this._pickIcon(icon);
+			this._closeCustomIconModal();
+			return;
+		}
+		if (this._taskIcon === editing) this._taskIcon = icon;
+		this._customIconEditing = this._customIconPreview = this._customIconLabel = '';
+		this.requestUpdate();
+	}
+	async _deleteCustomIcon({id, label, uploaded}){
+		if (uploaded){
+			if (!confirm(`${this._t('btn.delete')} “${label}”?`)) return;
+			try{
+				await this.hass.callService('chores4kids', 'delete_task_icon', { icon_id: id });
+			}catch{
+				alert(this._t('icon.save_failed'));
+				return;
+			}
+		}else{
+			this._storeCustomIcons((this._customIcons||[]).filter(c=> c.id !== id));
+		}
+		if (this._customIconEditing === id || this._customIconPreview === id){
+			this._customIconEditing = this._customIconPreview = this._customIconLabel = '';
+		}
+		this.requestUpdate();
+	}
 	async _waitForNewTemplateTask(beforeUnassignedIds, sig, timeoutMs=6000){
 		const start = Date.now();
 		const sleep = (ms)=> new Promise(r=> setTimeout(r, ms));
@@ -4619,7 +4938,7 @@ class Chores4KidsDevCard extends LitElement {
 		}catch(err){
 			console.error('Failed to approve task:', err);
 			const msg = String(err?.message || err || 'Unknown error');
-			alert(`Kunne ikke godkende opgaven: ${msg}`);
+			alert(this._t('alert.approve_failed',{error:msg}));
 			return false;
 		} finally {
 			if (!busyAlreadyHeld) this._setTaskBusy(task.id, false);
@@ -5144,32 +5463,9 @@ class Chores4KidsDevCardEditor extends LitElement{
 	_t(key, vars){ return c4kLocalize(key, c4kCardLocale(this._config?.language, this.hass), vars, c4kSettings(this.hass).points_label); }
 	_emit(){ if (this.sharedOnly) return; this.dispatchEvent(new CustomEvent('config-changed',{ detail:{ config: this._config }, bubbles:true, composed:true })); }
 	async _uploadTaskIcon(event) {
-		const input = event.target;
-		const file = input.files?.[0];
-		if (!file) return;
-		input.disabled = true;
-		const url = URL.createObjectURL(file);
-		try {
-			const image = new Image();
-			image.src = url;
-			await image.decode();
-			const size = 128;
-			const canvas = document.createElement('canvas');
-			canvas.width = canvas.height = size;
-			const ctx = canvas.getContext('2d');
-			const scale = size / Math.max(image.naturalWidth, image.naturalHeight);
-			const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
-			ctx.drawImage(image, (size-width)/2, (size-height)/2, width, height);
-			const label = file.name.replace(/\.[^.]+$/, '').trim() || file.name;
-			await this.hass.callService('chores4kids', 'upload_task_icon', {label, image: canvas.toDataURL('image/png').split(',')[1]});
-		} catch {
-			alert(this._t('icon.upload_failed'));
-		} finally {
-			URL.revokeObjectURL(url);
-			input.disabled = false;
-			input.value = '';
-		}
+		await c4kUploadTaskIcon(this.hass, event.target, ()=> alert(this._t('icon.upload_failed')));
 	}
+
 
 	async _onSoundUpload(e) {
 		const file = e.target?.files?.[0];

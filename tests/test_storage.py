@@ -147,6 +147,21 @@ class AutomationTests(unittest.IsolatedAsyncioTestCase):
         await store.async_load()
         self.assertFalse(any(t.confirm_done for t in store.tasks))
 
+    async def test_uploaded_icons_can_be_renamed_and_deleted(self):
+        icon = "/local/chores4kids/icons/a.png"
+        self.store.task_icons = {icon: "Scan 001"}
+        await self.store.rename_task_icon(icon, "  Chicken scraps ")
+        self.assertEqual(self.store.task_icons, {icon: "Chicken scraps"})
+        with self.assertRaisesRegex(ValueError, "missing_icon_label"):
+            await self.store.rename_task_icon(icon, " ")
+        self.instance.icon = icon
+        await self.store.delete_task_icon(icon)
+        self.assertEqual(self.store.task_icons, {})
+        self.assertEqual(self.instance.icon, icon)
+        for change in (self.store.delete_task_icon(icon), self.store.rename_task_icon(icon, "x")):
+            with self.assertRaisesRegex(ValueError, "icon_not_found"):
+                await change
+
     async def test_confirm_done_reaches_assigned_copies(self):
         self.store.categories = []
         self.store.tasks = []

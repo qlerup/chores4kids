@@ -3,6 +3,7 @@ Uses the real distributed card with synthetic HA states.
 """
 import os
 import json
+import re
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -208,6 +209,59 @@ with sync_playwright() as p:
     option.uncheck(); page.evaluate("async()=>document.querySelector('chores4kids-card')._saveEditedTask()")
     assert page.evaluate("saved.find(([s])=>s==='update_task')[1].confirm_done") is False
     print('PASS: parents can have a child confirm that a chore is done')
+    # The custom icon page follows the language, and its icons can be added and edited.
+    page.evaluate('''() => {
+      localStorage.clear(); window.calls=[]; window.icons={}; window.dialogs=[];
+      window.confirm=m=>{dialogs.push(m);return true}; window.alert=m=>dialogs.push(m);
+      const c=document.createElement('chores4kids-card'); c.setConfig({mode:'admin'});
+      window.setLang=(language)=>{ c.hass={user:{id:'u',is_admin:true},language,
+        states:{'sensor.chores4kids_ui':{entity_id:'sensor.chores4kids_ui',attributes:{task_icons:{...icons}}}},
+        callService:async(d,s,data,target,notify,wantsResponse)=>{ calls.push([s,data.icon_id||null,data.label||null]);
+          if(window.failIcon) throw Error('offline');
+          const id='/local/chores4kids/icons/'+'a'.repeat(64)+'.png';
+          if(s==='upload_task_icon') icons[id]=data.label;
+          if(s==='rename_task_icon') icons[data.icon_id]=data.label;
+          if(s==='delete_task_icon') delete icons[data.icon_id];
+          setLang(language); return wantsResponse?{response:{icon_id:id}}:undefined; }}; };
+      document.body.replaceChildren(c); setLang('en-NZ'); window.c=c;
+    }''')
+    modal=page.locator('chores4kids-card .overlay.open .modal')
+    page.evaluate("c._iconModalOpen=true"); modal.get_by_role('button',name='Custom').click()
+    modal.get_by_role('heading',name='Choose custom icon').wait_for()
+    text=modal.inner_text()
+    assert 'Showing 200 of' in text and not re.search('[æøåÆØÅ]|Viser|Ikon ',text),text
+    page.evaluate("setLang('da')"); modal.get_by_role('heading',name='Vælg tilpasset ikon').wait_for(); page.evaluate("setLang('en-NZ')")
+    name=modal.get_by_label('Name your icon'); save=modal.get_by_role('button',name='Save',exact=True)
+    icon_calls=lambda:page.evaluate('calls.splice(0)')
+    saved=lambda:page.evaluate("JSON.parse(localStorage.getItem('c4k_custom_icons')||'[]')")
+    # Save a built-in icon, which is then used for the task.
+    modal.get_by_label('Search icon').fill('zzzz'); modal.get_by_text('No icons found for “zzzz”').wait_for()
+    modal.get_by_label('Search icon').fill('food-drumstick'); modal.get_by_title('mdi:food-drumstick',exact=True).click()
+    assert name.input_value()=='Food Drumstick'; name.fill('Dinner'); save.click(); modal.wait_for(state='hidden')
+    assert saved()==[{'id':'mdi:food-drumstick','label':'Dinner'}] and page.evaluate('c._taskIcon')=='mdi:food-drumstick'
+    # Rename it and choose another picture. The task form follows and the page stays open.
+    page.evaluate('c._openCustomIconModal()'); modal.get_by_role('button',name='Edit: Dinner').click(); name.fill('Scraps')
+    modal.get_by_label('Search icon').fill('mdi:egg'); modal.get_by_title('mdi:egg',exact=True).click()
+    assert name.input_value()=='Scraps'; save.click(); modal.get_by_role('button',name='Edit: Scraps').wait_for()
+    assert saved()==[{'id':'mdi:egg','label':'Scraps'}] and page.evaluate('c._taskIcon')=='mdi:egg' and icon_calls()==[]
+    # Upload, name and use an image.
+    svg=b'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>'
+    upload=lambda:modal.locator('input[type=file]').set_input_files({'name':'scan 001.svg','mimeType':'image/svg+xml','buffer':svg})
+    upload(); name.wait_for(); assert name.input_value()=='scan 001'
+    if os.environ.get('ICON_SHOT'): page.screenshot(path=os.environ['ICON_SHOT'])
+    name.fill('Chicken scraps'); save.click(); modal.wait_for(state='hidden')
+    image='/local/chores4kids/icons/'+'a'*64+'.png'
+    assert icon_calls()==[['upload_task_icon',None,'scan 001'],['rename_task_icon',image,'Chicken scraps']]
+    assert page.evaluate('c._taskIcon')==image
+    # A failed rename keeps the name that was typed.
+    page.evaluate('c._openCustomIconModal()'); modal.get_by_role('button',name='Edit: Chicken scraps').click(); name.fill('Hens')
+    page.evaluate('window.failIcon=true'); save.click(); page.wait_for_timeout(50)
+    assert name.input_value()=='Hens' and page.evaluate('dialogs.splice(0)')==['Could not save the icon']
+    page.evaluate('window.failIcon=false'); save.click(); modal.get_by_role('button',name='Edit: Hens').wait_for()
+    modal.get_by_role('button',name='Delete: Hens').click(); modal.get_by_role('button',name='Edit: Hens').wait_for(state='detached')
+    assert page.evaluate('dialogs.splice(0)')==['Delete “Hens”?'] and icon_calls()[-1]==['delete_task_icon',image,None]
+    modal.get_by_role('button',name='Delete: Scraps').click(); page.wait_for_timeout(50); assert saved()==[]
+    print('PASS: custom icons can be uploaded and edited, in the card language')
     assert not external, external
     browser.close()
 server.shutdown()

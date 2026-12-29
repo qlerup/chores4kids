@@ -5,7 +5,7 @@ const vm=require('node:vm');
 const registry=new Map();
 class Element {requestUpdate(){}}
 const context=vm.createContext({LitElement:Element,html:(s,...v)=>({s,v}),css:(s,...v)=>({s,v}),
-  window:{},customElements:{define:(n,c)=>registry.set(n,c)},console,alert(){},
+  window:{},navigator:{language:'en'},customElements:{define:(n,c)=>registry.set(n,c)},console,alert(){},
   localStorage:{getItem:()=>null,setItem(){}},setTimeout,clearTimeout,Date});
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../src/chores4kids-card.js'),'utf8')
   .replace(/^import .*?;\s*/,''),context);
@@ -137,5 +137,20 @@ test('parent dashboard follows the signed-in user and saved role on each update'
   for (const [ids, admin, allowed] of [[[],false,false], [['parent'],false,true], [[],false,false], [[],true,true]]) {
     instance.hass = {language:'en',user:{...user,is_admin:admin},states:{'sensor.chores4kids_ui':{attributes:{parent_users:ids}}}};
     assert.equal(instance.render()==='management', allowed);
+  }
+});
+test('dates and error messages follow the card language', async () => {
+  const instance = Object.create(Card.prototype);
+  const alerts = [];
+  context.alert = message => alerts.push(message);
+  for (const [language, date, error] of [
+    ['en-NZ', /^Tue, 29 Dec 2026, 09:05:00$/, 'Could not approve the task: offline'],
+    ['da', /^tirs?\. (d\. )?29\. dec\. 2026/, 'Kunne ikke godkende opgaven: offline'],
+  ]) {
+    instance.hass = {language, states: {}, callService: async () => { throw new Error('offline'); }};
+    assert.match(instance._fmtDateTime(new Date(2026, 11, 29, 9, 5).getTime()).formatted, date);
+    instance.requestUpdate = () => {};
+    await instance._approve({id: 'task'});
+    assert.equal(alerts.pop(), error);
   }
 });
