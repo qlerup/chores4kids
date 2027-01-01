@@ -162,6 +162,59 @@ class AutomationTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(ValueError, "icon_not_found"):
                 await change
 
+    async def test_fastest_wins_claim_is_released_when_withdrawn(self):
+        dt.parse_datetime = lambda value: datetime.fromisoformat(value)
+        self.store.categories = []
+
+        async def race(**options):
+            self.store.tasks = []
+            await self.store.add_task("Dishes", 1, fastest_wins=True, **options)
+            for child in ("child", "other"):
+                await self.store.assign_task(self.store.tasks[0].id, child)
+            first, second = self.store.tasks[1:]
+            await self.store.set_task_status(first.id, "awaiting_approval")
+            self.assertEqual(second.fastest_wins_claimed_by_child_id, "child")
+            with self.assertRaisesRegex(ValueError, "task_already_claimed"):
+                await self.store.set_task_status(second.id, "awaiting_approval")
+            return first, second
+
+        def claims():
+            return {t.fastest_wins_claimed_by_child_id for t in self.store.tasks if t.assigned_to}
+
+        # Sent back by a parent: either child can now claim it.
+        first, second = await race()
+        await self.store.set_task_status(first.id, "assigned")
+        self.assertEqual(claims(), {None})
+        self.assertIsNone(second.fastest_wins_claimed_ts)
+        await self.store.set_task_status(second.id, "awaiting_approval")
+        self.assertEqual(claims(), {"other"})
+        with self.assertRaisesRegex(ValueError, "task_already_claimed"):
+            await self.store.set_task_status(first.id, "awaiting_approval")
+        # Resetting the copy of the child who lost leaves the winner's claim alone.
+        await self.store.set_task_status(first.id, "assigned")
+        self.assertEqual(claims(), {"other"})
+
+        # Deleted, or moved to another child, before it was approved.
+        first, second = await race()
+        await self.store.delete_task(first.id)
+        self.assertEqual(claims(), {None})
+        first, second = await race()
+        await self.store.assign_task(first.id, "other")
+        self.assertEqual(claims(), {None})
+
+        # A finished chore stays claimed when its copy is cleared away.
+        first, second = await race(skip_approval=True)
+        self.assertEqual(first.status, "approved")
+        await self.store.delete_task(first.id)
+        self.assertEqual(claims(), {"child"})
+
+        # Other chores and children are not affected.
+        first, second = await race()
+        unrelated = storage.replace(second, id="unrelated", fastest_wins_template_id="different")
+        self.store.tasks.append(unrelated)
+        await self.store.set_task_status(first.id, "assigned")
+        self.assertEqual(unrelated.fastest_wins_claimed_by_child_id, "child")
+
     async def test_confirm_done_reaches_assigned_copies(self):
         self.store.categories = []
         self.store.tasks = []

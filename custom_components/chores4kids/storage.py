@@ -1023,6 +1023,7 @@ class KidsChoresStore:
             return
         # If the task is already assigned, reassign it to the new child
         self._settle_penalty(t, dt_util.now())
+        self._release_fastest_wins_claim(t)
         t.assigned_to = child_id
         if t.penalty_points:
             t.created = datetime.now(timezone.utc).isoformat()
@@ -1030,6 +1031,43 @@ class KidsChoresStore:
         self._configure_penalty(t, None, None, True)
         t.status = STATUS_ASSIGNED
         await self.async_save()
+
+    @staticmethod
+    def _created_day(task: Task) -> Optional[date]:
+        try:
+            created = dt_util.parse_datetime(str(task.created)) or datetime.fromisoformat(str(task.created))
+            return dt_util.as_local(created).date()
+        except Exception:
+            return None
+
+    def _fastest_wins_siblings(self, task: Task) -> list[Task]:
+        """Return the other assigned copies competing for the same fastest-wins chore."""
+        day = self._created_day(task)
+        if day is None or not task.fastest_wins:
+            return []
+
+        def group(t: Task):
+            # Copies without a template id (older flows) are matched by their content.
+            return t.fastest_wins_template_id or (
+                str(t.title or "").strip().lower(), int(t.points or 0), str(t.due or "").strip())
+
+        return [t for t in self.tasks
+                if t.id != task.id and t.assigned_to and t.fastest_wins
+                and self._created_day(t) == day and group(t) == group(task)]
+
+    def _release_fastest_wins_claim(self, task: Task) -> None:
+        """Let every child compete again when the claiming child's copy is withdrawn."""
+        claimant = task.fastest_wins_claimed_by_child_id
+        if not claimant or claimant != task.assigned_to:
+            return
+        siblings = self._fastest_wins_siblings(task)
+        if any(t.assigned_to == claimant and t.status != STATUS_ASSIGNED for t in siblings):
+            return
+        for t in [task, *siblings]:
+            if t.fastest_wins_claimed_by_child_id == claimant:
+                t.fastest_wins_claimed_by_child_id = None
+                t.fastest_wins_claimed_by_child_name = None
+                t.fastest_wins_claimed_ts = None
 
     async def set_task_status(self, task_id: str, status: str, completed_ts: Optional[int] = None, child_id: Optional[str] = None) -> bool:
         if status not in STATUSES:
@@ -1045,18 +1083,6 @@ class KidsChoresStore:
             await self.approve_task(task_id)
             return True
 
-        def _local_created_date(task: Task):
-            created_raw = getattr(task, "created", None)
-            if not created_raw:
-                return None
-            try:
-                dt = dt_util.parse_datetime(str(created_raw))
-                if dt is None:
-                    dt = datetime.fromisoformat(str(created_raw))
-                return dt_util.as_local(dt).date()
-            except Exception:
-                return None
-
         def _claim_fastest_wins_if_needed(task: Task, next_status: str) -> bool:
             # Claim when moving away from 'assigned' (start or one-tap completion).
             if getattr(task, "status", None) != STATUS_ASSIGNED:
@@ -1065,47 +1091,9 @@ class KidsChoresStore:
                 return False
             if not bool(getattr(task, "fastest_wins", False)):
                 return False
-            day = _local_created_date(task)
-            if day is None:
+            if self._created_day(task) is None:
                 return False
-
-            tpl_id = getattr(task, "fastest_wins_template_id", None)
-            # Fallback grouping for tasks created as separate copies (e.g. repeat/multi-assign flows)
-            # where no template id was recorded.
-            sig = None
-            if not tpl_id:
-                sig = (
-                    str(getattr(task, "title", "") or "").strip().lower(),
-                    int(getattr(task, "points", 0) or 0),
-                    str(getattr(task, "due", "") or "").strip(),
-                )
-
-            siblings: list[Task] = []
-            for other in self.tasks:
-                if other.id == task.id:
-                    continue
-                if _local_created_date(other) != day:
-                    continue
-                # Only consider assigned copies (templates are unassigned)
-                if not getattr(other, "assigned_to", None):
-                    continue
-                if not bool(getattr(other, "fastest_wins", False)):
-                    continue
-                if tpl_id:
-                    if getattr(other, "fastest_wins_template_id", None) != tpl_id:
-                        continue
-                else:
-                    # Only group with other non-template-linked copies that match signature.
-                    if getattr(other, "fastest_wins_template_id", None):
-                        continue
-                    other_sig = (
-                        str(getattr(other, "title", "") or "").strip().lower(),
-                        int(getattr(other, "points", 0) or 0),
-                        str(getattr(other, "due", "") or "").strip(),
-                    )
-                    if other_sig != sig:
-                        continue
-                siblings.append(other)
+            siblings = self._fastest_wins_siblings(task)
 
             # Determine if the task has already been claimed by someone else.
             existing_claim_id: Optional[str] = None
@@ -1193,6 +1181,7 @@ class KidsChoresStore:
         # If a task is sent "back" to assigned, consider it (re)assigned today
         # so it appears as a current task for the child, regardless of original day.
         if status == STATUS_ASSIGNED:
+            self._release_fastest_wins_claim(t)
             t.created = datetime.now(timezone.utc).isoformat()
             t.bonus_completed_ts = None
             t.bonus_approved = False
@@ -1444,6 +1433,10 @@ class KidsChoresStore:
         await self.async_save()
 
     async def delete_task(self, task_id: str):
+        for t in self.tasks:
+            # An approved chore was done, so removing it must not reopen it for others.
+            if t.id == task_id and t.status != STATUS_APPROVED:
+                self._release_fastest_wins_claim(t)
         self.tasks = [t for t in self.tasks if t.id != task_id]
         self._prune_task_order()
         await self.async_save()
