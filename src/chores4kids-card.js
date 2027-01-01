@@ -104,7 +104,8 @@ const C4K_I18N = {
 		'btn.create_task': 'Create task', 'btn.update_task': 'Update task', 'btn.edit': 'Edit', 'editor.loaded_task': 'Editing existing task',
 		'section.unassigned': 'Unassigned tasks', 'btn.assign': 'Assign',
 		'section.tasks_per_child': 'Tasks per child',
-		'btn.start': 'Start', 'btn.back': 'Reassign', 'btn.awaiting': 'Awaiting', 'btn.approve': 'Approve', 'btn.approve_bonus': 'Approve bonus', 'btn.approve_all': 'Approve all', 'btn.approve_partial': 'Partial approve', 'lbl.approved': 'Approved',
+		'btn.start': 'Start', 'btn.undo': 'Undo', 'confirm.undo_approval': 'Undo “{title}” for {name}? The chore goes back on the list and any points it earned are taken back.', 'undo_approval.failed': 'Could not undo the chore',
+		'btn.back': 'Reassign', 'btn.awaiting': 'Awaiting', 'btn.approve': 'Approve', 'btn.approve_bonus': 'Approve bonus', 'btn.approve_all': 'Approve all', 'btn.approve_partial': 'Partial approve', 'lbl.approved': 'Approved',
 		'section.scoreboard': 'Scoreboard',
 		'confirm.delete_child': 'Delete {name}?', 'confirm.delete_task': 'Delete task?',
 		'alert.choose_child_first': 'Choose a child first',
@@ -302,6 +303,7 @@ const C4K_I18N = {
 		'btn.assign': 'Toewijzen',
 		'section.tasks_per_child': 'Taken per kind',
 		'btn.start': 'Start',
+		'btn.undo': 'Ongedaan maken', 'confirm.undo_approval': '“{title}” ongedaan maken voor {name}? De taak komt terug op de lijst en de verdiende punten worden afgetrokken.', 'undo_approval.failed': 'De taak kon niet ongedaan worden gemaakt',
 		'btn.back': 'Opnieuw toewijzen',
 		'btn.awaiting': 'In afwachting',
 		'btn.approve': 'Goedkeuren',
@@ -577,6 +579,7 @@ const C4K_I18N = {
 		'btn.assign': 'Ata',
 		'section.tasks_per_child': 'Çocuklara göre görevler',
 		'btn.start': 'Başlat',
+		'btn.undo': 'Geri al', 'confirm.undo_approval': '{name} için “{title}” geri alınsın mı? Görev listeye döner ve kazanılan puanlar geri alınır.', 'undo_approval.failed': 'Görev geri alınamadı',
 		'btn.back': 'Yeniden ata',
 		'btn.awaiting': 'Bekliyor',
 		'btn.approve': 'Onayla',
@@ -832,7 +835,8 @@ const C4K_I18N = {
 		'btn.create_task': 'Opret opgave', 'btn.update_task': 'Opdatér opgave', 'btn.edit': 'Redigér', 'editor.loaded_task': 'Redigerer eksisterende opgave',
 		'section.unassigned': 'Utildelte opgaver', 'btn.assign': 'Tildel',
 		'section.tasks_per_child': 'Opgaver pr. barn',
-		'btn.start': 'Start', 'btn.back': 'Gentildel', 'btn.awaiting': 'Afventer', 'btn.approve': 'Godkend', 'btn.approve_bonus': 'Godkend bonus', 'btn.approve_all': 'Godkend alle', 'btn.approve_partial': 'Delvis godkend', 'lbl.approved': 'Godkendt',
+		'btn.start': 'Start', 'btn.undo': 'Fortryd', 'confirm.undo_approval': 'Fortryd “{title}” for {name}? Opgaven kommer tilbage på listen, og de optjente point trækkes fra igen.', 'undo_approval.failed': 'Opgaven kunne ikke fortrydes',
+		'btn.back': 'Gentildel', 'btn.awaiting': 'Afventer', 'btn.approve': 'Godkend', 'btn.approve_bonus': 'Godkend bonus', 'btn.approve_all': 'Godkend alle', 'btn.approve_partial': 'Delvis godkend', 'lbl.approved': 'Godkendt',
 		'section.scoreboard': 'Scoreboard',
 		'confirm.delete_child': 'Slet {name}?', 'confirm.delete_task': 'Slet opgave?',
 		'alert.choose_child_first': 'Vælg et barn først',
@@ -980,7 +984,8 @@ const C4K_I18N = {
 			'select.assign_child':'Tilldela barn', 'ph.icon':'Ikon (mdi:...)', 'icon.choose':'Välj ikon','icon.clear':'Rensa ikon','icon.none':'Ingen','icon.search':'Sök ikon',
 			'btn.create_task':'Skapa uppgift','btn.update_task':'Uppdatera uppgift','btn.edit':'Redigera','editor.loaded_task':'Redigerar befintlig uppgift',
 			'section.unassigned':'Otilldelade uppgifter','btn.assign':'Tilldela','section.tasks_per_child':'Uppgifter per barn',
-			'btn.start':'Starta','btn.back':'Tilldela igen','btn.awaiting':'Väntar','btn.approve':'Godkänn','btn.approve_bonus':'Godkänn bonus','btn.approve_all':'Godkänn alla','btn.approve_partial':'Delvis godkänn','lbl.approved':'Godkänd',
+			'btn.start':'Starta','btn.undo': 'Ångra', 'confirm.undo_approval': 'Ångra “{title}” för {name}? Uppgiften hamnar på listan igen och intjänade poäng dras av.', 'undo_approval.failed': 'Uppgiften kunde inte ångras',
+		'btn.back':'Tilldela igen','btn.awaiting':'Väntar','btn.approve':'Godkänn','btn.approve_bonus':'Godkänn bonus','btn.approve_all':'Godkänn alla','btn.approve_partial':'Delvis godkänn','lbl.approved':'Godkänd',
 			'section.scoreboard':'Poängtavla', 'confirm.delete_child':'Ta bort {name}?','confirm.delete_task':'Ta bort uppgift?', 'alert.choose_child_first':'Välj ett barn först',
 			'ui.toggle_off_on':'Av/På', 'ui.persist_until_done':'Flytta ofärdig uppgift till nästa dag', 'ui.persist_help':'Ofärdig uppgift flyttas automatiskt till nästa dag', 'ui.quick_complete':'Klar med ett tryck', 'ui.skip_approval':'Hoppa över föräldragodkännande', 'ui.bonus_task':'Aktivera bonusuppgift',
 			'section.tasks':'Uppgifter', 'form.save':'Spara','form.add':'Lägg till','form.cancel':'Avbryt','form.close':'Stäng','form.clear':'Rensa',
@@ -1106,7 +1111,8 @@ const C4K_I18N = {
 			'select.assign_child':'Tildel barn', 'ph.icon':'Ikon (mdi:...)','icon.choose':'Velg ikon','icon.clear':'Fjern ikon','icon.none':'Ingen','icon.search':'Søk ikon',
 			'btn.create_task':'Opprett oppgave','btn.update_task':'Oppdater oppgave','btn.edit':'Rediger','editor.loaded_task':'Redigerer eksisterende oppgave',
 			'section.unassigned':'Ikke tildelte oppgaver','btn.assign':'Tildel','section.tasks_per_child':'Oppgaver per barn',
-			'btn.start':'Start','btn.back':'Tildel på nytt','btn.awaiting':'Avventer','btn.approve':'Godkjenn','btn.approve_bonus':'Godkjenn bonus','btn.approve_all':'Godkjenn alle','btn.approve_partial':'Delvis godkjenn','lbl.approved':'Godkjent',
+			'btn.start':'Start','btn.undo': 'Angre', 'confirm.undo_approval': 'Angre “{title}” for {name}? Oppgaven kommer tilbake på listen, og opptjente poeng trekkes fra.', 'undo_approval.failed': 'Oppgaven kunne ikke angres',
+		'btn.back':'Tildel på nytt','btn.awaiting':'Avventer','btn.approve':'Godkjenn','btn.approve_bonus':'Godkjenn bonus','btn.approve_all':'Godkjenn alle','btn.approve_partial':'Delvis godkjenn','lbl.approved':'Godkjent',
 			'section.scoreboard':'Poengtavle','confirm.delete_child':'Slette {name}?','confirm.delete_task':'Slette oppgave?','alert.choose_child_first':'Velg et barn først',
 			'ui.toggle_off_on':'Av/På', 'ui.persist_until_done':'Flytt uferdig oppgave til neste dag', 'ui.persist_help':'Uferdig oppgave flyttes automatisk til neste dag', 'ui.quick_complete':'Ferdig med ett trykk', 'ui.skip_approval':'Hopp over foreldregodkjenning', 'ui.bonus_task':'Aktiver bonusoppgave',
 			'section.tasks':'Oppgaver','form.save':'Lagre','form.add':'Legg til','form.cancel':'Avbryt','form.close':'Lukk','form.clear':'Tøm',
@@ -1232,7 +1238,8 @@ const C4K_I18N = {
 			'select.assign_child':'Kind zuweisen','ph.icon':'Symbol (mdi:...)','icon.choose':'Symbol wählen','icon.clear':'Symbol entfernen','icon.none':'Keins','icon.search':'Symbol suchen',
 			'btn.create_task':'Aufgabe erstellen','btn.update_task':'Aufgabe aktualisieren','btn.edit':'Bearbeiten','editor.loaded_task':'Vorhandene Aufgabe bearbeiten',
 			'section.unassigned':'Nicht zugewiesene Aufgaben','btn.assign':'Zuweisen','section.tasks_per_child':'Aufgaben pro Kind',
-			'btn.start':'Starten','btn.back':'Neu zuweisen','btn.awaiting':'Wartet','btn.approve':'Genehmigen','btn.approve_bonus':'Bonus genehmigen','btn.approve_all':'Alle genehmigen','btn.approve_partial':'Teilweise genehmigen','lbl.approved':'Genehmigt',
+			'btn.start':'Starten','btn.undo': 'Rückgängig', 'confirm.undo_approval': '„{title}“ für {name} rückgängig machen? Die Aufgabe kommt zurück auf die Liste und die verdienten Punkte werden abgezogen.', 'undo_approval.failed': 'Die Aufgabe konnte nicht rückgängig gemacht werden',
+		'btn.back':'Neu zuweisen','btn.awaiting':'Wartet','btn.approve':'Genehmigen','btn.approve_bonus':'Bonus genehmigen','btn.approve_all':'Alle genehmigen','btn.approve_partial':'Teilweise genehmigen','lbl.approved':'Genehmigt',
 			'section.scoreboard':'Bestenliste','confirm.delete_child':'{name} löschen?','confirm.delete_task':'Aufgabe löschen?','alert.choose_child_first':'Bitte zuerst ein Kind wählen',
 			'ui.toggle_off_on':'Aus/An', 'ui.persist_until_done':'Unfertige Aufgabe auf den nächsten Tag verschieben', 'ui.persist_help':'Unfertige Aufgabe wird automatisch auf den nächsten Tag verschoben', 'ui.quick_complete':'Mit einem Tip erledigen', 'ui.skip_approval':'Elternbestätigung überspringen', 'ui.bonus_task':'Bonusaufgabe aktivieren',
 			'section.tasks':'Aufgaben','form.save':'Speichern','form.add':'Hinzufügen','form.cancel':'Abbrechen','form.clear':'Leeren',
@@ -1358,7 +1365,8 @@ const C4K_I18N = {
 			'select.assign_child':'Asignar niño', 'ph.icon':'Icono (mdi:...)','icon.choose':'Elegir icono','icon.clear':'Quitar icono','icon.none':'Ninguno','icon.search':'Buscar icono',
 			'btn.create_task':'Crear tarea','btn.update_task':'Actualizar tarea','btn.edit':'Editar','editor.loaded_task':'Editando tarea existente',
 			'section.unassigned':'Tareas sin asignar','btn.assign':'Asignar','section.tasks_per_child':'Tareas por niño',
-			'btn.start':'Iniciar','btn.back':'Reasignar','btn.awaiting':'En espera','btn.approve':'Aprobar','btn.approve_bonus':'Aprobar bono','btn.approve_all':'Aprobar todo','btn.approve_partial':'Aprobar parcial','lbl.approved':'Aprobada',
+			'btn.start':'Iniciar','btn.undo': 'Deshacer', 'confirm.undo_approval': '¿Deshacer “{title}” de {name}? La tarea vuelve a la lista y se retiran los puntos ganados.', 'undo_approval.failed': 'No se pudo deshacer la tarea',
+		'btn.back':'Reasignar','btn.awaiting':'En espera','btn.approve':'Aprobar','btn.approve_bonus':'Aprobar bono','btn.approve_all':'Aprobar todo','btn.approve_partial':'Aprobar parcial','lbl.approved':'Aprobada',
 			'section.scoreboard':'Marcador','confirm.delete_child':'¿Eliminar a {name}?','confirm.delete_task':'¿Eliminar tarea?','alert.choose_child_first':'Elige un niño primero',
 			'ui.toggle_off_on':'Apagado/Encendido', 'ui.persist_until_done':'Pasar tarea no terminada al día siguiente', 'ui.persist_help':'La tarea no terminada se moverá automáticamente al día siguiente', 'ui.quick_complete':'Completar con un toque', 'ui.skip_approval':'Omitir aprobación de padres', 'ui.bonus_task':'Activar tarea de bono',
 			'section.tasks':'Tareas','form.save':'Guardar','form.add':'Añadir','form.cancel':'Cancelar','form.clear':'Borrar',
@@ -1484,7 +1492,8 @@ const C4K_I18N = {
 			'select.assign_child':'Attribuer un enfant','ph.icon':'Icône (mdi:...)','icon.choose':'Choisir une icône','icon.clear':'Effacer l’icône','icon.none':'Aucune','icon.search':'Rechercher une icône',
 			'btn.create_task':'Créer la tâche','btn.update_task':'Mettre à jour la tâche','btn.edit':'Modifier','editor.loaded_task':'Modification d’une tâche existante',
 			'section.unassigned':'Tâches non attribuées','btn.assign':'Attribuer','section.tasks_per_child':'Tâches par enfant',
-			'btn.start':'Démarrer','btn.back':'Réattribuer','btn.awaiting':'En attente','btn.approve':'Approuver','btn.approve_bonus':'Approuver le bonus','btn.approve_all':'Tout approuver','btn.approve_partial':'Approuver partiellement','lbl.approved':'Approuvée',
+			'btn.start':'Démarrer','btn.undo': 'Annuler la validation', 'confirm.undo_approval': 'Annuler la validation de « {title} » pour {name} ? La tâche revient dans la liste et les points gagnés sont retirés.', 'undo_approval.failed': 'Impossible d’annuler la validation',
+		'btn.back':'Réattribuer','btn.awaiting':'En attente','btn.approve':'Approuver','btn.approve_bonus':'Approuver le bonus','btn.approve_all':'Tout approuver','btn.approve_partial':'Approuver partiellement','lbl.approved':'Approuvée',
 			'section.scoreboard':'Classement','confirm.delete_child':'Supprimer {name} ?','confirm.delete_task':'Supprimer la tâche ?','alert.choose_child_first':'Veuillez d’abord choisir un enfant',
 			'ui.toggle_off_on':'Arrêt/Marche', 'ui.persist_until_done':'Reporter la tâche inachevée au lendemain', 'ui.persist_help':'La tâche inachevée est automatiquement reportée au lendemain', 'ui.quick_complete':'Terminer en un clic', 'ui.skip_approval':'Ignorer l’approbation des parents', 'ui.bonus_task':'Activer la tâche bonus',
 			'section.tasks':'Tâches','form.save':'Enregistrer','form.add':'Ajouter','form.cancel':'Annuler','form.clear':'Effacer',
@@ -1610,7 +1619,8 @@ const C4K_I18N = {
 			'select.assign_child':'Määritä lapsi','ph.icon':'Kuvake (mdi:...)','icon.choose':'Valitse kuvake','icon.clear':'Poista kuvake','icon.none':'Ei mitään','icon.search':'Hae kuvaketta',
 			'btn.create_task':'Luo tehtävä','btn.update_task':'Päivitä tehtävä','btn.edit':'Muokkaa','editor.loaded_task':'Muokataan olemassa olevaa tehtävää',
 			'section.unassigned':'Määrittämättömät tehtävät','btn.assign':'Määritä','section.tasks_per_child':'Tehtävät per lapsi',
-			'btn.start':'Aloita','btn.back':'Määritä uudelleen','btn.awaiting':'Odottaa','btn.approve':'Hyväksy','btn.approve_bonus':'Hyväksy bonus','btn.approve_all':'Hyväksy kaikki','btn.approve_partial':'Osittainen hyväksyntä','lbl.approved':'Hyväksytty',
+			'btn.start':'Aloita','btn.undo': 'Kumoa', 'confirm.undo_approval': 'Kumotaanko “{title}” ({name})? Tehtävä palaa listalle ja siitä saadut pisteet poistetaan.', 'undo_approval.failed': 'Tehtävää ei voitu kumota',
+		'btn.back':'Määritä uudelleen','btn.awaiting':'Odottaa','btn.approve':'Hyväksy','btn.approve_bonus':'Hyväksy bonus','btn.approve_all':'Hyväksy kaikki','btn.approve_partial':'Osittainen hyväksyntä','lbl.approved':'Hyväksytty',
 			'section.scoreboard':'Pistetaulukko','confirm.delete_child':'Poistetaanko {name}?','confirm.delete_task':'Poistetaanko tehtävä?','alert.choose_child_first':'Valitse ensin lapsi',
 			'ui.toggle_off_on':'Pois/Päällä', 'ui.persist_until_done':'Siirrä keskeneräinen tehtävä seuraavalle päivälle', 'ui.persist_help':'Keskeneräinen tehtävä siirtyy automaattisesti seuraavalle päivälle', 'ui.quick_complete':'Valmis yhdellä painalluksella', 'ui.skip_approval':'Ohita vanhemman hyväksyntä', 'ui.bonus_task':'Ota bonus-tehtävä käyttöön',
 			'section.tasks':'Tehtävät','form.save':'Tallenna','form.add':'Lisää','form.cancel':'Peruuta','form.clear':'Tyhjennä',
@@ -1736,7 +1746,8 @@ const C4K_I18N = {
 			'select.assign_child':'Assegna bambino','ph.icon':'Icona (mdi:...)','icon.choose':'Scegli icona','icon.clear':'Rimuovi icona','icon.none':'Nessuna','icon.search':'Cerca icona',
 			'btn.create_task':'Crea attività','btn.update_task':'Aggiorna attività','btn.edit':'Modifica','editor.loaded_task':'Modifica attività esistente',
 			'section.unassigned':'Attività non assegnate','btn.assign':'Assegna','section.tasks_per_child':'Attività per bambino',
-			'btn.start':'Avvia','btn.back':'Riassegna','btn.awaiting':'In attesa','btn.approve':'Approva','btn.approve_bonus':'Approva bonus','btn.approve_all':'Approva tutto','btn.approve_partial':'Approva parzialmente','lbl.approved':'Approvato',
+			'btn.start':'Avvia','btn.undo': 'Annulla completamento', 'confirm.undo_approval': 'Annullare il completamento di “{title}” per {name}? L’attività torna nell’elenco e i punti guadagnati vengono tolti.', 'undo_approval.failed': 'Impossibile annullare il completamento',
+		'btn.back':'Riassegna','btn.awaiting':'In attesa','btn.approve':'Approva','btn.approve_bonus':'Approva bonus','btn.approve_all':'Approva tutto','btn.approve_partial':'Approva parzialmente','lbl.approved':'Approvato',
 			'section.scoreboard':'Classifica','confirm.delete_child':'Eliminare {name}?','confirm.delete_task':'Eliminare attività?','alert.choose_child_first':'Scegli prima un bambino',
 			'ui.toggle_off_on':'Spento/Acceso', 'ui.persist_until_done':'Sposta l’attività non completata al giorno successivo', 'ui.persist_help':'L’attività non completata verrà spostata automaticamente al giorno successivo', 'ui.quick_complete':'Completa con un tocco', 'ui.skip_approval':'Salta approvazione genitori', 'ui.bonus_task':'Attiva attività bonus',
 			'section.tasks':'Attività','form.save':'Salva','form.add':'Aggiungi','form.cancel':'Annulla','form.clear':'Cancella',
@@ -3080,6 +3091,23 @@ class Chores4KidsDevCard extends LitElement {
 		if (t?.status !== 'approved') return '';
 		return html`<button class="btn-primary" ?disabled=${this._isTaskBusy(t.id)} @click=${()=>this._approveBonusOnly(t)}>${this._t('btn.approve_bonus')}</button>`;
 	}
+	_renderUndoBtn(t){
+		if (t?.status !== 'approved' || !t.assigned_to) return '';
+		return html`<button class="btn-ghost" ?disabled=${this._isTaskBusy(t.id)} @click=${()=>this._undoApproval(t)}>${this._t('btn.undo')}</button>`;
+	}
+	async _undoApproval(t){
+		if (this._isTaskBusy(t.id) || !confirm(this._t('confirm.undo_approval',{title:t.title,name:t.assigned_to_name||''}))) return;
+		this._setTaskBusy(t.id, true);
+		try{
+			await this.hass.callService('chores4kids','undo_approval',{ task_id: t.id });
+			this._clearCompleted(t.id);
+			this._setBonusVisualState(t.id, 'assigned');
+		} catch {
+			alert(this._t('undo_approval.failed'));
+		} finally {
+			this._setTaskBusy(t.id, false);
+		}
+	}
 	async _loadHistory() {
 		const request = this._historyRequest = (this._historyRequest || 0) + 1;
 		this._historySnapshot = this.hass?.states?.[this._idTasks];
@@ -3575,6 +3603,7 @@ class Chores4KidsDevCard extends LitElement {
 									${this._renderAwaitingActions(t)}
 								` : html`
 									${this._renderBonusApproveBtn(t)}
+									${this._renderUndoBtn(t)}
 									${this._canManualReassign(t) ? html`<button class="btn-ghost" @click=${()=>this._manualReassign(t)}>${this._t('btn.back')}</button>`:''}
 									<button class="btn-danger" @click=${()=>this._deleteTask(t.id)}>${this._t('btn.delete')}</button>
 								`}

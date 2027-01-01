@@ -297,6 +297,32 @@ with sync_playwright() as p:
     }''')
     assert assigned==['yesterday','none'],assigned
     print('PASS: editing a repeating chore does not assign it again once finished')
+    # A parent can undo a chore that was approved without them.
+    page.set_viewport_size({'width':1280,'height':900})
+    page.evaluate('''() => {
+      const c=document.createElement('chores4kids-card'); c.setConfig({mode:'admin',admin_sections:['assigned','finished']});
+      window.c=c; window.undone=[]; window.asked=[]; window.answer=false; window.failUndo=false;
+      window.confirm=m=>{ asked.push(m); return answer; }; window.alert=m=>asked.push(m);
+      const now=new Date().toISOString();
+      const task=(id,status)=>({id,title:id,points:2,status,assigned_to:'izzy',assigned_to_name:'Izzy',skip_approval:true,created:now,categories:[]});
+      c.hass={user:{id:'u',is_admin:true},language:'en',
+        callService:async(d,s,data)=>{ if(s==='undo_approval'){ undone.push(data.task_id); if(failUndo) throw Error('offline'); } },
+        states:{'sensor.chores4kids_tasks':{entity_id:'sensor.chores4kids_tasks',attributes:{categories:[],tasks:[task('Scraps','approved'),task('Dishes','assigned')]}}}};
+      document.body.replaceChildren(c);
+    }''')
+    page.locator('chores4kids-card').get_by_text('Scraps').first.wait_for(state='attached')
+    page.evaluate("()=>c.shadowRoot.querySelectorAll('details').forEach(d=>d.open=true)")
+    undo=page.locator('chores4kids-card').get_by_role('button',name='Undo',exact=True)
+    undo.first.wait_for()
+    assert page.locator('chores4kids-card tr').filter(has_text='Dishes').get_by_role('button',name='Undo',exact=True).count()==0
+    if os.environ.get('UNDO_SHOT'): page.screenshot(path=os.environ['UNDO_SHOT'])
+    undo.first.click(); assert page.evaluate('undone')==[]
+    assert page.evaluate('asked.splice(0)')[0].startswith('Undo “Scraps” for Izzy?')
+    page.evaluate('answer=true'); undo.first.click(); page.wait_for_timeout(50)
+    assert page.evaluate('undone')==['Scraps']
+    page.evaluate('asked.length=0; failUndo=true'); undo.first.click(); page.wait_for_timeout(50)
+    assert page.evaluate('asked')[-1]=='Could not undo the chore' and undo.first.is_enabled()
+    print('PASS: parents can undo an approved chore')
     assert not external, external
     browser.close()
 server.shutdown()

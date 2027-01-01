@@ -137,6 +137,13 @@ approve_task:
       required: false
     task_id:
       required: true
+undo_approval:
+  description: Put an approved task back on the child's list and take back the points it earned. Use its assigned ID, or a repeating template ID together with child_id.
+  fields:
+    child_id:
+      required: false
+    task_id:
+      required: true
 approve_bonus_task:
   fields:
     task_id:

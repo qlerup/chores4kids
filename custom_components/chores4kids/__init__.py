@@ -605,6 +605,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await store.approve_task(call.data["task_id"], child_id=call.data.get("child_id"))
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
 
+    async def svc_undo_approval(call: ServiceCall):
+        await store.undo_approval(call.data["task_id"], child_id=call.data.get("child_id"))
+        async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
+
     async def svc_delete_task(call: ServiceCall):
         await store.delete_task(call.data["task_id"])
         async_dispatcher_send(hass, SIGNAL_DATA_UPDATED)
@@ -718,6 +722,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.services.async_register(DOMAIN, "assign_task", _parent_only(svc_assign_task))
     hass.services.async_register(DOMAIN, "set_task_status", svc_set_task_status)
     hass.services.async_register(DOMAIN, "approve_task", _parent_only(svc_approve_task))
+    hass.services.async_register(DOMAIN, "undo_approval", _parent_only(svc_undo_approval))
     hass.services.async_register(DOMAIN, "complete_bonus_task", svc_complete_bonus_task)
     hass.services.async_register(DOMAIN, "approve_bonus_task", _parent_only(svc_approve_bonus_task))
     hass.services.async_register(DOMAIN, "delete_task", _parent_only(svc_delete_task))

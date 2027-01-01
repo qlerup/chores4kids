@@ -1302,6 +1302,67 @@ class KidsChoresStore:
             self._add_earned_points(child, earned)
         await self.async_save()
 
+    def _remove_earned_points(self, child: Child, earned: int, approved_at: Optional[str]) -> None:
+        """Take back an award. A new month or week has its own totals, so leave those alone."""
+        child.points -= earned
+        child.lifetime_earned = max(0, int(child.lifetime_earned or 0) - earned)
+        try:
+            when = dt_util.as_local(datetime.fromisoformat(str(approved_at)))
+        except ValueError:
+            return
+        iso_year, iso_week, _ = when.isocalendar()
+        if child.last_earned_month == f"{when.year}-{when.month:02d}":
+            child.monthly_earned = max(0, int(child.monthly_earned or 0) - earned)
+        if child.last_earned_week == f"{iso_year}-W{iso_week:02d}":
+            child.weekly_earned = max(0, int(child.weekly_earned or 0) - earned)
+
+    def _remove_follow_up(self, task: Task) -> None:
+        """Remove the untouched copy that finishing this task created."""
+        def is_follow_up(t: Task) -> bool:
+            if (t.id == task.id or t.assigned_to != task.assigned_to or t.status != STATUS_ASSIGNED
+                    or t.repeat_template_id != task.repeat_template_id):
+                return False
+            if task.occurrence_renewed:
+                return t.extra_occurrence and t.title == task.title
+            # Chores with an early bonus get their next scheduled copy on approval.
+            return bool(task.repeat_template_id and t.early_bonus_enabled and t.due
+                        and t.due > (task.due or "") and t.created >= str(task.approved_at))
+
+        follow_up = next((t for t in self.tasks if is_follow_up(t)), None)
+        if follow_up:
+            self.tasks.remove(follow_up)
+            task.occurrence_renewed = False
+
+    async def undo_approval(self, task_id: str, child_id: Optional[str] = None):
+        """Put an approved task back on the child's list and take back what it earned."""
+        t = self._resolve_assigned_task(task_id, child_id)
+        if not t.assigned_to:
+            raise ValueError("task_not_assigned")
+        if t.status != STATUS_APPROVED:
+            raise ValueError("task_not_approved")
+        child = self._get_child(t.assigned_to)
+
+        kept = []
+        for row in self.activity_history:
+            if row.get("task_id") != t.id or row.get("status") != STATUS_APPROVED:
+                kept.append(row)
+                continue
+            bonus = row.get("bonus_title") is not None
+            earned = row.get("points")
+            if earned is None:  # Approved before exact awards were recorded
+                earned = t.bonus_points if bonus else t.points + t.time_bonus_awarded
+            self._remove_earned_points(child, int(earned or 0), t.bonus_approved_at if bonus else t.approved_at)
+        self.activity_history = kept
+
+        self._remove_follow_up(t)
+        # A deadline that is still ahead counts again. One that passed stays settled.
+        if t.penalty_deadline > dt_util.now().timestamp() * 1000:
+            t.penalty_settled = False
+        t.approved_at = None
+        t.time_bonus_awarded = 0
+        t.time_bonus_awarded_ts = None
+        await self.set_task_status(t.id, STATUS_ASSIGNED)
+
     async def approve_task(self, task_id: str, child_id: Optional[str] = None):
         t = self._resolve_assigned_task(task_id, child_id)
         if not t.assigned_to:
