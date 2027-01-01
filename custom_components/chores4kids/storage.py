@@ -125,6 +125,7 @@ class Task:
     multiple_per_day: bool = False
     extra_occurrence: bool = False
     occurrence_renewed: bool = False
+    follow_up_id: Optional[str] = None
     due_time: str = ""
     penalty_points: int = 0
     penalty_time: str = ""
@@ -173,6 +174,7 @@ class KidsChoresStore:
         # Migrate tasks: if early bonus was configured before the explicit toggle existed,
         # enable it automatically so behavior remains unchanged.
         raw_tasks = list(data.get("tasks", []) or [])
+        follow_ups = data.get("task_follow_ups") or {}
         confirm_ids = set(data.get("confirm_done_task_ids") or [])
         migrated: list[Task] = []
         for t in raw_tasks:
@@ -184,7 +186,8 @@ class KidsChoresStore:
             except Exception:
                 # Best-effort migration; fall back to dataclass defaults
                 pass
-            migrated.append(Task(**{**t, "confirm_done": t.get("confirm_done", t["id"] in confirm_ids)}))
+            migrated.append(Task(**{**t, "follow_up_id": follow_ups.get(t["id"]),
+                                    "confirm_done": t.get("confirm_done", t["id"] in confirm_ids)}))
         self.tasks = migrated
         raw_order = data.get("task_order")
         self.task_order = {
@@ -276,7 +279,8 @@ class KidsChoresStore:
             "version": STORAGE_VERSION,
             "children": [asdict(c) for c in self.children],
             # 3.5.0 unpacks each task into its dataclass and rejects new fields.
-            "tasks": [{k: v for k, v in asdict(t).items() if k != "confirm_done"} for t in self.tasks],
+            "tasks": [{k: v for k, v in asdict(t).items() if k not in ("confirm_done", "follow_up_id")} for t in self.tasks],
+            "task_follow_ups": {t.id: t.follow_up_id for t in self.tasks if t.follow_up_id},
             "confirm_done_task_ids": [t.id for t in self.tasks if t.confirm_done],
             "activity_history": self.activity_history.copy(),
             "task_order": {cid: list(keys) for cid, keys in self.task_order.items()},
@@ -1023,6 +1027,7 @@ class KidsChoresStore:
             return
         # If the task is already assigned, reassign it to the new child
         self._settle_penalty(t, dt_util.now())
+        self._release_fastest_wins_claim(t)
         t.assigned_to = child_id
         if t.penalty_points:
             t.created = datetime.now(timezone.utc).isoformat()
@@ -1030,6 +1035,43 @@ class KidsChoresStore:
         self._configure_penalty(t, None, None, True)
         t.status = STATUS_ASSIGNED
         await self.async_save()
+
+    @staticmethod
+    def _created_day(task: Task) -> Optional[date]:
+        try:
+            created = dt_util.parse_datetime(str(task.created)) or datetime.fromisoformat(str(task.created))
+            return dt_util.as_local(created).date()
+        except Exception:
+            return None
+
+    def _fastest_wins_siblings(self, task: Task) -> list[Task]:
+        """Return the other assigned copies competing for the same fastest-wins chore."""
+        day = self._created_day(task)
+        if day is None or not task.fastest_wins:
+            return []
+
+        def group(t: Task):
+            # Copies without a template id (older flows) are matched by their content.
+            return t.fastest_wins_template_id or (
+                str(t.title or "").strip().lower(), int(t.points or 0), str(t.due or "").strip())
+
+        return [t for t in self.tasks
+                if t.id != task.id and t.assigned_to and t.fastest_wins
+                and self._created_day(t) == day and group(t) == group(task)]
+
+    def _release_fastest_wins_claim(self, task: Task) -> None:
+        """Let every child compete again when the claiming child's copy is withdrawn."""
+        claimant = task.fastest_wins_claimed_by_child_id
+        if not claimant or claimant != task.assigned_to:
+            return
+        siblings = self._fastest_wins_siblings(task)
+        if any(t.assigned_to == claimant and t.status != STATUS_ASSIGNED for t in siblings):
+            return
+        for t in [task, *siblings]:
+            if t.fastest_wins_claimed_by_child_id == claimant:
+                t.fastest_wins_claimed_by_child_id = None
+                t.fastest_wins_claimed_by_child_name = None
+                t.fastest_wins_claimed_ts = None
 
     async def set_task_status(self, task_id: str, status: str, completed_ts: Optional[int] = None, child_id: Optional[str] = None) -> bool:
         if status not in STATUSES:
@@ -1045,18 +1087,6 @@ class KidsChoresStore:
             await self.approve_task(task_id)
             return True
 
-        def _local_created_date(task: Task):
-            created_raw = getattr(task, "created", None)
-            if not created_raw:
-                return None
-            try:
-                dt = dt_util.parse_datetime(str(created_raw))
-                if dt is None:
-                    dt = datetime.fromisoformat(str(created_raw))
-                return dt_util.as_local(dt).date()
-            except Exception:
-                return None
-
         def _claim_fastest_wins_if_needed(task: Task, next_status: str) -> bool:
             # Claim when moving away from 'assigned' (start or one-tap completion).
             if getattr(task, "status", None) != STATUS_ASSIGNED:
@@ -1065,47 +1095,9 @@ class KidsChoresStore:
                 return False
             if not bool(getattr(task, "fastest_wins", False)):
                 return False
-            day = _local_created_date(task)
-            if day is None:
+            if self._created_day(task) is None:
                 return False
-
-            tpl_id = getattr(task, "fastest_wins_template_id", None)
-            # Fallback grouping for tasks created as separate copies (e.g. repeat/multi-assign flows)
-            # where no template id was recorded.
-            sig = None
-            if not tpl_id:
-                sig = (
-                    str(getattr(task, "title", "") or "").strip().lower(),
-                    int(getattr(task, "points", 0) or 0),
-                    str(getattr(task, "due", "") or "").strip(),
-                )
-
-            siblings: list[Task] = []
-            for other in self.tasks:
-                if other.id == task.id:
-                    continue
-                if _local_created_date(other) != day:
-                    continue
-                # Only consider assigned copies (templates are unassigned)
-                if not getattr(other, "assigned_to", None):
-                    continue
-                if not bool(getattr(other, "fastest_wins", False)):
-                    continue
-                if tpl_id:
-                    if getattr(other, "fastest_wins_template_id", None) != tpl_id:
-                        continue
-                else:
-                    # Only group with other non-template-linked copies that match signature.
-                    if getattr(other, "fastest_wins_template_id", None):
-                        continue
-                    other_sig = (
-                        str(getattr(other, "title", "") or "").strip().lower(),
-                        int(getattr(other, "points", 0) or 0),
-                        str(getattr(other, "due", "") or "").strip(),
-                    )
-                    if other_sig != sig:
-                        continue
-                siblings.append(other)
+            siblings = self._fastest_wins_siblings(task)
 
             # Determine if the task has already been claimed by someone else.
             existing_claim_id: Optional[str] = None
@@ -1193,6 +1185,7 @@ class KidsChoresStore:
         # If a task is sent "back" to assigned, consider it (re)assigned today
         # so it appears as a current task for the child, regardless of original day.
         if status == STATUS_ASSIGNED:
+            self._release_fastest_wins_claim(t)
             t.created = datetime.now(timezone.utc).isoformat()
             t.bonus_completed_ts = None
             t.bonus_approved = False
@@ -1204,13 +1197,14 @@ class KidsChoresStore:
         if task.occurrence_renewed:
             return
         successor = replace(
-            task, id=str(uuid4()), extra_occurrence=True, status=STATUS_ASSIGNED, penalty_deadline=0, penalty_settled=True,
+            task, id=str(uuid4()), follow_up_id=None, extra_occurrence=True, status=STATUS_ASSIGNED, penalty_deadline=0, penalty_settled=True,
             created=datetime.now(timezone.utc).isoformat(), approved_at=None,
             completed_ts=None, carried_over=False, bonus_completed_ts=None,
             bonus_approved=False, bonus_approved_at=None, time_bonus_awarded=0,
             time_bonus_awarded_ts=None,
         )
         self.tasks.append(successor)
+        task.follow_up_id = successor.id
         task.occurrence_renewed = True
 
     def _add_earned_points(self, child: Child, earned: int) -> None:
@@ -1312,6 +1306,64 @@ class KidsChoresStore:
         if earned:
             self._add_earned_points(child, earned)
         await self.async_save()
+
+    def _remove_earned_points(self, child: Child, earned: int, approved_at: Optional[str]) -> None:
+        """Take back an award. A new month or week has its own totals, so leave those alone."""
+        child.points -= earned
+        child.lifetime_earned = max(0, int(child.lifetime_earned or 0) - earned)
+        try:
+            when = dt_util.as_local(datetime.fromisoformat(str(approved_at)))
+        except ValueError:
+            return
+        iso_year, iso_week, _ = when.isocalendar()
+        if child.last_earned_month == f"{when.year}-{when.month:02d}":
+            child.monthly_earned = max(0, int(child.monthly_earned or 0) - earned)
+        if child.last_earned_week == f"{iso_year}-W{iso_week:02d}":
+            child.weekly_earned = max(0, int(child.weekly_earned or 0) - earned)
+
+    def _remove_follow_up(self, task: Task) -> None:
+        """Remove the untouched copy that finishing this task created."""
+        # Older approvals have no link. Never guess based on a title or due date.
+        if not task.follow_up_id:
+            return
+        follow_up = next((t for t in self.tasks if t.id == task.follow_up_id), None)
+        if (follow_up and follow_up.status == STATUS_ASSIGNED
+                and follow_up.assigned_to == task.assigned_to
+                and follow_up.repeat_template_id == task.repeat_template_id):
+            self.tasks.remove(follow_up)
+            self._prune_task_order()
+            task.occurrence_renewed = False
+            task.follow_up_id = None
+
+    async def undo_approval(self, task_id: str, child_id: Optional[str] = None):
+        """Put an approved task back on the child's list and take back what it earned."""
+        t = self._resolve_assigned_task(task_id, child_id)
+        if not t.assigned_to:
+            raise ValueError("task_not_assigned")
+        if t.status != STATUS_APPROVED:
+            raise ValueError("task_not_approved")
+        child = self._get_child(t.assigned_to)
+
+        kept = []
+        for row in self.activity_history:
+            if row.get("task_id") != t.id or row.get("status") != STATUS_APPROVED:
+                kept.append(row)
+                continue
+            bonus = row.get("bonus_title") is not None
+            earned = row.get("points")
+            if earned is None:  # Approved before exact awards were recorded
+                earned = t.bonus_points if bonus else t.points + t.time_bonus_awarded
+            self._remove_earned_points(child, int(earned or 0), t.bonus_approved_at if bonus else t.approved_at)
+        self.activity_history = kept
+
+        self._remove_follow_up(t)
+        # A deadline that is still ahead counts again. One that passed stays settled.
+        if t.penalty_deadline > dt_util.now().timestamp() * 1000:
+            t.penalty_settled = False
+        t.approved_at = None
+        t.time_bonus_awarded = 0
+        t.time_bonus_awarded_ts = None
+        await self.set_task_status(t.id, STATUS_ASSIGNED)
 
     async def approve_task(self, task_id: str, child_id: Optional[str] = None):
         t = self._resolve_assigned_task(task_id, child_id)
@@ -1438,12 +1490,17 @@ class KidsChoresStore:
                         inst.bonus_points = int(getattr(template, "bonus_points", 0) or 0)
                         inst.due_time = template.due_time
                         self._configure_penalty(inst, template.penalty_points, template.penalty_time)
+                        t.follow_up_id = inst.id
                         self.tasks.append(inst)
         except Exception:
             pass
         await self.async_save()
 
     async def delete_task(self, task_id: str):
+        for t in self.tasks:
+            # An approved chore was done, so removing it must not reopen it for others.
+            if t.id == task_id and t.status != STATUS_APPROVED:
+                self._release_fastest_wins_claim(t)
         self.tasks = [t for t in self.tasks if t.id != task_id]
         self._prune_task_order()
         await self.async_save()

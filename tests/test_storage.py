@@ -162,6 +162,154 @@ class AutomationTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(ValueError, "icon_not_found"):
                 await change
 
+    async def test_fastest_wins_claim_is_released_when_withdrawn(self):
+        dt.parse_datetime = lambda value: datetime.fromisoformat(value)
+        self.store.categories = []
+
+        async def race(**options):
+            self.store.tasks = []
+            await self.store.add_task("Dishes", 1, fastest_wins=True, **options)
+            for child in ("child", "other"):
+                await self.store.assign_task(self.store.tasks[0].id, child)
+            first, second = self.store.tasks[1:]
+            await self.store.set_task_status(first.id, "awaiting_approval")
+            self.assertEqual(second.fastest_wins_claimed_by_child_id, "child")
+            with self.assertRaisesRegex(ValueError, "task_already_claimed"):
+                await self.store.set_task_status(second.id, "awaiting_approval")
+            return first, second
+
+        def claims():
+            return {t.fastest_wins_claimed_by_child_id for t in self.store.tasks if t.assigned_to}
+
+        # Sent back by a parent: either child can now claim it.
+        first, second = await race()
+        await self.store.set_task_status(first.id, "assigned")
+        self.assertEqual(claims(), {None})
+        self.assertIsNone(second.fastest_wins_claimed_ts)
+        await self.store.set_task_status(second.id, "awaiting_approval")
+        self.assertEqual(claims(), {"other"})
+        with self.assertRaisesRegex(ValueError, "task_already_claimed"):
+            await self.store.set_task_status(first.id, "awaiting_approval")
+        # Resetting the copy of the child who lost leaves the winner's claim alone.
+        await self.store.set_task_status(first.id, "assigned")
+        self.assertEqual(claims(), {"other"})
+
+        # Deleted, or moved to another child, before it was approved.
+        first, second = await race()
+        await self.store.delete_task(first.id)
+        self.assertEqual(claims(), {None})
+        first, second = await race()
+        await self.store.assign_task(first.id, "other")
+        self.assertEqual(claims(), {None})
+
+        # A finished chore stays claimed when its copy is cleared away.
+        first, second = await race(skip_approval=True)
+        self.assertEqual(first.status, "approved")
+        await self.store.delete_task(first.id)
+        self.assertEqual(claims(), {"child"})
+
+        # Other chores and children are not affected.
+        first, second = await race()
+        unrelated = storage.replace(second, id="unrelated", fastest_wins_template_id="different")
+        self.store.tasks.append(unrelated)
+        await self.store.set_task_status(first.id, "assigned")
+        self.assertEqual(unrelated.fastest_wins_claimed_by_child_id, "child")
+
+    async def test_undo_takes_back_everything_an_approval_did(self):
+        dt.parse_datetime = lambda value: datetime.fromisoformat(value)
+        child, task = self.child, self.instance
+        with self.assertRaisesRegex(ValueError, "task_not_approved"):
+            await self.store.undo_approval(task.id)
+        await self.store.set_task_status("instance", "awaiting_approval")
+        with self.assertRaisesRegex(ValueError, "task_not_approved"):
+            await self.store.undo_approval(task.id)
+        await self.store.set_task_status("instance", "assigned")
+
+        # Main chore, its time bonus and its bonus task, without parent approval.
+        child.points = 3
+        task.skip_approval = True
+        task.time_bonus_enabled, task.time_bonus_before, task.time_bonus_points = True, "23:59", 2
+        task.bonus_enabled, task.bonus_title, task.bonus_points = True, "Extra", 4
+        task.penalty_points, task.penalty_deadline = 1, int((dt.now().timestamp() + 3600) * 1000)
+        self.store.activity_history = [{"task_id": "another", "status": "approved", "points": 7}]
+        await self.store.set_task_status(task.id, "awaiting_approval")
+        await self.store.set_task_bonus_completed(task.id)
+        earned = child.points - 3
+        self.assertGreaterEqual(earned, 9)
+        self.assertEqual(len(self.store.activity_history), 3)
+        task.points = 50  # A later edit must not change what is taken back.
+        await self.store.undo_approval(task.id)
+        self.assertEqual((child.points, child.lifetime_earned, child.monthly_earned, child.weekly_earned), (3, 0, 0, 0))
+        self.assertEqual([r["task_id"] for r in self.store.activity_history], ["another"])
+        self.assertEqual((task.status, task.approved_at, task.completed_ts, task.bonus_completed_ts,
+                          task.bonus_approved, task.time_bonus_awarded, task.penalty_settled),
+                         ("assigned", None, None, None, False, 0, False))
+        with self.assertRaisesRegex(ValueError, "task_not_approved"):
+            await self.store.undo_approval(task.id)
+        self.assertEqual(child.points, 3)
+
+        # Totals of a newer week and month are left alone.
+        await self.store.set_task_status(task.id, "awaiting_approval")
+        child.last_earned_month = child.last_earned_week = "later"
+        child.monthly_earned = child.weekly_earned = 6
+        await self.store.undo_approval(task.id)
+        self.assertEqual((child.points, child.monthly_earned, child.weekly_earned), (3, 6, 6))
+
+    async def test_undo_reopens_a_fastest_wins_chore_without_approval(self):
+        dt.parse_datetime = lambda value: datetime.fromisoformat(value)
+        self.store.categories, self.store.tasks = [], []
+        await self.store.add_task("Scraps", 2, fastest_wins=True, skip_approval=True)
+        for child in ("child", "other"):
+            await self.store.assign_task(self.store.tasks[0].id, child)
+        first, second = self.store.tasks[1:]
+        await self.store.set_task_status(first.id, "awaiting_approval")
+        self.assertEqual(self.child.points, 2)
+        await self.store.undo_approval(first.id)
+        self.assertEqual(self.child.points, 0)
+        await self.store.set_task_status(second.id, "awaiting_approval")
+        self.assertEqual(second.status, "approved")
+        self.assertEqual(first.fastest_wins_claimed_by_child_id, "other")
+
+    async def test_undo_preserves_later_occurrences(self):
+        self.instance.multiple_per_day = self.instance.skip_approval = True
+        await self.store.set_task_status("instance", "awaiting_approval")
+        second = self.store.tasks[-1]
+        await self.store.set_task_status(second.id, "awaiting_approval")
+        third = self.store.tasks[-1]
+        await self.store.undo_approval("instance")
+        self.assertIn(third, self.store.tasks)
+        await self.store.undo_approval(second.id)
+        self.assertNotIn(third, self.store.tasks)
+
+    async def test_undo_removes_the_copy_that_finishing_created(self):
+        dt.parse_datetime = lambda value: datetime.fromisoformat(value)
+        # Several times a day: one copy stays open, not two.
+        self.instance.multiple_per_day = self.instance.skip_approval = True
+        for _ in range(2):
+            await self.store.set_task_status("instance", "awaiting_approval")
+            self.assertEqual(len(self.store.tasks), 3)
+            await self.store.undo_approval("instance")
+            self.assertEqual(self.store.tasks, [self.template, self.instance])
+        # A next copy that was already started is kept, and no further one appears.
+        await self.store.set_task_status("instance", "awaiting_approval")
+        await self.store.set_task_status(self.store.tasks[-1].id, "in_progress")
+        await self.store.undo_approval("instance")
+        await self.store.set_task_status("instance", "awaiting_approval")
+        self.assertEqual(len(self.store.tasks), 3)
+
+        # Early bonus: the next scheduled copy is created on approval.
+        today = dt.now().date()
+        for t in (self.template, self.instance):
+            t.multiple_per_day = t.occurrence_renewed = False
+            t.early_bonus_enabled, t.early_bonus_days, t.early_bonus_points = True, 1, 1
+        self.template.repeat_days = list(range(7))
+        self.instance.status, self.instance.approved_at, self.instance.due = "assigned", None, today.isoformat()
+        self.store.tasks = [self.template, self.instance]
+        await self.store.set_task_status("instance", "awaiting_approval")
+        self.assertEqual(len(self.store.tasks), 3)
+        await self.store.undo_approval("instance")
+        self.assertEqual(self.store.tasks, [self.template, self.instance])
+
     async def test_confirm_done_reaches_assigned_copies(self):
         self.store.categories = []
         self.store.tasks = []

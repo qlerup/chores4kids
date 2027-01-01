@@ -27,6 +27,12 @@ When Emma taps **Task done** for *Feed the dog*, the card asks whether she has f
 
 The question appears only in the dashboard card. Home Assistant automations and direct service calls continue to work without a prompt.
 
+## Undo a finished chore
+
+If a child finishes a chore by mistake and it has already been approved, select **Undo** beside it in the parent card. This also works for chores with **Skip parent approval**. After you confirm, the chore goes back on the child’s list. Every point it earned is taken back, including early, time and bonus-task points, and its entry leaves **Activity history**.
+
+The child’s balance can go below zero if the points were already spent. Undo is available until the approved chore is cleared away after midnight.
+
 ## Set an optional due time
 
 Leave **Due time (optional)** empty for a chore that can be done at any time. For a school-day chore such as *Pack football kit*, enter **07:30** and select the repeat days as usual. Each scheduled copy carries that time. Parents see it beside the task, and children see it on their own cards, even when points are switched off.
@@ -101,5 +107,5 @@ The default is the 1st, including for existing monthly tasks. Choose the 31st fo
 
 - Add a bonus task with its own title and points. Complete the main task first, then the bonus. Parents can review the bonus along with the main completion.
 - Set an early completion bonus against a deadline, or choose a time-of-day bonus such as finishing before breakfast.
-- Use **Fastest wins** when several children can claim the same task. Once one child claims it, the others can see who took it.
+- Use **Fastest wins** when several children can claim the same task. Once one child claims it, the others can see who took it. If a parent sends that chore back, undoes it, or deletes it before approval, everyone can claim it again.
 - Create categories in the parent card and use the sorting controls to change their display order.
