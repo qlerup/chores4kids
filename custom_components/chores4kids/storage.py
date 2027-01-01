@@ -125,6 +125,7 @@ class Task:
     multiple_per_day: bool = False
     extra_occurrence: bool = False
     occurrence_renewed: bool = False
+    follow_up_id: Optional[str] = None
     due_time: str = ""
     penalty_points: int = 0
     penalty_time: str = ""
@@ -173,6 +174,7 @@ class KidsChoresStore:
         # Migrate tasks: if early bonus was configured before the explicit toggle existed,
         # enable it automatically so behavior remains unchanged.
         raw_tasks = list(data.get("tasks", []) or [])
+        follow_ups = data.get("task_follow_ups") or {}
         confirm_ids = set(data.get("confirm_done_task_ids") or [])
         migrated: list[Task] = []
         for t in raw_tasks:
@@ -184,7 +186,8 @@ class KidsChoresStore:
             except Exception:
                 # Best-effort migration; fall back to dataclass defaults
                 pass
-            migrated.append(Task(**{**t, "confirm_done": t.get("confirm_done", t["id"] in confirm_ids)}))
+            migrated.append(Task(**{**t, "follow_up_id": follow_ups.get(t["id"]),
+                                    "confirm_done": t.get("confirm_done", t["id"] in confirm_ids)}))
         self.tasks = migrated
         raw_order = data.get("task_order")
         self.task_order = {
@@ -276,7 +279,8 @@ class KidsChoresStore:
             "version": STORAGE_VERSION,
             "children": [asdict(c) for c in self.children],
             # 3.5.0 unpacks each task into its dataclass and rejects new fields.
-            "tasks": [{k: v for k, v in asdict(t).items() if k != "confirm_done"} for t in self.tasks],
+            "tasks": [{k: v for k, v in asdict(t).items() if k not in ("confirm_done", "follow_up_id")} for t in self.tasks],
+            "task_follow_ups": {t.id: t.follow_up_id for t in self.tasks if t.follow_up_id},
             "confirm_done_task_ids": [t.id for t in self.tasks if t.confirm_done],
             "activity_history": self.activity_history.copy(),
             "task_order": {cid: list(keys) for cid, keys in self.task_order.items()},
@@ -1193,13 +1197,14 @@ class KidsChoresStore:
         if task.occurrence_renewed:
             return
         successor = replace(
-            task, id=str(uuid4()), extra_occurrence=True, status=STATUS_ASSIGNED, penalty_deadline=0, penalty_settled=True,
+            task, id=str(uuid4()), follow_up_id=None, extra_occurrence=True, status=STATUS_ASSIGNED, penalty_deadline=0, penalty_settled=True,
             created=datetime.now(timezone.utc).isoformat(), approved_at=None,
             completed_ts=None, carried_over=False, bonus_completed_ts=None,
             bonus_approved=False, bonus_approved_at=None, time_bonus_awarded=0,
             time_bonus_awarded_ts=None,
         )
         self.tasks.append(successor)
+        task.follow_up_id = successor.id
         task.occurrence_renewed = True
 
     def _add_earned_points(self, child: Child, earned: int) -> None:
@@ -1318,20 +1323,17 @@ class KidsChoresStore:
 
     def _remove_follow_up(self, task: Task) -> None:
         """Remove the untouched copy that finishing this task created."""
-        def is_follow_up(t: Task) -> bool:
-            if (t.id == task.id or t.assigned_to != task.assigned_to or t.status != STATUS_ASSIGNED
-                    or t.repeat_template_id != task.repeat_template_id):
-                return False
-            if task.occurrence_renewed:
-                return t.extra_occurrence and t.title == task.title
-            # Chores with an early bonus get their next scheduled copy on approval.
-            return bool(task.repeat_template_id and t.early_bonus_enabled and t.due
-                        and t.due > (task.due or "") and t.created >= str(task.approved_at))
-
-        follow_up = next((t for t in self.tasks if is_follow_up(t)), None)
-        if follow_up:
+        # Older approvals have no link. Never guess based on a title or due date.
+        if not task.follow_up_id:
+            return
+        follow_up = next((t for t in self.tasks if t.id == task.follow_up_id), None)
+        if (follow_up and follow_up.status == STATUS_ASSIGNED
+                and follow_up.assigned_to == task.assigned_to
+                and follow_up.repeat_template_id == task.repeat_template_id):
             self.tasks.remove(follow_up)
+            self._prune_task_order()
             task.occurrence_renewed = False
+            task.follow_up_id = None
 
     async def undo_approval(self, task_id: str, child_id: Optional[str] = None):
         """Put an approved task back on the child's list and take back what it earned."""
@@ -1488,6 +1490,7 @@ class KidsChoresStore:
                         inst.bonus_points = int(getattr(template, "bonus_points", 0) or 0)
                         inst.due_time = template.due_time
                         self._configure_penalty(inst, template.penalty_points, template.penalty_time)
+                        t.follow_up_id = inst.id
                         self.tasks.append(inst)
         except Exception:
             pass

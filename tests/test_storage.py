@@ -270,6 +270,17 @@ class AutomationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(second.status, "approved")
         self.assertEqual(first.fastest_wins_claimed_by_child_id, "other")
 
+    async def test_undo_preserves_later_occurrences(self):
+        self.instance.multiple_per_day = self.instance.skip_approval = True
+        await self.store.set_task_status("instance", "awaiting_approval")
+        second = self.store.tasks[-1]
+        await self.store.set_task_status(second.id, "awaiting_approval")
+        third = self.store.tasks[-1]
+        await self.store.undo_approval("instance")
+        self.assertIn(third, self.store.tasks)
+        await self.store.undo_approval(second.id)
+        self.assertNotIn(third, self.store.tasks)
+
     async def test_undo_removes_the_copy_that_finishing_created(self):
         dt.parse_datetime = lambda value: datetime.fromisoformat(value)
         # Several times a day: one copy stays open, not two.
